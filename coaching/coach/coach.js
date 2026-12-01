@@ -276,6 +276,8 @@ async function zeichnen() {
     liste.length ? `${liste.length} ${liste.length === 1 ? 'Klient' : 'Klienten'}` : 'Coach-Ansicht';
   inhalt.replaceChildren();
 
+  inhalt.append(termineKarte());
+
   const oeffnen = knopf('Fortschrittsdatei öffnen', null, () => document.getElementById('datei').click(), 'plus');
   oeffnen.style.marginBottom = '16px';
   inhalt.append(oeffnen);
@@ -305,6 +307,23 @@ async function zeichnen() {
   h.append(el('div', 'hinweis__titel', 'Gesundheitsdaten'));
   h.append(el('p', null, 'Die Dateien enthalten Gesundheitsdaten deiner Klienten. Sie liegen nur auf diesem Gerät. Sperre es mit Code, gib es nicht weiter und lösche einen Klienten, sobald das Coaching endet.'));
   inhalt.append(h);
+}
+
+// Termine laufen über die Online-Buchung bei Zeeg: Kunden buchen auf der
+// Website, freigegeben und eingesehen werden die Zeiten im Zeeg-Konto.
+const BUCHUNGSSEITE = 'https://zeeg.me/info715151';
+const TERMINVERWALTUNG = 'https://app.zeeg.me/';
+
+function termineKarte() {
+  const k = karte('Termine', 'uhr');
+  k.append(el('p', 'leise', 'Kunden buchen über deine Online-Buchungsseite. Freie Zeiten, Buchungen und Absagen verwaltest du bei Zeeg – dort und in deinem verbundenen Kalender siehst du alle Termine.'));
+  const auf = knopf('Termine verwalten', null, () => window.open(TERMINVERWALTUNG, '_blank', 'noopener'), 'uhr');
+  auf.style.marginTop = '12px';
+  k.append(auf);
+  const senden = knopf('Buchungslink an Klienten senden', 'knopf--zweit', () => teilen(`Hier kannst du deinen nächsten Termin direkt buchen: ${BUCHUNGSSEITE}`, 'Termin buchen'), 'senden');
+  senden.style.marginTop = '8px';
+  k.append(senden);
+  return k;
 }
 
 // Liste oben in der Übersicht: wer braucht jetzt Aufmerksamkeit? Dringendes
