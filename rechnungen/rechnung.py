@@ -305,8 +305,11 @@ def kunde_aufloesen(b: dict, a: dict) -> tuple[dict, list[str]]:
         kunden = lade_kunden()
         kunde = kunden.get(str(b["kunde"]))
         if kunde is None:
-            treffer = [k for k, v in kunden.items() if str(b["kunde"]).lower() in
-                       f"{k} {v.get('name', '')} {v.get('firma', '')}".lower()]
+            such = str(b["kunde"]).lower()
+            treffer = [k for k, v in kunden.items()
+                       if such in [n.lower() for n in v.get("auch_genannt", [])]]   # exakte Namensvariante
+            treffer = treffer or [k for k, v in kunden.items() if such in
+                                  f"{k} {v.get('name', '')} {v.get('firma', '')} {' '.join(v.get('auch_genannt', []))}".lower()]
             if len(treffer) == 1:
                 kunde = kunden[treffer[0]]
             else:
