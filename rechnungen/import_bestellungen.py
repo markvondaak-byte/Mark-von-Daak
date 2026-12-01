@@ -81,7 +81,7 @@ PRODUKTE = {
     # Nicht im Shop / unbekannt – Steuersatz vorläufig
     "power-meal-riegel": ("power-meal-riegel", None, None),   # von Mark bestätigt: 7 %
     "action-pack": ("action-pack", None, None),   # von Mark bestätigt: 7 %
-    "ba-ticket": (None, "BA-Ticket", "Was ist das BA-Ticket (Veranstaltung?) – Preis und Steuersatz?"),
+    "ba-ticket": ("ba-ticket", None, None),   # von Mark bestätigt: Veranstaltungsticket, 19 %
     "travel-bag": (None, "FitLine Travel Bag", "Nicht im aktuellen Shop – Zubehör, 19 % vorläufig"),
 }
 UST_VORLAEUFIG = {"power-meal-riegel": 7, "action-pack": 7, "ba-ticket": 19, "travel-bag": 19}
@@ -154,6 +154,8 @@ def auswerten(e: dict) -> None:
                 p["betrag"] = rund(rest * p["liste"] * p["menge"] / gewicht) if gewicht else rund(rest / len(offen))
                 verteilt += p["betrag"]
             p["aufgeteilt"] = True
+            if p["betrag"] == 0:
+                fragen.append(f"{p['text']}: kein Betrag übrig – war es im Preis enthalten, oder wie viel hat es gekostet?")
         if len(offen) > 1:
             if len({p["ust"] for p in offen}) > 1:
                 fragen.append("7 % und 19 % zusammen in einem Preis – bitte Einzelpreise nennen "

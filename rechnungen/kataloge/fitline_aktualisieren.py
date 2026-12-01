@@ -76,6 +76,8 @@ AUSGELAUFEN = {
                           "aliase": ["power-meal", "powermeal", "power-meal-bar"]},
     "action-pack": {"text": "FitLine Action Pack", "detail": "Aktionspaket, gemischt",
                     "einheit": "Pck.", "ust": 7, "aliase": ["ap", "action-pack-gemischt", "aktionspaket"]},
+    "ba-ticket": {"text": "Business Academy Ticket", "detail": "Veranstaltungsticket",
+                  "einheit": "Stk.", "ust": 19, "aliase": ["business-academy", "business-academy-ticket", "ba"]},
 }
 
 KATEGORIEN = {

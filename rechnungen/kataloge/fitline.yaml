@@ -62,6 +62,9 @@ aliase:
   ap: action-pack
   action-pack-gemischt: action-pack
   aktionspaket: action-pack
+  business-academy: ba-ticket
+  business-academy-ticket: ba-ticket
+  ba: ba-ticket
 
 artikel:
 
@@ -1089,6 +1092,12 @@ artikel:
     einheit: "Pck."
     preis: null
     ust: 7
+  ba-ticket:
+    text: "Business Academy Ticket"
+    detail: "Veranstaltungsticket"
+    einheit: "Stk."
+    preis: null
+    ust: 19
 
   # ---- Eigene Positionen ----
   versand:
