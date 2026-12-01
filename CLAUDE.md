@@ -169,7 +169,7 @@ invoicehome.com. Anleitung: `rechnungen/README.md`.
   Nahrungsergänzung) oder 19 % (Kosmetik/Zubehör/Fertiggetränk). Nichts
   raten. Antwort danach als Alias (`ALIASE`) bzw. bei ausgelaufenen Produkten in
   `AUSGELAUFEN` in `fitline_aktualisieren.py` festhalten. Bestätigt:
-  Peach Eistee = limitierte Activize-Sorte, 7 % (`acti-peach-eistee`); Power Meal Riegel = 7 % (`power-meal-riegel`). Neue
+  Peach Eistee = limitierte Activize-Sorte, 7 % (`acti-peach-eistee`); Power Meal Riegel = 7 % (`power-meal-riegel`); Action Pack („AP“) = 7 % (`action-pack`). Neue
   Kurznamen, die Mark öfter nutzt, in `ALIASE` ergänzen und Katalog neu
   erzeugen.
   Ohne ✅ → offen (Zahlungsaufforderung, bezahlt-Block entfernen).

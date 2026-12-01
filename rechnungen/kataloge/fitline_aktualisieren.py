@@ -74,6 +74,8 @@ AUSGELAUFEN = {
     "power-meal-riegel": {"text": "FitLine Power Meal Riegel", "detail": "nicht mehr im Shop",
                           "einheit": "Stk.", "ust": 7,
                           "aliase": ["power-meal", "powermeal", "power-meal-bar"]},
+    "action-pack": {"text": "FitLine Action Pack", "detail": "Aktionspaket, gemischt",
+                    "einheit": "Pck.", "ust": 7, "aliase": ["ap", "action-pack-gemischt", "aktionspaket"]},
 }
 
 KATEGORIEN = {

@@ -59,6 +59,9 @@ aliase:
   power-meal: power-meal-riegel
   powermeal: power-meal-riegel
   power-meal-bar: power-meal-riegel
+  ap: action-pack
+  action-pack-gemischt: action-pack
+  aktionspaket: action-pack
 
 artikel:
 
@@ -1078,6 +1081,12 @@ artikel:
     text: "FitLine Power Meal Riegel"
     detail: "nicht mehr im Shop"
     einheit: "Stk."
+    preis: null
+    ust: 7
+  action-pack:
+    text: "FitLine Action Pack"
+    detail: "Aktionspaket, gemischt"
+    einheit: "Pck."
     preis: null
     ust: 7
 

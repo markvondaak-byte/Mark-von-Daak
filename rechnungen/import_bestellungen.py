@@ -80,7 +80,7 @@ PRODUKTE = {
     "tee": ("herbaslim-tee", None, "„Tee“ als Herbaslim Tee angenommen (8,80 € = 11,00 € − 20 %)"),
     # Nicht im Shop / unbekannt – Steuersatz vorläufig
     "power-meal-riegel": ("power-meal-riegel", None, None),   # von Mark bestätigt: 7 %
-    "action-pack": (None, "FitLine Action Pack (gemischt)", "Inhalt/Steuersatz des Action Packs? 7 % vorläufig"),
+    "action-pack": ("action-pack", None, None),   # von Mark bestätigt: 7 %
     "ba-ticket": (None, "BA-Ticket", "Was ist das BA-Ticket (Veranstaltung?) – Preis und Steuersatz?"),
     "travel-bag": (None, "FitLine Travel Bag", "Nicht im aktuellen Shop – Zubehör, 19 % vorläufig"),
 }
