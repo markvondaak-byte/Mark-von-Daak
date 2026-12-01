@@ -71,6 +71,9 @@ AUSGELAUFEN = {
     "acti-peach-eistee": {"text": "FitLine Activize Peach Eistee", "detail": "limitierte Sorte",
                           "einheit": "Stk.", "ust": 7,
                           "aliase": ["peach-eistee", "peach", "acti-peach", "peach-tea", "acti-peach-eistee"]},
+    "power-meal-riegel": {"text": "FitLine Power Meal Riegel", "detail": "nicht mehr im Shop",
+                          "einheit": "Stk.", "ust": 7,
+                          "aliase": ["power-meal", "powermeal", "power-meal-bar"]},
 }
 
 KATEGORIEN = {

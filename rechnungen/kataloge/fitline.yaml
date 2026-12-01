@@ -1,6 +1,6 @@
 # FitLine-Produktkatalog für Rechnungen – AUTOMATISCH ERZEUGT, nicht von Hand ändern.
 # Neu erzeugen: python3 rechnungen/kataloge/fitline_aktualisieren.py
-# Quelle: offizieller FitLine-Shop Deutschland (fitline.com/de/de-de), Stand 27.11.2026
+# Quelle: offizieller FitLine-Shop Deutschland (fitline.com/de/de-de), Stand 01.12.2026
 #
 # Preise = Endkundenpreise inkl. USt. Steuersatz je Produkt so, wie FitLine ihn
 # deklariert (Nahrungsergänzung 7 %, Kosmetik und Shop-Artikel 19 %; Ausnahmen
@@ -12,7 +12,7 @@
 
 katalog: FitLine
 preise: brutto
-stand: 2026-11-27
+stand: 2026-12-01
 
 aliase:
   acti: activize-oxyplus
@@ -56,6 +56,9 @@ aliase:
   peach: acti-peach-eistee
   acti-peach: acti-peach-eistee
   peach-tea: acti-peach-eistee
+  power-meal: power-meal-riegel
+  powermeal: power-meal-riegel
+  power-meal-bar: power-meal-riegel
 
 artikel:
 
@@ -1068,6 +1071,12 @@ artikel:
   acti-peach-eistee:
     text: "FitLine Activize Peach Eistee"
     detail: "limitierte Sorte"
+    einheit: "Stk."
+    preis: null
+    ust: 7
+  power-meal-riegel:
+    text: "FitLine Power Meal Riegel"
+    detail: "nicht mehr im Shop"
     einheit: "Stk."
     preis: null
     ust: 7
