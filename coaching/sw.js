@@ -3,7 +3,7 @@
    in den Cache legen und danach zuerst von dort ausliefern. Bei jedem
    Release VERSION erhöhen, sonst sehen bestehende Nutzer das Update nie. */
 
-const VERSION = 'coaching-v24';
+const VERSION = 'coaching-v25';
 
 const DATEIEN = [
   './',
@@ -28,6 +28,9 @@ const DATEIEN = [
   './coach/',
   './coach/index.html',
   './coach/coach.js',
+  './coach/cockpit-daten.js',
+  './coach/cockpit-ansichten.js',
+  './coach/cockpit.css',
   './coach/manifest.webmanifest',
   './recht/impressum.html',
   './recht/datenschutz.html',
