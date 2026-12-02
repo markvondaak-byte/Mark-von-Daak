@@ -118,6 +118,29 @@ vermerken.)
 - Nummern von Hilfetelefonen und Quellenangaben als „bitte vor Upload
   prüfen“ kennzeichnen, wenn sie nicht online verifiziert wurden.
 
+# Reels und Kurzvideos (Instagram, TikTok, Shorts)
+
+Alle Reels, die Mark künftig erstellen möchte, folgen dem festen Stil aus
+`tools/reel/STIL.md` (abgeleitet aus seinen zwei Vorbild-Reels) und werden
+mit `python3 tools/reel/reel.py <reel>.yaml` gebaut (Muster
+`tools/reel/beispiel.yaml`, erst `--vorschau` zum Prüfen).
+
+- 9:16, 1080 × 1920, 14–18 s, **eine durchgehende eigene Trainingsaufnahme**
+  ohne Schnitt, leicht kontrastreicher warmer Look.
+- 3–4 kurze Sätze (These → Umdeutung → Zuspitzung → Pointe), weiß, Poppins
+  SemiBold mit weichem Schatten, mittig im unteren Drittel, ganzer Satz auf
+  einmal, harter Wechsel; Variante „erst 3 s Bewegung, dann Text“.
+- Kleines Instagram-Zeichen + Handle oben rechts, wechselt nach ~⅔ nach
+  links; Endkarte ~4 s: Bild gedimmt, großes Zeichen + Handle.
+- Handle Standard `@markvondaak.coaching` (für Buch-/andere Themen ggf.
+  anderes Profil – fragen, wenn unklar).
+- Kein Sprecher; Musik in der App aus der Bibliothek wählen (oder lizenzierte
+  Datei über `musik:`), endet zur Endkarte.
+- Nur eigene Aufnahmen; fremde Videos, Handles und Musik nie übernehmen.
+  Keine Heil-/Ergebnisversprechen. Fertiges Video mit SendUserFile schicken;
+  `tools/reel/out/` ist gitignored. Buch-Werbevideos bleiben beim
+  Buch-Muster (`build_video.py`).
+
 # Rechnungen (alle Rechnungen für FitLine-Produkte)
 
 Mark verkauft FitLine-Produkte (PM-International). **Jede Rechnung dafür
