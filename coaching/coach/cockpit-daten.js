@@ -71,7 +71,8 @@ const STANDARD_FIRMA = {
   ustZeitraum: 'quartal',      // 'monat' | 'quartal'
   zahlungsziel: 14,
   kmSatz: 30,                  // Cent je km
-  nummernPraefix: 'RE'
+  nummernPraefix: 'RE',
+  ruecklageProzent: 30         // Steuer-Rücklage in % der Brutto-Einnahmen
 };
 
 const Firma = {
@@ -220,6 +221,26 @@ function euerAuswertung(buchungen, jahr) {
   const einnahmenSumme = e.nettoPflichtig + e.steuerfrei + e.ustEingenommen + e.ustErstattet;
   const ausgabenSumme = ausgabenKat + a.vorsteuer + a.ustGezahlt;
   return { e, a, einnahmenSumme, ausgabenSumme, gewinn: einnahmenSumme - ausgabenSumme, anzahl: liste.length };
+}
+
+/* --- Steuer-Rücklage ---------------------------------------------------- */
+/** Rücklage für eine Einnahme in Cent (Prozentsatz der Brutto-Einnahme). */
+const ruecklageFuer = (bruttoCent) => Math.round((bruttoCent || 0) * (Firma.daten.ruecklageProzent || 0) / 100);
+
+/** Stand der Steuer-Rücklage eines Jahres. ueberweisungen: [{id, datum, betrag}] */
+function ruecklageStand(buchungen, ueberweisungen, jahr) {
+  const j = String(jahr);
+  let einnahmen = 0, ust = 0, vorsteuer = 0, ustGezahlt = 0;
+  buchungen.filter((b) => jahrVon(b.datum) === j).forEach((b) => {
+    const w = buchungWerte(b);
+    if (w.k.steuer === 'ust-erstattung') return;
+    if (w.k.steuer === 'ust-zahlung') { ustGezahlt += w.brutto; return; }
+    if (b.art === 'einnahme') { einnahmen += w.brutto; ust += w.ust; } else vorsteuer += w.ust;
+  });
+  const soll = ruecklageFuer(einnahmen);
+  const zurueckgelegt = ueberweisungen.filter((u) => jahrVon(u.datum) === j).reduce((s, u) => s + u.betrag, 0);
+  return { einnahmen, soll, zurueckgelegt, offen: Math.max(0, soll - zurueckgelegt), ustSaldo: ust - vorsteuer, ustGezahlt,
+    puffer: soll - Math.max(0, ust - vorsteuer) };
 }
 
 /* --- Rechnungen --------------------------------------------------------- */
