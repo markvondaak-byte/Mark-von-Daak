@@ -1,0 +1,23 @@
+# Muster für ein Reel im festen Stil (Analyse: tools/reel/STIL.md).
+# Bauen:   python3 tools/reel/reel.py tools/reel/beispiel.yaml
+# Vorschau: python3 tools/reel/reel.py tools/reel/beispiel.yaml --vorschau
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/beispiel-disziplin.mp4
+
+clips:
+  # Am besten EINE durchgehende Aufnahme (15–18 s), hochkant, ohne Schnitt.
+  # Hier nur zur Probe zwei Fotos aus der Website.
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 8
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 8
+
+texte:
+  - "Disziplin heißt nicht, jeden Tag motiviert zu sein."
+  - "Sie beginnt an den Tagen, an denen du keine Lust hast."
+  - "Wer nur trainiert, wenn es sich gut anfühlt, baut keine Disziplin auf."
+
+text_start: 0.5      # 3.0 = Variante „erst 3 s nur Bewegung“
+endkarte: 4.0
+musik: null          # Musik lieber in der Instagram-App aus der Bibliothek wählen
+ton_original: false

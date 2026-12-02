@@ -123,7 +123,11 @@ vermerken.)
 Alle Reels, die Mark künftig erstellen möchte, folgen dem festen Stil aus
 `tools/reel/STIL.md` (abgeleitet aus seinen zwei Vorbild-Reels) und werden
 mit `python3 tools/reel/reel.py <reel>.yaml` gebaut (Muster
-`tools/reel/beispiel.yaml`, erst `--vorschau` zum Prüfen).
+`tools/reel/beispiel.yaml`, erst `--vorschau` zum Prüfen). Schnitt immer
+nach dem **Schnitt-Ablauf in `tools/reel/STIL.md`**: Rohclip mit
+`reel.py --sichten <clip>` sichten (Kontaktbogen ansehen), besten Abschnitt
+am Stück als `von:`/`bis:` wählen, Vorschau, bauen, YAML unter
+`tools/reel/reels/` committen (Videos nie).
 
 - 9:16, 1080 × 1920, 14–18 s, **eine durchgehende eigene Trainingsaufnahme**
   ohne Schnitt, leicht kontrastreicher warmer Look.

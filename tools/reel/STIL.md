@@ -45,6 +45,28 @@ Monotonie zu meistern, …“) geht auch – dann `text_start: 3.0`.
 - Dunkler Hintergrund / wenig Unruhe; seitliches oder schräges Licht.
 - Kopf nicht ganz oben anschneiden: oben rechts sitzt das Wasserzeichen.
 
+## Schnitt-Ablauf (so wird jedes Reel geschnitten)
+
+1. **Rohaufnahme ablegen** – Mark schickt den Clip (Upload); nicht ins
+   Repository committen (`tools/reel/out/` und Uploads bleiben lokal).
+2. **Sichten:** `python3 tools/reel/reel.py --sichten <clip.mp4> [--takt 0.5]`
+   → Kontaktbogen-PNGs mit Zeitstempel (alle 0,5 s ein Bild), erkannte
+   Schnitte, Lautstärke. Kontaktbögen ansehen (Read-Tool).
+3. **Abschnitt wählen:** die besten **14–18 s am Stück** – saubere
+   Wiederholungen, Gesicht sichtbar, kein Wackeln, kein Ein-/Aussteigen in
+   die Übung am Anfang (Vorbild 2 startet mitten im Ansetzen, Vorbild 1
+   mitten im Curl). Daraus `von:`/`bis:` in der YAML. Mehrere Clips nur,
+   wenn keine Aufnahme lang genug ist (dann in Bewegung schneiden).
+4. **Texte setzen:** 3–4 Sätze nach der Dramaturgie oben; Zeiten
+   gleichmäßig lassen oder an Wiederholungen ausrichten (`von:`/`bis:` je
+   Satz), letzte ~4 s sind Endkarte. Hook-Variante: `text_start: 3.0`.
+5. **Prüfen:** `--vorschau` → ein Bild je Satz + Endkarte; Text darf
+   Gesicht nicht verdecken, Wasserzeichen nicht auf dem Kopf liegen.
+6. **Bauen** ohne `--vorschau`, MP4 mit SendUserFile schicken, dazu
+   Vorschlag für Caption + 3–5 Hashtags im Chat (nicht im Bild).
+7. Die YAML des Reels unter `tools/reel/reels/<datum>-<thema>.yaml`
+   committen (ohne Videodatei), damit es sich später neu bauen lässt.
+
 ## Rechtliches
 
 - **Nur eigene Aufnahmen** verwenden – die Vorbild-Videos, ihr Handle und

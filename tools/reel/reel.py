@@ -477,11 +477,49 @@ def _tonspur(cfg, clips, gesamt, end_start):
     return {"eingaenge": eingaenge, "filter": ";".join(teile)}
 
 
+def sichten(pfad, takt=0.5, ziel=None):
+    """Kontaktbogen einer Rohaufnahme: alle `takt` s ein Bild mit Zeitstempel,
+    dazu Schnitte (Szenenwechsel), Stille und Lautstärke – zum Auswählen
+    des besten Abschnitts (von/bis) für das Reel."""
+    pfad = Path(pfad)
+    ziel = Path(ziel or HIER / "out" / "sichtung")
+    ziel.mkdir(parents=True, exist_ok=True)
+    muster = ziel / f"{pfad.stem}_%02d.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pfad), "-vf",
+                    f"fps={1 / takt},scale=240:-2,drawtext=text='%{{pts\\:hms}}':"
+                    "x=5:y=5:fontsize=18:fontcolor=yellow:box=1:boxcolor=black,"
+                    "tile=6x3", str(muster)], check=True)
+    info = subprocess.run(
+        ["ffmpeg", "-i", str(pfad), "-vf", "select='gt(scene,0.25)',showinfo",
+         "-af", "volumedetect,silencedetect=n=-40dB:d=0.3", "-f", "null", "-"],
+        capture_output=True, text=True).stderr
+    schnitte = [z.split("pts_time:")[1].split()[0] for z in info.splitlines()
+                if "pts_time:" in z]
+    print(f"Dauer {probe_dauer(pfad):.1f} s")
+    print("Schnitte bei:", ", ".join(schnitte) or "keine (durchgehende Aufnahme)")
+    for z in info.splitlines():
+        if "silence_" in z or "mean_volume" in z or "max_volume" in z:
+            print(" ", z.split("] ")[-1])
+    bogen = sorted(ziel.glob(f"{pfad.stem}_*.png"))
+    for b in bogen:
+        print("Kontaktbogen:", b)
+    return bogen
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("yaml")
+    ap.add_argument("yaml", nargs="?")
     ap.add_argument("--vorschau", action="store_true", help="nur Kontaktbogen-PNG")
+    ap.add_argument("--sichten", metavar="VIDEO", nargs="+",
+                    help="Rohaufnahme(n) sichten: Kontaktbogen + Schnitte + Ton")
+    ap.add_argument("--takt", type=float, default=0.5, help="Sekunden je Bild beim Sichten")
     a = ap.parse_args()
+    if a.sichten:
+        for v in a.sichten:
+            sichten(v, a.takt)
+        return
+    if not a.yaml:
+        ap.error("YAML-Datei angeben (oder --sichten VIDEO)")
     cfg = yaml.safe_load(Path(a.yaml).read_text(encoding="utf-8"))
     bauen(cfg, vorschau=a.vorschau)
 
