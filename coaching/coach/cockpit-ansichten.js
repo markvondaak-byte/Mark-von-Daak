@@ -81,6 +81,9 @@ async function cockpitZeichnen(inhalt) {
   k1.append(werte);
   inhalt.append(k1);
 
+  // Steuer-Rücklage (rechnet automatisch mit jeder Einnahme mit)
+  if (Firma.daten.ruecklageProzent) inhalt.append(await ruecklageKarte(buchungen, jahr));
+
   // Schnellaktionen
   const schnell = el('div', 'cockpit-aktionen');
   schnell.append(
@@ -343,7 +346,9 @@ async function buchungBlatt(vorlage) {
       b.erstellt = b.erstellt || new Date().toISOString();
       b.geaendert = new Date().toISOString();
       await Kasse.speichern('buchungen', b);
-      schliessen(); toast('Gespeichert');
+      schliessen();
+      const zuruecklegen = b.art === 'einnahme' && !kategorie(b.art, b.kategorie).steuer ? ruecklageFuer(b.brutto) : 0;
+      toast(zuruecklegen ? `Gespeichert · ${Firma.daten.ruecklageProzent} % zurücklegen: ${euro(zuruecklegen)}` : 'Gespeichert');
     }, 'haken'));
   }, { beimSchliessen: zeichnen });
 }
@@ -553,7 +558,8 @@ function bezahltBlatt(r, vorherSchliessen) {
       }
       r.status = 'bezahlt'; r.bezahltAm = datum; r.buchungId = ids[0]; r.buchungIds = ids;
       await Kasse.speichern('rechnungen', r);
-      schliessen(); vorherSchliessen(); toast('Als bezahlt gebucht');
+      schliessen(); vorherSchliessen();
+      toast(Firma.daten.ruecklageProzent ? `Bezahlt gebucht · ${Firma.daten.ruecklageProzent} % zurücklegen: ${euro(ruecklageFuer(s.brutto))}` : 'Als bezahlt gebucht');
     }, 'haken'));
   });
 }
@@ -1049,8 +1055,72 @@ function firmaBlatt() {
     const ziel = eingabe('number', f.zahlungsziel, { modus: 'numeric' }); ziel.oninput = () => { f.zahlungsziel = Number(ziel.value) || 0; };
     inhalt.append(feld('Standard-Zahlungsziel (Tage)', ziel));
     text('nummernPraefix', 'Kürzel der Rechnungsnummer', 'RE', 'Ergibt z. B. RE-2026-001. Die Nummern laufen pro Jahr fortlaufend.');
+    inhalt.append(abschnitt('Steuer-Rücklage'));
+    const rp = eingabe('number', f.ruecklageProzent, { modus: 'decimal', schritt: '1' });
+    rp.oninput = () => { f.ruecklageProzent = Math.max(0, Math.min(100, leseZahl(rp.value) || 0)); };
+    inhalt.append(feld('Rücklage in % der Brutto-Einnahmen', rp, '19 % Umsatzsteuer sind 15,97 % vom Bruttobetrag. 20 % decken sie mit etwas Puffer – für die Einkommensteuer zusätzlich mehr einplanen, z. B. 30 bis 35 %. 0 schaltet die Rücklage aus.'));
     const km = eingabe('text', euro(f.kmSatz, false), { modus: 'decimal' }); km.oninput = () => { f.kmSatz = leseEuro(km.value) || 30; };
     inhalt.append(feld('Kilometersatz in €', km, 'Gesetzlich 0,30 € je gefahrenem Kilometer.'));
     blattFuss(blatt, knopf('Speichern', null, async () => { await Firma.speichern(f); schliessen(); toast('Gespeichert'); }, 'haken'));
+  }, { beimSchliessen: zeichnen });
+}
+
+/* =========================================================================
+   Steuer-Rücklage
+   ========================================================================= */
+async function ruecklageKarte(buchungen, jahr) {
+  const ueberweisungen = await Kasse.metaHolen('ruecklagen', []);
+  const r = ruecklageStand(buchungen, ueberweisungen, jahr);
+  const k = karte(`Steuer-Rücklage ${jahr} · ${Firma.daten.ruecklageProzent} %`, 'paket');
+  const werte = el('div', 'werte');
+  werte.append(wertKachel('Jetzt zurücklegen', euro(r.offen), null, r.offen ? 'aufs Rücklagekonto' : 'alles erledigt', !r.offen),
+    wertKachel('Schon zurückgelegt', euro(r.zurueckgelegt), null, `von ${euro(r.soll)}`));
+  k.append(werte);
+  const info = el('p', 'leise');
+  info.style.marginTop = '10px';
+  info.textContent = `${Firma.daten.ruecklageProzent} % von ${euro(r.einnahmen)} Einnahmen. Darin Umsatzsteuer abzüglich Vorsteuer: ${euro(Math.max(0, r.ustSaldo))}` +
+    (r.ustGezahlt ? `, davon schon ans Finanzamt gezahlt: ${euro(r.ustGezahlt)}` : '') +
+    `. Der Rest (${euro(Math.max(0, r.puffer))}) ist Puffer für die Einkommensteuer.`;
+  k.append(info);
+  const reihe = el('div', 'reihe'); reihe.style.marginTop = '10px';
+  reihe.append(knopf('Überweisung erfasst', r.offen ? null : 'knopf--zweit', () => ruecklageBlatt(r.offen), 'haken'),
+    knopf('Verlauf', 'knopf--zweit', ruecklageVerlauf, 'liste'));
+  k.append(reihe);
+  return k;
+}
+
+function ruecklageBlatt(vorschlag) {
+  blattOeffnen('Rücklage überwiesen', (inhalt, schliessen, blatt) => {
+    let datum = heuteText();
+    const d = eingabe('date', datum); d.onchange = () => { datum = d.value; };
+    const b = eingabe('text', vorschlag ? euro(vorschlag, false) : '', { platzhalter: '0,00', modus: 'decimal' });
+    inhalt.append(feld('Betrag in €', b, 'Was du auf dein Rücklagekonto überwiesen hast (Dauerauftrag oder einmalig).'), feld('Datum', d));
+    inhalt.append(el('p', 'leise', 'Das ist eine Umbuchung zwischen deinen eigenen Konten – sie zählt nicht als Ausgabe in der EÜR.'));
+    blattFuss(blatt, knopf('Speichern', null, async () => {
+      const betrag = leseEuro(b.value);
+      if (!betrag) { toast('Bitte einen Betrag eintragen'); return; }
+      const liste = await Kasse.metaHolen('ruecklagen', []);
+      liste.push({ id: neueId(), datum, betrag });
+      await Kasse.metaSetzen('ruecklagen', liste);
+      schliessen(); toast(`${euro(betrag)} als zurückgelegt erfasst`);
+    }, 'haken'));
+  }, { beimSchliessen: zeichnen });
+}
+
+async function ruecklageVerlauf() {
+  const liste = (await Kasse.metaHolen('ruecklagen', [])).sort((a, b) => b.datum.localeCompare(a.datum));
+  blattOeffnen('Rücklage – Verlauf', (inhalt, schliessen) => {
+    if (!liste.length) { inhalt.append(leerzustand('Noch nichts erfasst', 'Erfasse hier, was du auf dein Rücklagekonto überweist.')); return; }
+    const k = karte();
+    liste.forEach((u) => {
+      const z = zeileKnopf(euro(u.betrag), datumDe(u.datum), null, async () => {
+        if (!confirm(`Überweisung vom ${datumDe(u.datum)} über ${euro(u.betrag)} löschen?`)) return;
+        await Kasse.metaSetzen('ruecklagen', (await Kasse.metaHolen('ruecklagen', [])).filter((x) => x.id !== u.id));
+        schliessen(); toast('Gelöscht');
+      });
+      k.append(z);
+    });
+    inhalt.append(k);
+    inhalt.append(el('p', 'fusstext', 'Antippen löscht einen Eintrag.'));
   }, { beimSchliessen: zeichnen });
 }
