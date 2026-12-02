@@ -240,3 +240,19 @@ Suche und funktionieren danach offline. Für die Kamera erlaubt `netlify.toml`
   Auftragsverarbeitung nach DSGVO.
 - **Kein medizinischer Ratgeber.** Der Gesundheitshinweis steht bei der
   Einrichtung und in den Einstellungen und darf nicht entfernt werden.
+
+## Coach-Cockpit (`coach/`)
+
+Die Coach-Ansicht ist zum Cockpit ausgebaut, mit vier Bereichen in der Tableiste:
+
+| Bereich | Inhalt |
+|---|---|
+| **Cockpit** | Einnahmen und Ausgaben des Monats, Gewinn des Jahres (EÜR), offene Rechnungen, Umsatzsteuer des laufenden und fälligen Zeitraums, Einnahmen der letzten 12 Monate, Schnellaktionen, Pakete im Blick, Termine (Zeeg), Klienten mit Handlungsbedarf, Erinnerung an die Datensicherung |
+| **Klienten** | Fortschrittsdateien wie bisher, dazu **Pakete & Gutscheine** (10er-Karten, STARK in 12, Gutscheine mit Restguthaben und Gültigkeit) |
+| **Finanzen** | **Buchungen** (Einnahmen/Ausgaben mit Kategorie, USt-Satz und Beleg-Foto/PDF, Fahrten mit km-Pauschale), **Rechnungen** (fortlaufende Nummern RE-JJJJ-NNN, Druck/PDF mit allen Pflichtangaben, bezahlt → Einnahme, Storno, Zahlungserinnerung), **EÜR** (Jahresübersicht nach Kategorien, CSV-Export, PDF), **USt** (Voranmeldung je Monat/Quartal mit Kz 81, 86, 66, 83, Ist-Versteuerung) |
+| **Bibliothek** | Vorlagen (Gutschein- und Trainingsplan-Generator, Vertragsunterlagen, Gesundheits-Check, Infoblatt), Übungsbibliothek, Rezepte, wichtige Links, Steuer-Spickzettel |
+
+Daten: IndexedDB `coach-cockpit` (Stores `buchungen`, `rechnungen`, `belege`, `pakete`, `meta`), Beträge in Cent. Firmendaten und Besteuerung unter Einstellungen → Firmendaten & Steuer. Sicherung als JSON unter Einstellungen.
+Code: `cockpit-daten.js` (Speicher, Kategorien, Rechnen), `cockpit-ansichten.js` (Oberfläche), `cockpit.css`.
+
+Das Cockpit ist ein Hilfsmittel für Übersicht, EÜR und Voranmeldung – keine GoBD-zertifizierte Buchhaltung und kein Ersatz für Steuerberatung.
