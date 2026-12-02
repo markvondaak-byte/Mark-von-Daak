@@ -60,6 +60,12 @@ Monotonie zu meistern, …“) geht auch – dann `text_start: 3.0`.
 4. **Texte setzen:** 3–4 Sätze nach der Dramaturgie oben; Zeiten
    gleichmäßig lassen oder an Wiederholungen ausrichten (`von:`/`bis:` je
    Satz), letzte ~4 s sind Endkarte. Hook-Variante: `text_start: 3.0`.
+   Bei hellem, buntem Hintergrund (Essen, draußen) `schatten: stark`.
+   Kein Gedankenstrich am Zeilenanfang: geschütztes Leerzeichen davor
+   (`Gemüse\u00a0– alles`); Sätze so kürzen, dass sie auf 2 Zeilen passen.
+   Tonspur der Clips mit Sprache vorher verschriften (faster-whisper,
+   Modell `small`, Audio als 16-kHz-WAV), damit die Sätze zum Gesagten
+   passen. Story-Exporte mit eingebrannten Stickern nicht verwenden.
 5. **Prüfen:** `--vorschau` → ein Bild je Satz + Endkarte; Text darf
    Gesicht nicht verdecken, Wasserzeichen nicht auf dem Kopf liegen.
 6. **Bauen** ohne `--vorschau`, MP4 mit SendUserFile schicken, dazu

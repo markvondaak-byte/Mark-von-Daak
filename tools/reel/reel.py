@@ -160,13 +160,17 @@ def mit_schatten(ebene, deckkraft=SCHATTEN_DECKKRAFT, weich=SCHATTEN_WEICH, dy=3
     schatten.putalpha(alpha)
     out.alpha_composite(schatten, (rand, rand + dy))
     out = out.filter(ImageFilter.GaussianBlur(weich))
+    if deckkraft >= 200:  # enge Kontur zusätzlich zum weichen Schatten
+        eng = Image.new("RGBA", out.size, (0, 0, 0, 0))
+        eng.alpha_composite(schatten, (rand, rand + 1))
+        out.alpha_composite(eng.filter(ImageFilter.GaussianBlur(2.5)))
     out.alpha_composite(ebene, (rand, rand))
     return out, rand
 
 
 def umbrechen(text, font, breite):
     """Bricht ausgeglichen um (keine Einzelwörter in der letzten Zeile)."""
-    woerter = text.split()
+    woerter = text.split(" ")  # geschützte Leerzeichen (\u00a0) halten zusammen
     zeilen, akt = [], ""
     for w in woerter:
         probe = (akt + " " + w).strip()
@@ -179,7 +183,7 @@ def umbrechen(text, font, breite):
     # Ausgleich: solange die letzte Zeile viel kürzer ist, Wörter nach unten
     if len(zeilen) >= 2:
         for _ in range(6):
-            vor, letzte = zeilen[-2].split(), zeilen[-1]
+            vor, letzte = zeilen[-2].split(" "), zeilen[-1]
             if len(vor) < 2:
                 break
             neu_letzte = vor[-1] + " " + letzte
@@ -207,7 +211,7 @@ def textsprite(text):
     for i, z in enumerate(zeilen):
         d.text((w / 2, 8 + i * zh + zh / 2), z, font=font, fill=(255, 255, 255, 255),
                anchor="mm")
-    sprite = mit_schatten(ebene)
+    sprite = mit_schatten(ebene, SCHATTEN_DECKKRAFT, SCHATTEN_WEICH)
     _textsprites[text] = sprite
     return sprite
 
@@ -324,6 +328,10 @@ def zeitplan(cfg, gesamt):
 
 # ----------------------------------------------------------------- Bauen ----
 def bauen(cfg, vorschau=False):
+    global SCHATTEN_DECKKRAFT, SCHATTEN_WEICH
+    # Unruhiger, heller Hintergrund (z. B. Essen): stärkerer Schatten
+    if cfg.get("schatten") == "stark":
+        SCHATTEN_DECKKRAFT, SCHATTEN_WEICH = 235, 10
     look = cfg.get("look", True)
     handle = cfg.get("handle", "@markvondaak.coaching")
     clips = cfg["clips"]

@@ -1,0 +1,31 @@
+# Reel: schnelle Reispfanne mit Hüttenkäse (Story-Clips vom 02.12.2026).
+# Rohdateien sind Uploads von Mark (nicht im Repository).
+# Gesichtet: IMG_1607 und BBC9C84C… sind derselbe Clip; IMG_1606 ist quer
+# und nur 2,6 s (nicht verwendet); c77303c8… ist eine Story mit fest
+# eingebrannten Stickern (Website/Buch) – für das Reel nicht verwendbar,
+# Aussage („einfache Tipps im Buch, Link in der Bio“) in Satz 4 übernommen.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-02-reispfanne.mp4
+
+clips:
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/e6c32ace-IMG_1607.mov
+    von: 1.0                  # ab hier ruhige, volle Pfanne
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/6a45c17a-IMG_1609.mov
+    bis: 6.0                  # Hüttenkäse-Becher im Bild bei ca. 1,8–3,6 s
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/254f1c39-image.jpg
+    dauer: 7                  # fertiger Teller, darunter die Endkarte
+
+texte:
+  - text: "Gesund essen muss nicht kompliziert sein."
+    von: 0.4
+  - text: "Reis und buntes Gemüse – alles in eine Pfanne."
+    von: 3.6
+  - text: "Dazu Hüttenkäse – für extra Eiweiß."
+    von: 7.0
+  - text: "Mehr Tipps in meinem Buch – Link in der Bio."
+    von: 11.2                 # mit dem fertigen Teller
+
+endkarte: 4.0
+schatten: stark             # bunter, heller Hintergrund
+musik: null                   # Musik in der Instagram-App wählen
+ton_original: false
