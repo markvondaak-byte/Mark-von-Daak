@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="cockpit.css">
 <script>
 /* Farbmodus vor dem ersten Zeichnen setzen — gleicher Schlüssel wie die Klienten-App. */
 (function () {
@@ -117,6 +118,36 @@
   <symbol id="i-stern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
     <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>
   </symbol>
+  <symbol id="i-cockpit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/><path d="M4 18h16"/>
+  </symbol>
+  <symbol id="i-klienten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15 15.3A4.5 4.5 0 0 1 21 19"/>
+  </symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/>
+  </symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7"/>
+  </symbol>
+  <symbol id="i-beleg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>
+  </symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>
+  </symbol>
+  <symbol id="i-finanzamt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 21h18"/>
+  </symbol>
+  <symbol id="i-paket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>
+  </symbol>
+  <symbol id="i-drucker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>
+  </symbol>
 </svg>
 
 <div class="app">
@@ -124,7 +155,7 @@
     <div class="kopf__zeile">
       <img class="kopf__logo" src="../icons/logo-pin.png" alt="Mark von Daak – Personal Training" width="26" height="30">
       <div style="flex:1;min-width:0">
-        <h1 id="titel">Klienten</h1>
+        <h1 id="titel">Cockpit</h1>
         <div class="kopf__sub" id="untertitel"></div>
       </div>
       <button class="ikon-knopf" id="einstellungen-auf" aria-label="Einstellungen">
@@ -133,7 +164,14 @@
     </div>
   </header>
 
-  <main class="inhalt inhalt--ohne-tabs" id="inhalt" tabindex="-1"></main>
+  <main class="inhalt" id="inhalt" tabindex="-1"></main>
+
+  <nav class="tabs tabs--4" role="tablist" aria-label="Bereiche">
+    <button class="tab" role="tab" data-ansicht="cockpit" aria-selected="true"><svg><use href="#i-cockpit"/></svg>Cockpit</button>
+    <button class="tab" role="tab" data-ansicht="klienten" aria-selected="false"><svg><use href="#i-klienten"/></svg>Klienten</button>
+    <button class="tab" role="tab" data-ansicht="finanzen" aria-selected="false"><svg><use href="#i-euro"/></svg>Finanzen</button>
+    <button class="tab" role="tab" data-ansicht="bibliothek" aria-selected="false"><svg><use href="#i-buch"/></svg>Bibliothek</button>
+  </nav>
 </div>
 
 <div id="blatt-halter"></div>
@@ -141,6 +179,8 @@
 <input type="file" id="datei" accept="application/json,.json" multiple class="versteckt">
 
 <script src="../gemeinsam.js"></script>
+<script src="cockpit-daten.js"></script>
+<script src="cockpit-ansichten.js"></script>
 <script src="coach.js"></script>
 </body>
 </html>

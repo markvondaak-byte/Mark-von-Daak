@@ -265,18 +265,53 @@ async function dateienEinlesen(dateien) {
   if (aelter) teile.push(`${aelter} älter als vorhanden, übersprungen`);
   if (fehler) teile.push(`${fehler} keine Fortschrittsdatei`);
   toast(teile.join(' · ') || 'Nichts eingelesen');
+  aktuelleAnsicht = 'klienten'; Cockpit.klientenTab = 'fortschritt';
   zeichnen();
 }
 
-/* --- Übersicht ---------------------------------------------------------- */
-async function zeichnen() {
-  const inhalt = document.getElementById('inhalt');
-  const liste = (await Klienten.alle()).sort((a, c) => c.bericht.erstellt.localeCompare(a.bericht.erstellt));
-  document.getElementById('untertitel').textContent =
-    liste.length ? `${liste.length} ${liste.length === 1 ? 'Klient' : 'Klienten'}` : 'Coach-Ansicht';
-  inhalt.replaceChildren();
+/* --- Bereiche (Tabs) ---------------------------------------------------- */
+const ANSICHTEN = {
+  cockpit: { titel: 'Cockpit', zeichnen: cockpitZeichnen },
+  klienten: { titel: 'Klienten', zeichnen: klientenBereich },
+  finanzen: { titel: 'Finanzen', zeichnen: finanzenZeichnen },
+  bibliothek: { titel: 'Bibliothek', zeichnen: bibliothekZeichnen }
+};
+let aktuelleAnsicht = 'cockpit';
+let zeichenLauf = 0;
 
-  inhalt.append(termineKarte());
+/** Zeichnet den aktuellen Bereich neu. Ältere, noch laufende Durchgänge verwerfen ihr Ergebnis. */
+async function zeichnen() {
+  const lauf = ++zeichenLauf;
+  const inhalt = document.getElementById('inhalt');
+  const box = document.createDocumentFragment();
+  const ansicht = ANSICHTEN[aktuelleAnsicht];
+  try { await ansicht.zeichnen(box); } catch (e) { console.error(e); box.append(leerzustand('Fehler', 'Dieser Bereich konnte nicht geladen werden.')); }
+  if (lauf !== zeichenLauf) return;
+  document.getElementById('titel').textContent = ansicht.titel;
+  document.getElementById('untertitel').textContent = 'Mark von Daak – Personal Training';
+  inhalt.replaceChildren(box);
+  document.querySelectorAll('.tabs .tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ansicht === aktuelleAnsicht)));
+}
+
+function ansichtWechseln(id) {
+  if (!ANSICHTEN[id]) return;
+  aktuelleAnsicht = id;
+  try { sessionStorage.setItem('coach.ansicht', id); } catch (e) { /* egal */ }
+  window.scrollTo(0, 0);
+  zeichnen();
+}
+
+async function klientenBereich(inhalt) {
+  inhalt.append(segment([['fortschritt', 'Fortschritt'], ['pakete', 'Pakete & Gutscheine']], Cockpit.klientenTab,
+    (id) => { Cockpit.klientenTab = id; zeichnen(); }));
+  const abstand = el('div'); abstand.style.height = '12px'; inhalt.append(abstand);
+  if (Cockpit.klientenTab === 'pakete') return paketeZeichnen(inhalt);
+  return klientenFortschritt(inhalt);
+}
+
+/* --- Übersicht der Klienten --------------------------------------------- */
+async function klientenFortschritt(inhalt) {
+  const liste = (await Klienten.alle()).sort((a, c) => c.bericht.erstellt.localeCompare(a.bericht.erstellt));
 
   const oeffnen = knopf('Fortschrittsdatei öffnen', null, () => document.getElementById('datei').click(), 'plus');
   oeffnen.style.marginBottom = '16px';
@@ -776,7 +811,8 @@ function einstellungenBlatt() {
       modus.append(b);
     });
     inhalt.append(modus);
-    inhalt.append(abschnitt('Daten'));
+    cockpitEinstellungen(inhalt);
+    inhalt.append(abschnitt('Klienten-Daten'));
     inhalt.append(el('p', 'leise', 'Alle Klientendaten liegen nur in diesem Browser auf diesem Gerät. Es gibt keine Sicherung — die Originaldateien in WhatsApp oder Mail bleiben aber erhalten und lassen sich jederzeit erneut öffnen.'));
     inhalt.append(knopf('Alle Klienten löschen', 'knopf--gefahr', async () => {
       if (!confirm('Alle Klientendaten auf diesem Gerät löschen?')) return;
@@ -784,7 +820,7 @@ function einstellungenBlatt() {
       schliessen();
       toast('Alle Klienten gelöscht');
     }));
-    inhalt.append(el('p', 'fusstext mitte', 'Coach-Ansicht · Version 1.0'));
+    inhalt.append(el('p', 'fusstext mitte', 'Coach-Cockpit · Version 2.0'));
   }, { beimSchliessen: zeichnen });
 }
 
@@ -809,6 +845,9 @@ async function starten() {
     if (dateien.length) await dateienEinlesen(dateien);
   };
   document.getElementById('einstellungen-auf').onclick = einstellungenBlatt;
+  document.querySelectorAll('.tabs .tab').forEach((t) => { t.onclick = () => ansichtWechseln(t.dataset.ansicht); });
+  try { const a = sessionStorage.getItem('coach.ansicht'); if (a && ANSICHTEN[a]) aktuelleAnsicht = a; } catch (e) { /* egal */ }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
   // Dateien auch per Ziehen und Ablegen annehmen — praktisch am Computer.
   document.addEventListener('dragover', (e) => e.preventDefault());
@@ -823,6 +862,7 @@ async function starten() {
       'Dieser Browser kann keine Daten speichern. Bitte einen aktuellen Browser ohne privates Fenster verwenden.'));
     return;
   }
+  await Firma.laden();
   await zeichnen();
 
   offlineUndUpdates('../sw.js');
