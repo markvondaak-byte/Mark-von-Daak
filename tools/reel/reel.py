@@ -717,6 +717,29 @@ def sichten(pfad, takt=0.5, ziel=None):
     return bogen
 
 
+def verschriften(pfad, sprache=None):
+    """Sprache im Clip verschriften (faster-whisper, Modell small) – damit
+    Texte im Reel zum Gesagten passen und Wörter auf die Stimme getaktet
+    werden können. Gibt Sätze und Wortzeiten aus."""
+    import tempfile
+    import wave
+    import numpy as np
+    from faster_whisper import WhisperModel
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "ton.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pfad), "-ac", "1",
+                        "-ar", "16000", str(wav)], check=True)
+        w = wave.open(str(wav))
+        audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    modell = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, info = modell.transcribe(audio, language=sprache, vad_filter=True,
+                                   word_timestamps=True)
+    print(f"== {Path(pfad).name} ({info.language})")
+    for seg in segs:
+        print(f"{seg.start:5.1f}–{seg.end:5.1f}  {seg.text.strip()}")
+        print("       " + " ".join(f"{w.word.strip()}@{w.start:.2f}" for w in seg.words))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("yaml", nargs="?")
@@ -724,7 +747,14 @@ def main():
     ap.add_argument("--sichten", metavar="VIDEO", nargs="+",
                     help="Rohaufnahme(n) sichten: Kontaktbogen + Schnitte + Ton")
     ap.add_argument("--takt", type=float, default=0.5, help="Sekunden je Bild beim Sichten")
+    ap.add_argument("--verschriften", metavar="VIDEO", nargs="+",
+                    help="Sprache im Clip verschriften (Sätze + Wortzeiten)")
+    ap.add_argument("--sprache", default=None, help="z. B. de; leer = automatisch")
     a = ap.parse_args()
+    if a.verschriften:
+        for v in a.verschriften:
+            verschriften(v, a.sprache)
+        return
     if a.sichten:
         for v in a.sichten:
             sichten(v, a.takt)

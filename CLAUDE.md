@@ -129,6 +129,24 @@ nach dem **Schnitt-Ablauf in `tools/reel/STIL.md`**: Rohclip mit
 am Stück als `von:`/`bis:` wählen, Vorschau, bauen, YAML unter
 `tools/reel/reels/` committen (Videos nie).
 
+**Wenn Mark Clips/Fotos schickt (auch ohne Text dazu) = Reel daraus bauen.**
+Fester Ablauf, ohne Rückfrage, solange nichts unklar ist:
+1. Voraussetzungen: `pip install -r tools/reel/requirements.txt` (ffmpeg ist da).
+2. Jeden Clip `--sichten` (Kontaktbögen ansehen; Duplikate, Querformat,
+   Story-Exporte mit Stickern erkennen) und Clips mit Sprache
+   `--verschriften --sprache de` – Texte müssen zum Gesagten passen.
+3. Variante wählen (Grundstil, sonst passend: Essen/Alltag → Grundstil mit
+   `schatten: stark`; Montage mit Stimme → Wucht; Stimmung → Kino/Doku-SW).
+4. YAML unter `tools/reel/reels/<datum>-<thema>.yaml`, `--vorschau` ansehen
+   und prüfen (Text verdeckt kein Gesicht/Motiv, kein Zeilenanfang mit „–“,
+   Fotos aufrecht, Motiv wie ein Teller ganz im Bild via `motiv:`).
+5. Bauen, MP4 mit SendUserFile schicken, kurz Ablauf als Tabelle + was nicht
+   verwendet wurde und warum; Caption-Vorschlag + 3–5 Hashtags anbieten.
+6. YAML (und Skriptverbesserungen) committen und pushen.
+Neue Vorbild-Reels von Mark: genauso auswerten (Bild für Bild, Ton,
+Schnitte, Schrift, Positionen messen), in `STIL.md` ergänzen und als
+Variante/Option ins Skript übernehmen.
+
 - 9:16, 1080 × 1920, 14–18 s, **eine durchgehende eigene Trainingsaufnahme**
   ohne Schnitt, leicht kontrastreicher warmer Look.
 - 3–4 kurze Sätze (These → Umdeutung → Zuspitzung → Pointe), weiß, Poppins

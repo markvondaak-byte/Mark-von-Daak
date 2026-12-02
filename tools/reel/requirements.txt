@@ -1,0 +1,6 @@
+# Reel-Generator (tools/reel/reel.py)
+# Außerdem nötig: ffmpeg (Systempaket)
+Pillow>=10
+PyYAML>=6
+numpy
+faster-whisper  # nur für --verschriften
