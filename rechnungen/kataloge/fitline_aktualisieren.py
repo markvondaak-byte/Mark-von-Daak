@@ -107,6 +107,24 @@ def inhalt(d) -> str:
     return f"{menge:g} {einheit}".replace(".", ",")
 
 
+def app_katalog_schreiben():
+    """Katalog zusätzlich als JSON für das FitLine-Cockpit (business/cockpit/katalog.json)."""
+    k = yaml.safe_load(ZIEL.read_text(encoding="utf-8"))
+    aliase = {}
+    for a, z in (k.get("aliase") or {}).items():
+        aliase.setdefault(z, []).append(a)
+    artikel = []
+    for schl, e in (k.get("artikel") or {}).items():
+        artikel.append({"k": schl, "t": e.get("text", schl), "nr": str(e.get("artikelnr", "") or ""),
+                        "d": e.get("detail", ""), "e": e.get("einheit", "Stk."),
+                        "p": None if e.get("preis") is None else round(float(e["preis"]) * 100),
+                        "u": e.get("ust", 7), "a": aliase.get(schl, [])})
+    ziel = HIER.parent.parent / "business" / "cockpit" / "katalog.json"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(json.dumps({"stand": str(k.get("stand", "")), "artikel": artikel}, ensure_ascii=False,
+                               separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     if len(sys.argv) > 1:
         roh = json.loads(Path(sys.argv[1]).read_text())
@@ -194,6 +212,7 @@ def main():
                "  versand:", "    text: Versandkosten", "    einheit: pausch.", "    preis: 0.00",
                "    ust: 7   # folgt der Ware; bei 7 % und 19 % gemischt aufteilen (zweite Position mit ust: 19)", ""]
     ZIEL.write_text("\n".join(zeilen), encoding="utf-8")
+    app_katalog_schreiben()
 
     neu = {p["nr"]: p for p in produkte}
     geaendert = [(p["name"], alt[nr], p["preis"]) for nr, p in neu.items() if nr in alt and alt[nr] is not None and float(alt[nr]) != p["preis"]]

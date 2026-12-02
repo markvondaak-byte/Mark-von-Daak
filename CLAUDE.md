@@ -220,3 +220,17 @@ invoicehome.com. Anleitung: `rechnungen/README.md`.
 - IBAN: aus `rechnungen/privat/bank.yaml` oder, in frischen Sitzungen, aus
   der Umgebungsvariable `RECHNUNG_IBAN` (in der Cloud-Umgebung hinterlegt).
   Fehlt beides, Mark fragen – die IBAN nie in eine committete Datei schreiben.
+
+# FitLine-Cockpit (`business/cockpit/`)
+
+Gegenstück zum Coach-Cockpit (`coaching/coach/`) für Wellness 4 You /
+FitLine: Verkäufe mit Katalog und 20 % Standard-Rabatt, Rechnungen
+FL-JJJJ-NNN, Kunden mit Nachfassen, Eigenbedarf, Buchungen, EÜR, USt,
+Steuer-Rücklage. Anleitung: `business/cockpit/README.md`.
+
+- **Nie unter markvondaak-coaching.de** ausliefern – FitLine bleibt getrennt
+  vom Personal Training (`tools/build_site.py` bricht sonst ab).
+- Gemeinsame Bausteine sind Kopien aus `coaching/` → nach Änderungen dort
+  `python3 business/cockpit/build/sync.py`, dann `VERSION` in
+  `business/cockpit/sw.js` erhöhen.
+- Katalog-Aktualisierung schreibt `business/cockpit/katalog.json` mit.

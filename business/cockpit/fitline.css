@@ -1,0 +1,6 @@
+/* FitLine-Cockpit — Ergänzungen zu app.css und coach/cockpit.css */
+.cockpit-aktionen { grid-template-columns: repeat(3, 1fr); }
+.katalog-treffer { margin: 6px 0 12px; }
+.katalog-treffer .zeile { border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 6px; background: var(--surface-2); }
+.kopf__logo { border-radius: 7px; }
+.druck__zusatz { font-size: 7.5pt; color: #4A5563; margin-top: .8mm; }

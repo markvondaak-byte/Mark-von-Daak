@@ -1,0 +1,80 @@
+/* Coach-Cockpit — Ergänzungen zu app.css */
+.tabs--4 { grid-template-columns: repeat(4, 1fr); }
+
+.cockpit-aktionen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.cockpit-aktionen .knopf:not(:first-child) { padding-left: 6px; padding-right: 6px; font-size: 14px; }
+.cockpit-aktionen .knopf + .knopf { margin-top: 0; }
+.cockpit-aktionen .knopf:first-child { grid-column: 1 / -1; }
+
+.cockpit-kopfzeile { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.cockpit-kopfzeile .segment { margin: 0; }
+.cockpit-kopfzeile select.cockpit-jahr { align-self: flex-end; width: auto; padding: 7px 30px 7px 12px; font-size: 14px; }
+/* Segmente mit vielen Einträgen dürfen schrumpfen statt die Seite zu verbreitern. */
+.segment button { min-width: 0; padding-left: 2px; padding-right: 2px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+
+.zeile__ikon.buchung--ein, .zeile__ikon.rechnung--bezahlt { background: color-mix(in srgb, #16A34A 14%, var(--surface)); color: #15803D; font-weight: 700; }
+.zeile__ikon.buchung--aus { background: color-mix(in srgb, #DC2626 10%, var(--surface)); color: #B91C1C; font-weight: 700; }
+.zeile__ikon.rechnung--offen { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent-ink); font-weight: 700; }
+.zeile__ikon.rechnung--ueber { background: color-mix(in srgb, #DC2626 14%, var(--surface)); color: #B91C1C; font-weight: 700; }
+.zeile__ikon.rechnung--storniert { background: var(--surface-2); color: var(--ink-soft); font-weight: 700; }
+:root[data-theme="dark"] .zeile__ikon.buchung--ein, :root[data-theme="dark"] .zeile__ikon.rechnung--bezahlt { color: #4ADE80; }
+:root[data-theme="dark"] .zeile__ikon.buchung--aus, :root[data-theme="dark"] .zeile__ikon.rechnung--ueber { color: #F87171; }
+
+.position { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 12px 4px; margin-bottom: 10px; background: var(--surface-2); }
+.position__werte { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; }
+.position__werte .feld { margin-bottom: 8px; }
+.position .link-knopf { margin-bottom: 8px; }
+
+.rechnung-summe { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; margin: 12px 0 4px; font-size: 14px; color: var(--ink-soft); }
+.rechnung-summe b { color: var(--ink); font-family: var(--display); font-size: 16px; }
+
+.euer__zeile { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.euer__zeile span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.euer__zeile--leise { color: var(--ink-soft); font-size: 13px; padding-left: 12px; }
+.euer__zeile--leise span:last-child { font-weight: 500; }
+.euer__summe { border-bottom: 0; font-family: var(--display); font-weight: 700; font-size: 15px; padding-top: 10px; }
+
+.wissen { margin: 0; padding-left: 18px; }
+.wissen li { font-size: 14px; margin: 6px 0; line-height: 1.45; }
+
+.vorformatiert { white-space: pre-line; }
+
+/* --- Druck (Rechnung, EÜR) --------------------------------------------- */
+.druck { display: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body.druckmodus > *:not(#druck) { display: none !important; }
+  body.druckmodus { background: #fff !important; }
+  body.druckmodus #druck { display: block; }
+}
+.druck__seite { width: 210mm; min-height: 297mm; padding: 16mm 18mm 14mm 20mm; box-sizing: border-box; display: flex; flex-direction: column;
+  color: #0F1720; background: #fff; font-family: var(--body); font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.druck__kopf { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #38B6FF; padding-bottom: 5mm; }
+.druck__marke { display: flex; align-items: center; gap: 3mm; }
+.druck__marke img { height: 12mm; }
+.druck__marke b { display: block; font-family: var(--display); font-weight: 800; font-size: 13pt; letter-spacing: .03em; }
+.druck__marke span { display: block; font-size: 6.5pt; font-weight: 600; letter-spacing: .3em; color: #0077C2; margin-top: .6mm; }
+.druck__absender { text-align: right; font-size: 8.5pt; color: #4A5563; }
+.druck__ruecksende { margin-top: 12mm; font-size: 7pt; color: #4A5563; text-decoration: underline; }
+.druck__empfaenger { margin-top: 2mm; min-height: 24mm; font-size: 10.5pt; }
+.druck__meta { display: flex; gap: 10mm; margin-top: 6mm; font-size: 9pt; }
+.druck__meta span { display: block; color: #4A5563; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; }
+.druck__seite h1 { font-family: var(--display); font-weight: 800; font-size: 18pt; margin: 9mm 0 4mm; letter-spacing: -.02em; }
+.druck__seite h2 { font-family: var(--display); font-weight: 700; font-size: 12pt; margin: 7mm 0 2mm; }
+.druck__tabelle { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.druck__tabelle th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; color: #0077C2; background: #E6F5FF; padding: 2mm; }
+.druck__tabelle td { padding: 2.2mm 2mm; border-bottom: 1px solid #E3E8EE; vertical-align: top; }
+.druck__tabelle th:nth-last-child(-n+3), .druck__tabelle td:nth-last-child(-n+3) { text-align: right; white-space: nowrap; }
+.druck__tabelle th:nth-child(2), .druck__tabelle td:nth-child(2) { text-align: left; white-space: normal; }
+.druck__tabelle--euer td:first-child { text-align: left; white-space: normal; }
+.druck__tabelle--euer td:last-child { text-align: right; }
+.druck__summenzeile td { font-weight: 700; border-bottom: 0; }
+.druck__summen { margin: 4mm 0 0 auto; width: 95mm; font-size: 9.5pt; }
+.druck__summen > div { display: flex; justify-content: space-between; gap: 6mm; padding: 1.2mm 0; }
+.druck__gesamt { border-top: 1.5px solid #0F1720; margin-top: 1mm; font-weight: 700; font-size: 11pt; }
+.druck__text { margin-top: 8mm; }
+.druck__text p { margin: 0 0 2mm; }
+.druck__klein { font-size: 8pt; color: #4A5563; margin-top: 8mm; }
+.druck__fuss { margin-top: auto; padding-top: 4mm; border-top: 1px solid #E3E8EE; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; font-size: 7pt; color: #4A5563; }

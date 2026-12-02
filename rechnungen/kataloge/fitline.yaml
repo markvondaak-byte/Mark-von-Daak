@@ -1,6 +1,6 @@
 # FitLine-Produktkatalog für Rechnungen – AUTOMATISCH ERZEUGT, nicht von Hand ändern.
 # Neu erzeugen: python3 rechnungen/kataloge/fitline_aktualisieren.py
-# Quelle: offizieller FitLine-Shop Deutschland (fitline.com/de/de-de), Stand 01.12.2026
+# Quelle: offizieller FitLine-Shop Deutschland (fitline.com/de/de-de), Stand 02.12.2026
 #
 # Preise = Endkundenpreise inkl. USt. Steuersatz je Produkt so, wie FitLine ihn
 # deklariert (Nahrungsergänzung 7 %, Kosmetik und Shop-Artikel 19 %; Ausnahmen
@@ -12,7 +12,7 @@
 
 katalog: FitLine
 preise: brutto
-stand: 2026-12-01
+stand: 2026-12-02
 
 aliase:
   acti: activize-oxyplus
@@ -148,8 +148,8 @@ artikel:
     ust: 19
   cleansing-tonic:
     text: "FitLine Cleansing Tonic"
-    detail: "Art.-Nr. 0116007 · 200 ml"
-    artikelnr: "0116007"
+    detail: "Art.-Nr. 0116200 · 200 ml"
+    artikelnr: "0116200"
     einheit: Stk.
     preis: 26.90
     ust: 19
@@ -850,7 +850,7 @@ artikel:
     artikelnr: "0707014"
     einheit: Stk.
     preis: 44.90
-    ust: 7
+    ust: 7   # derzeit nicht lieferbar
   microsolve-plus-heart-duo:
     text: "FitLine microSolve+ Heart Duo"
     detail: "Art.-Nr. 0712063 · 51 ml"
