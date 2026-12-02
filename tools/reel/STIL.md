@@ -66,6 +66,11 @@ Monotonie zu meistern, …“) geht auch – dann `text_start: 3.0`.
    Tonspur der Clips mit Sprache vorher verschriften (faster-whisper,
    Modell `small`, Audio als 16-kHz-WAV), damit die Sätze zum Gesagten
    passen. Story-Exporte mit eingebrannten Stickern nicht verwenden.
+   Fotos (Handy) werden nach ihrer EXIF-Drehung aufgerichtet. Soll ein
+   Motiv (z. B. der fertige Teller) **ganz** im Bild sein: beim Foto-Clip
+   `motiv: [x0, y0, x1, y1]` (Anteile im aufrechten Foto), optional
+   `motiv_breite` (0.86) und `motiv_y` (0.42 = über dem Text). Lücken füllt
+   das weichgezeichnete Foto.
 5. **Prüfen:** `--vorschau` → ein Bild je Satz + Endkarte; Text darf
    Gesicht nicht verdecken, Wasserzeichen nicht auf dem Kopf liegen.
 6. **Bauen** ohne `--vorschau`, MP4 mit SendUserFile schicken, dazu

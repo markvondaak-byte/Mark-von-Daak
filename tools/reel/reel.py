@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HIER = Path(__file__).resolve().parent
 WURZEL = HIER.parents[1]
@@ -252,8 +252,11 @@ def clip_frames(clip, look):
         pfad = (WURZEL / pfad) if (WURZEL / pfad).exists() else pfad
     if pfad.suffix.lower() in BILDENDUNGEN:
         dauer = float(clip.get("dauer", 4))
-        foto = Image.open(pfad).convert("RGB")
+        foto = ImageOps.exif_transpose(Image.open(pfad)).convert("RGB")  # Handy-Drehung
         fw, fh = foto.size
+        if clip.get("motiv"):
+            yield from _foto_einpassen(foto, clip, dauer, look)
+            return
         s = max(B / fw, H / fh) * 1.10
         foto = foto.resize((round(fw * s), round(fh * s)), Image.LANCZOS)
         n = round(dauer * FPS)
@@ -291,6 +294,43 @@ def clip_frames(clip, look):
     finally:
         proc.stdout.close()
         proc.wait()
+
+
+def _foto_einpassen(foto, clip, dauer, look):
+    """Foto so setzen, dass das Motiv (z. B. der Teller) ganz im Bild ist.
+
+    motiv: [x0, y0, x1, y1] als Anteile des Fotos (0–1)
+    motiv_breite: Anteil der Bildbreite (Standard 0.86)
+    motiv_y: Mitte des Motivs als Anteil der Höhe (Standard 0.42 – über dem Text)
+    Lücken füllt dasselbe Foto, groß, weichgezeichnet und abgedunkelt; die
+    Kanten des Vordergrunds laufen weich aus. Leichte Fahrt hinein (+4 %)."""
+    fw, fh = foto.size
+    x0, y0, x1, y1 = clip["motiv"]
+    mw, mh = (x1 - x0) * fw, (y1 - y0) * fh
+    breite = float(clip.get("motiv_breite", 0.86))
+    s = min(breite * B / mw, 0.62 * H / mh)
+    mitte = ((x0 + x1) / 2 * fw, (y0 + y1) / 2 * fh)
+    ziel = (B / 2, H * float(clip.get("motiv_y", 0.42)))
+
+    hs = max(B / fw, H / fh) * 1.15
+    hg = foto.resize((round(fw * hs), round(fh * hs)), Image.LANCZOS)
+    hg = hg.crop(((hg.width - B) // 2, (hg.height - H) // 2,
+                  (hg.width - B) // 2 + B, (hg.height - H) // 2 + H))
+    hg = hg.filter(ImageFilter.GaussianBlur(40))
+    hg = Image.blend(hg, Image.new("RGB", (B, H), (0, 0, 0)), 0.35)
+
+    n = round(dauer * FPS)
+    for i in range(n):
+        z = s * lerp(1.0, 1.04, glatt(i / max(n - 1, 1)))
+        vw, vh = round(fw * z), round(fh * z)
+        vg = foto.resize((vw, vh), Image.BICUBIC)
+        maske = Image.new("L", (vw, vh), 0)
+        rand = 60
+        ImageDraw.Draw(maske).rectangle([rand, rand, vw - rand, vh - rand], fill=255)
+        maske = maske.filter(ImageFilter.GaussianBlur(rand / 2))
+        bild = hg.copy()
+        bild.paste(vg, (round(ziel[0] - mitte[0] * z), round(ziel[1] - mitte[1] * z)), maske)
+        yield _look(bild) if look else bild
 
 
 def _look(bild):

@@ -13,7 +13,10 @@ clips:
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/6a45c17a-IMG_1609.mov
     bis: 6.0                  # Hüttenkäse-Becher im Bild bei ca. 1,8–3,6 s
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/254f1c39-image.jpg
-    dauer: 7                  # fertiger Teller, darunter die Endkarte
+    dauer: 8                  # fertiger Teller, darunter die Endkarte
+    motiv: [0.0, 0.225, 0.99, 0.80]   # Teller im Foto (Anteile) – ganz zeigen
+    motiv_breite: 0.86
+    motiv_y: 0.42             # Teller oben, Text darunter frei
 
 texte:
   - text: "Gesund essen muss nicht kompliziert sein."
