@@ -1,0 +1,28 @@
+# Variante WUCHT (nach Gymshark „Winter Arc“): Hook in großen, schmalen
+# Versalien, Wort für Wort zur eigenen Stimme; danach schnelle Schnitte im
+# Beat (0,3–1,2 s je Clip); kühler Look. Länge 15–25 s.
+# Zeilen mit | trennen, *Zeile* = groß. Eigene Sprachaufnahme: ton_original.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/vorlage-wucht.mp4
+look: kalt
+textart: wucht
+clips:
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 4
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 7
+texte:
+  - text: "Glückwunsch."
+    von: 0.3
+    bis: 1.3
+    y: 0.62
+    ausrichtung: mitte
+  - text: "Der Dezember|*ist fast rum*"
+    von: 1.3
+    bis: 3.4
+    y: 0.20
+  - text: "Deine nächste|*Aufgabe:*|*dranbleiben.*"
+    von: 4.0
+    bis: 7.0
+    y: 0.18
+endkarte: 4.0

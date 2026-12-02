@@ -234,6 +234,85 @@ def einfuegen(rahmen, sprite, x, y, deckkraft=1.0):
     rahmen.alpha_composite(sprite, (int(round(x)), int(round(y))))
 
 
+
+# ------------------------------------------------- Varianten-Bausteine ----
+WUCHT_SCHRIFT = FONTS / "Anton-Regular.ttf"      # schmale, schwere Versalien
+WUCHT_GROSS = 168
+WUCHT_KLEIN = 72
+MARKE_SCHRIFT = FONTS / "Poppins-BoldItalic.ttf"
+MARKE_GROESSE = 44
+MARKE_Y = 0.773
+MARKE_FARBE = (236, 222, 190)                     # helles Gold wie im Vorbild
+BALKEN = 240                                      # px oben/unten → Bildfeld 3:4
+
+
+def marke_sprite(text):
+    """Schräger, gesperrter Markenschriftzug unten mittig (Vorbild @gym.zenoz)."""
+    font = schrift(MARKE_SCHRIFT, MARKE_GROESSE)
+    text = " ".join(text.upper())                    # gesperrt
+    text = text.replace("   ", "     ")              # Wortabstand größer
+    w = int(font.getlength(text)) + 20
+    ebene = Image.new("RGBA", (w, MARKE_GROESSE + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(ebene).text((10, 6), text, font=font, fill=MARKE_FARBE + (255,))
+    return mit_schatten(ebene, 210, 5, 2)[0]
+
+
+_wortsprites = {}
+
+
+def wort_sprite(wort, groesse):
+    key = (wort, groesse)
+    if key not in _wortsprites:
+        font = schrift(WUCHT_SCHRIFT, groesse)
+        w = int(font.getlength(wort)) + 8
+        ebene = Image.new("RGBA", (w, int(groesse * 1.35)), (0, 0, 0, 0))
+        ImageDraw.Draw(ebene).text((4, 0), wort, font=font, fill=(255, 255, 255, 255))
+        _wortsprites[key] = mit_schatten(ebene, 170, 9, 3)
+    return _wortsprites[key]
+
+
+def wucht_layout(tx):
+    """Zeilen aus „klein|*GROSS*“ → Liste (wort, größe, x, y) + Zeitplan je Wort."""
+    zeilen = [z.strip() for z in tx["text"].split("|")]
+    ausr = tx.get("ausrichtung", "links")
+    y = H * float(tx.get("y", 0.20))
+    rand_x = B * 0.065
+    woerter = []
+    for z in zeilen:
+        gross = z.startswith("*") and z.endswith("*")
+        z = z.strip("*").upper()
+        g = WUCHT_GROSS if gross else WUCHT_KLEIN
+        font = schrift(WUCHT_SCHRIFT, g)
+        # zu breite große Zeilen verkleinern
+        while font.getlength(z) > B * 0.87 and g > 60:
+            g -= 6
+            font = schrift(WUCHT_SCHRIFT, g)
+        breite = font.getlength(z)
+        x = rand_x if ausr == "links" else (B - breite) / 2
+        luecke = font.getlength(" ")
+        for w in z.split():
+            woerter.append((w, g, x, y))
+            x += font.getlength(w) + luecke
+        y += g * (1.02 if gross else 1.12)
+    dauer = tx["bis"] - tx["von"]
+    takt = float(tx.get("wort_takt", min(0.32, dauer * 0.7 / max(len(woerter), 1))))
+    return [(w, g, x, y, tx["von"] + i * takt) for i, (w, g, x, y) in enumerate(woerter)]
+
+
+_korn = []
+
+
+def korn(n):
+    if not _korn:
+        import random
+        rnd = random.Random(7)
+        for _ in range(4):
+            k = Image.effect_noise((B // 2, H // 2), 48).resize((B, H), Image.BILINEAR)
+            _korn.append(Image.merge("RGB", (k, k, k)))
+            rnd.random()
+    return _korn[n % len(_korn)]
+
+
 # ------------------------------------------------------------ Aufnahmen ----
 def probe_dauer(pfad):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -244,6 +323,45 @@ def probe_dauer(pfad):
 
 BILDENDUNGEN = {".jpg", ".jpeg", ".png", ".webp"}
 
+# Farblooks (ffmpeg-Filter). Abgeleitet aus den Vorbildern:
+#   standard – leicht kontrastreich, warm (Vorbilder 1+2, Gym-Clips)
+#   warm     – Kino-Amber: tiefe Schatten, goldene Lichter, Vignette (@gym.zenoz)
+#   kalt     – kühle Blau-/Petrol-Schatten, neutrale Haut (Gymshark „Winter Arc“)
+#   sw       – Schwarzweiß, harter Kontrast, Filmkorn (Backstage-Doku)
+LOOKS = {
+    "standard": "eq=contrast=1.08:brightness=-0.015:saturation=1.06,"
+                "colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02",
+    "warm": "eq=contrast=1.16:brightness=-0.035:saturation=1.08,"
+            "colorbalance=rs=0.02:bs=-0.06:rm=0.07:gm=0.01:bm=-0.09:rh=0.05:bh=-0.07,"
+            "vignette=angle=0.5",
+    "kalt": "eq=contrast=1.12:brightness=-0.02:saturation=0.92,"
+            "colorbalance=rs=-0.05:gs=0.01:bs=0.09:rm=-0.01:bm=0.03:rh=0.04:bh=-0.02,"
+            "vignette=angle=0.45",
+    "sw": "hue=s=0,eq=contrast=1.28:brightness=-0.03,vignette=angle=0.5",
+}
+
+
+def look_filter(look):
+    if look is True or look is None:
+        return LOOKS["standard"]
+    if look is False:
+        return None
+    return LOOKS[look]
+
+
+def _bild_filtern(bild, filt):
+    """Ein Foto einmal durch denselben ffmpeg-Filter schicken wie die Videos."""
+    if not filt:
+        return bild
+    w, h = bild.size
+    w, h = w - w % 2, h - h % 2
+    bild = bild.crop((0, 0, w, h))
+    out = subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                          "-s", f"{w}x{h}", "-i", "-", "-vf", filt + ",format=rgb24",
+                          "-f", "rawvideo", "-"], input=bild.tobytes(),
+                         capture_output=True, check=True).stdout
+    return Image.frombytes("RGB", (w, h), out)
+
 
 def clip_frames(clip, look):
     """Liefert Einzelbilder (PIL, 1080 × 1920) eines Clips."""
@@ -253,6 +371,7 @@ def clip_frames(clip, look):
     if pfad.suffix.lower() in BILDENDUNGEN:
         dauer = float(clip.get("dauer", 4))
         foto = ImageOps.exif_transpose(Image.open(pfad)).convert("RGB")  # Handy-Drehung
+        foto = _bild_filtern(foto, look_filter(look))
         fw, fh = foto.size
         if clip.get("motiv"):
             yield from _foto_einpassen(foto, clip, dauer, look)
@@ -268,17 +387,15 @@ def clip_frames(clip, look):
             cy = foto.height / 2 - lerp(0, foto.height * 0.02, t)
             box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
             bild = foto.resize((B, H), Image.BICUBIC, box=box)
-            yield _look(bild) if look else bild
+            yield bild
         return
 
     von = float(clip.get("von", 0))
     bis = clip.get("bis")
     filt = (f"scale={B}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
             f"crop={B}:{H},fps={FPS},format=rgb24")
-    if look:
-        # Vorbild: etwas mehr Kontrast, satte Schwärzen, warme Hauttöne
-        filt = ("eq=contrast=1.08:brightness=-0.015:saturation=1.06,"
-                "colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02," + filt)
+    if look_filter(look):
+        filt = look_filter(look) + "," + filt
     cmd = ["ffmpeg", "-v", "error", "-ss", str(von)]
     if bis is not None:
         cmd += ["-t", str(float(bis) - von)]
@@ -330,13 +447,7 @@ def _foto_einpassen(foto, clip, dauer, look):
         maske = maske.filter(ImageFilter.GaussianBlur(rand / 2))
         bild = hg.copy()
         bild.paste(vg, (round(ziel[0] - mitte[0] * z), round(ziel[1] - mitte[1] * z)), maske)
-        yield _look(bild) if look else bild
-
-
-def _look(bild):
-    from PIL import ImageEnhance
-    bild = ImageEnhance.Contrast(bild).enhance(1.08)
-    return ImageEnhance.Color(bild).enhance(1.06)
+        yield bild
 
 
 def clip_dauer(clip):
@@ -354,7 +465,7 @@ def clip_dauer(clip):
 def zeitplan(cfg, gesamt):
     end_start = gesamt - float(cfg.get("endkarte", 4.0))
     start = float(cfg.get("text_start", 0.5))
-    texte = [t if isinstance(t, dict) else {"text": t} for t in cfg["texte"]]
+    texte = [t if isinstance(t, dict) else {"text": t} for t in cfg.get("texte") or []]
     frei = [t for t in texte if "von" not in t]
     if frei:
         schritt = (end_start - start) / len(texte)
@@ -380,6 +491,29 @@ def bauen(cfg, vorschau=False):
     texte, end_start = zeitplan(cfg, gesamt)
     wechsel = cfg.get("wasserzeichen_wechsel", WZ_WECHSEL * end_start)
 
+    textart = cfg.get("textart", "satz")            # satz | wucht
+    if textart == "wucht":
+        for tx in texte:
+            tx["layout"] = wucht_layout(tx)
+    marke = marke_sprite(cfg["marke"]) if cfg.get("marke") else None
+    balken = bool(cfg.get("balken"))
+    grenzen, anfang = [], 0.0
+    for c, d in zip(clips, dauern):
+        if c.get("blende") == "schwarz" and anfang > 0:
+            grenzen.append(anfang)
+        anfang += d
+    if cfg.get("look") == "sw":
+        print("Look: Schwarzweiß mit Filmkorn")
+
+    def schwarzblende(t):
+        f = 1.0
+        for b in grenzen:
+            if b - 0.25 <= t < b:
+                f = min(f, 1 - (t - (b - 0.25)) / 0.25)
+            elif b <= t < b + 0.4:
+                f = min(f, glatt((t - b) / 0.4))
+        return f
+
     wz_handle = handle_sprite(handle, WZ_HANDLE)
     end_handle, end_rand = mit_schatten(handle_sprite(handle, END_HANDLE), 120, 6)
 
@@ -394,9 +528,36 @@ def bauen(cfg, vorschau=False):
         print(f"  {t['von']:5.1f}–{t['bis']:5.1f} s  {t['text']}")
 
     def setzen(rahmen, t):
+        if cfg.get("look") == "sw":
+            rahmen = Image.blend(rahmen, korn(round(t * FPS)), 0.07)
+        f = schwarzblende(t)
+        if f < 1:
+            rahmen = Image.blend(Image.new("RGB", rahmen.size), rahmen, f)
         rahmen = rahmen.convert("RGBA")
-        # 1) Satz im unteren Drittel
-        for i, tx in enumerate(texte):
+        if balken:
+            d = ImageDraw.Draw(rahmen)
+            d.rectangle([0, 0, B, BALKEN], fill=(0, 0, 0, 255))
+            d.rectangle([0, H - BALKEN, B, H], fill=(0, 0, 0, 255))
+        if marke is not None and t < end_start:
+            einfuegen(rahmen, marke, (B - marke.width) / 2, H * MARKE_Y - marke.height / 2,
+                      glatt((t - 0.2) / 0.4))
+        # 1a) Wucht-Text: Wort für Wort, große Versalien
+        if textart == "wucht":
+            for tx in texte:
+                if tx["von"] <= t < tx["bis"]:
+                    for w, g, x, y, ab in tx["layout"]:
+                        if t < ab:
+                            continue
+                        sp, rd = wort_sprite(w, g)
+                        p = glatt((t - ab) / 0.12)
+                        if p < 1:
+                            z = lerp(1.22, 1.0, p)
+                            sp = sp.resize((round(sp.width * z), round(sp.height * z)),
+                                           Image.BILINEAR)
+                        einfuegen(rahmen, sp, x - rd - (sp.width - wort_sprite(w, g)[0].width) / 2,
+                                  y - rd - (sp.height - wort_sprite(w, g)[0].height) / 2, p)
+        # 1b) Satz im unteren Drittel
+        for i, tx in enumerate(texte if textart == "satz" else []):
             if tx["von"] <= t < tx["bis"]:
                 sprite, rand = textsprite(tx["text"])
                 deck = glatt((t - tx["von"]) / TEXT_EINBLENDEN) if i == 0 else 1.0
@@ -446,8 +607,10 @@ def bauen(cfg, vorschau=False):
             yield from clip_frames(clip, look)
 
     if vorschau:
-        zeiten = [texte[0]["von"] + 0.5] + [t["von"] + 0.6 for t in texte[1:]] + \
-                 [end_start + 1.5]
+        zeiten = [t["von"] + (1.2 if textart == "wucht" else 0.6) for t in texte] + \
+                 [z + 0.5 for z in grenzen] + [end_start + 1.5]
+        if not texte:
+            zeiten = [1.0, end_start / 2] + zeiten
         ziel = {round(z * FPS) for z in zeiten}
         bilder = []
         for i, f in enumerate(alle_frames()):

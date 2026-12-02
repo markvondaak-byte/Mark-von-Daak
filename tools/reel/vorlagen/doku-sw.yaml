@@ -1,0 +1,17 @@
+# Variante DOKU-SW (nach dem Cbum-Olympia-Edit): Schwarzweiß mit Filmkorn,
+# Backstage → Auftritt, Schnitte alle 2–5 s, Schwarzblende vor dem großen
+# Moment; Einstieg mit O-Ton (Ansage/Stimme), dann Musik. Länge 20–50 s.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/vorlage-doku-sw.mp4
+look: sw
+clips:
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 5
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 6
+    blende: schwarz
+texte:
+  - text: "Keiner sieht die Arbeit davor."
+    von: 0.5
+    bis: 5.0
+endkarte: 4.0

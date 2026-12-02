@@ -1,0 +1,16 @@
+# Variante KINO (nach @gym.zenoz): Kinobalken, Amber-Look, Markenschriftzug
+# unten, ruhige Schnitte im Takt (alle 3–4 s), Schwarzblenden zwischen
+# Abschnitten. Länge 20–60 s. Musik: episch/cineastisch aus der App-Bibliothek.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/vorlage-kino.mp4
+look: warm
+balken: true
+marke: "Mark von Daak"
+clips:
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 5
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 6
+    blende: schwarz           # Schwarzblende vor diesem Clip
+texte: []                     # Kino-Variante: meist ohne Sätze, nur Marke
+endkarte: 4.0

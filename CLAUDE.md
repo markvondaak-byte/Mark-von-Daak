@@ -136,6 +136,15 @@ am Stück als `von:`/`bis:` wählen, Vorschau, bauen, YAML unter
   einmal, harter Wechsel; Variante „erst 3 s Bewegung, dann Text“.
 - Kleines Instagram-Zeichen + Handle oben rechts, wechselt nach ~⅔ nach
   links; Endkarte ~4 s: Bild gedimmt, großes Zeichen + Handle.
+- Varianten (siehe `tools/reel/STIL.md`, Muster `tools/reel/vorlagen/`):
+  **Wucht** (gesprochener Hook, große Versalien Wort für Wort, schnelle
+  Schnitte, kühl), **Kino** (Balken, Amber, Schriftzug „MARK VON DAAK“,
+  Schwarzblenden), **Doku-SW** (Schwarzweiß, O-Ton-Einstieg). Ohne Angabe
+  den Grundstil nehmen; passt eine Variante klar besser, kurz vorschlagen.
+- Große Vorbild-/Rohvideos kommen über Google Drive: Datei per Drive-Suche
+  finden, Mark „Jeder mit dem Link“ freigeben lassen, dann mit
+  `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`
+  laden; danach an das Zurücksetzen der Freigabe erinnern.
 - Handle Standard `@markvondaak.coaching` (für Buch-/andere Themen ggf.
   anderes Profil – fragen, wenn unklar).
 - Kein Sprecher; Musik in der App aus der Bibliothek wählen (oder lizenzierte

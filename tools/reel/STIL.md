@@ -89,3 +89,26 @@ Monotonie zu meistern, …“) geht auch – dann `text_start: 3.0`.
   auf das eigene Profil hinzuweisen; nicht verzerren oder umgestalten.
 - Schriften Poppins und Bebas Neue liegen unter der SIL Open Font License
   in `tools/reel/fonts/`.
+
+## Varianten (aus drei weiteren Vorbildern vom 02.12.2026)
+
+Alle drei Vorbilder nutzen **dieselbe Wasserzeichen- und Endkarten-Vorlage**
+wie der Grundstil (kleines Instagram-Zeichen oben rechts → Wechsel nach
+links, Endkarte mit großem Zeichen). Die bleibt also in jeder Variante.
+Fertige Muster: `tools/reel/vorlagen/*.yaml`.
+
+| Variante | Vorbild (ausgewertet) | Merkmale | YAML-Schalter |
+|---|---|---|---|
+| **Grundstil** | Discipline-/Monotonie-Reels | eine Aufnahme, Sätze unten, warm | (Standard) |
+| **Wucht** | Gymshark „Winter Arc“, 23,6 s | Hook **gesprochen** (0–7 s) + Wort für Wort in großen schmalen Versalien („CONGRATULATIONS.“ / „YOU’RE HALFWAY *THROUGH*“ / „YOUR NEXT *CHALLENGE*“ / „IS TO *LOCK IN.*“), kleine Zeile + große Schlüsselzeile, meist linksbündig oben (~20 % Höhe); danach **schnelle Schnitte im Beat** (0,2–1,2 s, ~50 Schnitte); kühler Petrol-Look mit warmen Lichtern | `textart: wucht`, `look: kalt`, Texte `"klein|*GROSS*"`, `y`, `ausrichtung`, viele kurze Clips mit `von`/`bis` |
+| **Kino** | @gym.zenoz (Cbum), 65,6 s | **Kinobalken** oben/unten (Bildfeld 3:4), Amber-Look mit tiefen Schatten und Vignette, schräger, gesperrter **Markenschriftzug** in hellem Gold unten mittig, anfangs lange Einstellungen, dann Schnitte alle ~3,5 s im Takt, **Schwarzblenden** zwischen Abschnitten; keine Sätze, nur Musik | `look: warm`, `balken: true`, `marke: "Mark von Daak"`, Clip-Schalter `blende: schwarz` |
+| **Doku-SW** | Cbum Olympia-Edit, 50,3 s | **Schwarzweiß**, harter Kontrast, Korn; Geschichte Backstage → Bühne; Einstieg mit **O-Ton** (Stadionansage), dann Musik; Schnitte alle 2–5 s; Schwarzblende vor dem großen Moment | `look: sw`, `blende: schwarz`, `ton_original: true` für den O-Ton |
+
+Hinweise:
+- Die Vorbilder sind fremde Edits mit fremden Aufnahmen und kommerzieller
+  Musik (u. a. Jay-Z, Egzod) – nur die **Machart** wird übernommen.
+- Wucht lebt von der eigenen Stimme: Mark spricht den Hook ein (Handy reicht),
+  `ton_original: true` beim ersten Clip, Text Wort für Wort darauf takten
+  (Wortzeiten aus der Verschriftung, `wort_takt:` je Satz).
+- Für Montagen viele kurze Clips aus mehreren Aufnahmen; Schnitte auf die
+  Schläge der Musik legen (Musik vorher wählen, Schlagzeiten notieren).
