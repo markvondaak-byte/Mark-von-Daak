@@ -30,12 +30,29 @@ GRUPPEN = {
 
 # Texte der Inhaltsleiste: (fett, Zusatz)
 TEXTE = {
-    "activize": ("6× Activize", "(nach Wahl)"),
-    "beauty": ("3× Beauty", ""),
-    "cbalance": ("3× C-Balance", ""),
-    "proshape": ("3× Proshape", "(Amino)"),
-    "zellschutz": ("3× Zellschutz", "(Antioxy®)"),
+    "activize": ("Activize", "(nach Wahl)"),
+    "beauty": ("Beauty", ""),
+    "cbalance": ("C-Balance", ""),
+    "proshape": ("Proshape", "(Amino)"),
+    "zellschutz": ("Zellschutz", "(Antioxy®)"),
 }
+# Mengen auf dem Gruppenfoto
+MENGE_GRUPPE = {"activize": 6, "beauty": 3, "cbalance": 3, "proshape": 3, "zellschutz": 3}
+
+# Einzelne Dosen/Packungen (vorderste Reihe) in der Vorlage: x0, y0, x1, y1
+EINZEL = {
+    "activize": (162, 425, 283, 600),
+    "beauty": (550, 402, 673, 600),
+    "cbalance": (808, 433, 992, 600),
+    "proshape": (1001, 408, 1116, 600),
+    "zellschutz": (1277, 430, 1409, 600),
+}
+
+# Kleine Packs aus Einzelprodukten: (slug, Name, Zeile, [(Produkt, Menge)])
+MINI_PAKETE = [
+    ("mini", "Mini-Pack", "Von allem etwas",
+     [("activize", 2), ("beauty", 1), ("cbalance", 1), ("proshape", 1), ("zellschutz", 1)]),
+]
 
 PAKETE = [
     ("komplett", "Komplett-Pack", "Alles drin für Dezember",
@@ -113,26 +130,53 @@ def produktzeile(vorlage, schluessel):
     return zeile
 
 
+def einzel_maske(b, h):
+    m = Image.new("L", (b, h), 0)
+    ImageDraw.Draw(m).rounded_rectangle([3, 2, b - 4, h - 20], radius=14, fill=255)
+    return m.filter(ImageFilter.GaussianBlur(4))
+
+
+def produktzeile_einzeln(vorlage, posten):
+    """Einzelne Dosen nebeneinander, unten bündig wie im Original."""
+    y0, _ = ZEILE_Y
+    zeile = leerer_hintergrund(vorlage)
+    teile = []
+    for s, menge in posten:
+        teile += [(vorlage.crop(EINZEL[s]), EINZEL[s][1])] * menge
+    luecke = 22
+    gesamt = sum(t.width for t, _ in teile) + luecke * (len(teile) - 1)
+    x = (vorlage.width - gesamt) // 2
+    for t, top in teile:
+        zeile.paste(t, (x, top - y0), einzel_maske(t.width, t.height))
+        x += t.width + luecke
+    return zeile
+
+
 def haken(d, x, y, g):
     d.line([(x, y + g * 0.5), (x + g * 0.38, y + g * 0.88), (x + g, y)],
            fill=HAKEN, width=max(4, int(g * 0.2)), joint="curve")
 
 
-def inhaltsleiste(bild, schluessel):
+def inhaltsleiste(bild, posten):
+    """posten: Liste von (Produkt, Menge)."""
     d = ImageDraw.Draw(bild)
     # weißen Listenbereich rechts der roten Marke leeren
     d.rectangle([386, 619, 1613, 674], fill=(249, 245, 242))
-    f_fett = font("Bold", 25)
-    f_zusatz = font("Medium", 21)
-    elemente = []
-    for s in schluessel:
-        fett, zusatz = TEXTE[s]
-        w = 28 + 10 + d.textlength(fett, font=f_fett)
-        if zusatz:
-            w += 8 + d.textlength(zusatz, font=f_zusatz)
-        elemente.append((fett, zusatz, w))
-    breite = sum(e[2] for e in elemente)
     frei = 1585 - 395
+    for g in range(25, 15, -1):  # Schrift verkleinern, bis alles passt
+        f_fett = font("Bold", g)
+        f_zusatz = font("Medium", g - 4)
+        elemente = []
+        for s, menge in posten:
+            fett, zusatz = TEXTE[s]
+            fett = f"{menge}× {fett}"
+            w = 28 + 10 + d.textlength(fett, font=f_fett)
+            if zusatz:
+                w += 8 + d.textlength(zusatz, font=f_zusatz)
+            elemente.append((fett, zusatz, w))
+        breite = sum(e[2] for e in elemente)
+        if breite + 30 * (len(elemente) - 1) <= frei:
+            break
     abstand = min(70, (frei - breite) / max(1, len(elemente) - 1)) if len(elemente) > 1 else 0
     x = 395 + (frei - breite - abstand * (len(elemente) - 1)) / 2
     ym = 646
@@ -192,7 +236,22 @@ def bauen():
         for i in range(24):
             dm.line([(0, i), (zeile.width, i)], fill=int(255 * i / 24))
         bild.paste(zeile, (0, ZEILE_Y[0]), m)
-        inhaltsleiste(bild, schluessel)
+        inhaltsleiste(bild, [(k, MENGE_GRUPPE[k]) for k in schluessel])
+        angebotsbalken(bild, vorlage, name, zeile2)
+        ziel = OUT / f"action-pack-{slug}.jpg"
+        bild.save(ziel, quality=95)
+        print(ziel)
+
+    for slug, name, zeile2, posten in MINI_PAKETE:
+        bild = vorlage.copy()
+        zeile = produktzeile_einzeln(vorlage, posten)
+        # kurzer Übergang, damit keine Dosendeckel der Vorlage durchscheinen
+        m = Image.new("L", zeile.size, 255)
+        dm = ImageDraw.Draw(m)
+        for i in range(9):
+            dm.line([(0, i), (zeile.width, i)], fill=int(255 * i / 9))
+        bild.paste(zeile, (0, ZEILE_Y[0]), m)
+        inhaltsleiste(bild, posten)
         angebotsbalken(bild, vorlage, name, zeile2)
         ziel = OUT / f"action-pack-{slug}.jpg"
         bild.save(ziel, quality=95)
