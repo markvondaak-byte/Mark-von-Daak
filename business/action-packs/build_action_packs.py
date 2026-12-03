@@ -217,9 +217,30 @@ def angebotsbalken(bild, vorlage, name, zeile2):
     d.text((rx, 818), "Jetzt anfragen!", font=font("Black", 50), fill=(255, 250, 240), anchor="mm")
 
 
+def ohne_rabatt(vorlage):
+    """Rabatt-Kugel oben rechts entfernen: Fläche zwischen den Hintergrund-
+    spalten links (x 1298) und rechts (x 1664) waagerecht auffüllen."""
+    x0, x1, y1 = 1298, 1664, 392
+    links = _randfarben(vorlage, x0 - 4, x0 + 1, 0, y1)
+    rechts = _randfarben(vorlage, x1, x1 + 6, 0, y1)
+    flaeche = Image.new("RGB", (x1 - x0, y1))
+    px = flaeche.load()
+    for y in range(y1):
+        for x in range(x1 - x0):
+            t = x / (x1 - x0 - 1)
+            px[x, y] = tuple(int(links[y][k] * (1 - t) + rechts[y][k] * t) for k in range(3))
+    flaeche = flaeche.filter(ImageFilter.GaussianBlur(6))
+    m = Image.new("L", flaeche.size, 0)
+    ImageDraw.Draw(m).rectangle([8, 0, flaeche.width - 9, y1 - 16], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(6))
+    bild = vorlage.copy()
+    bild.paste(flaeche, (x0, 0), m)
+    return bild
+
+
 def bauen():
     OUT.mkdir(exist_ok=True)
-    vorlage = Image.open(HIER / "vorlage.jpg").convert("RGB")
+    vorlage = ohne_rabatt(Image.open(HIER / "vorlage.jpg").convert("RGB"))
     for slug, name, zeile2, schluessel in PAKETE:
         bild = vorlage.copy()
         if len(schluessel) == len(GRUPPEN):
