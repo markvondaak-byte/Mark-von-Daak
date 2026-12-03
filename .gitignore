@@ -34,3 +34,6 @@ unterlagen/kunden/
 rechnungen/belege/
 rechnungen/privat/
 rechnungen/out/
+
+# Action-Pack-Bilder (werden gebaut)
+business/action-packs/out/
