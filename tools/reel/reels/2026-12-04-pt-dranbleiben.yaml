@@ -1,0 +1,21 @@
+# Reel Personal Training 3: Für wen? (Variante Kino mit Sätzen).
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-04-pt-dranbleiben.mp4
+look: warm
+balken: true
+marke: "Mark von Daak"
+clips:
+  - datei: assets/mark-portrait.webp
+    dauer: 6
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 6
+    blende: schwarz
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 6
+    blende: schwarz
+texte:
+  - "Du weißt, was zu tun wäre."
+  - "Aber Job, Familie und Alltag kommen dazwischen."
+  - "Darum: feste Termine, ein klarer Plan und ein Coach, der zu dir kommt."
+schatten: stark
+endkarte: 4.0

@@ -1,0 +1,20 @@
+# Reel Personal Training 1: Mobiles Training (Grundstil). Fotos von der Website.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-04-pt-ich-komme-zu-dir.mp4
+clips:
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 5
+    motiv: [0.12, 0.02, 0.88, 0.62]   # Nahaufnahme Gesicht
+    motiv_breite: 1.0
+    motiv_y: 0.36
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 5
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 7
+texte:
+  - "Keine Zeit fürs Studio?"
+  - "Dann komme ich zu dir – nach Hause, ins Büro oder in den Park."
+  - "Equipment bringe ich mit. Du musst nur anfangen."
+  - "Mobiles Personal Training in Wolfsburg – Link in der Bio."
+schatten: stark
+endkarte: 4.0

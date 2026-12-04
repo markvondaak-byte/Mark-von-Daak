@@ -1,0 +1,15 @@
+# Reel Personal Training 4: Gutschein zu Weihnachten (Grundstil).
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-04-pt-gutschein.mp4
+clips:
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 8
+  - datei: assets/mark-portrait.webp
+    dauer: 8
+texte:
+  - "Noch kein Weihnachtsgeschenk?"
+  - "Verschenk Kraft und Gesundheit."
+  - "Ein Gutschein für Personal Training – ich komme zum Beschenkten."
+  - "Wolfsburg und Umgebung – Link in der Bio."
+schatten: stark
+endkarte: 4.0

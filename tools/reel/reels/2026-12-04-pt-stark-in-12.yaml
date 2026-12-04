@@ -1,0 +1,36 @@
+# Reel Personal Training 2: Programm STARK in 12 (Variante Wucht).
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-04-pt-stark-in-12.mp4
+look: kalt
+textart: wucht
+clips:
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 4
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 4
+    motiv: [0.12, 0.02, 0.88, 0.62]
+    motiv_breite: 1.0
+    motiv_y: 0.5
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 8
+    motiv: [0.15, 0.0, 0.85, 0.7]
+    motiv_breite: 1.0
+    motiv_y: 0.55
+texte:
+  - text: "Kein Zufallstraining.|*Ein Plan.*"
+    von: 0.3
+    bis: 3.6
+    y: 0.16
+  - text: "12 Wochen|*24 Einheiten*"
+    von: 3.8
+    bis: 6.8
+    y: 0.16
+  - text: "Analyse · Fundament|*Aufbau*|*Leistung*"
+    von: 7.0
+    bis: 10.0
+    y: 0.14
+  - text: "Das ist|*Stark in 12.*"
+    von: 10.2
+    bis: 16.0
+    y: 0.16
+endkarte: 4.0
