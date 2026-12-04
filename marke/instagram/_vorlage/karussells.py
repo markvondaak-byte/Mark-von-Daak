@@ -31,6 +31,11 @@ EXTRA_CSS = """
   .zeile b { font-family: "Inter Display", sans-serif; font-weight: 800; color: var(--blue); font-size: 40px; white-space: nowrap; }
   .zeile.summe { background: var(--blue); border-color: var(--blue); color: var(--dark); font-weight: 600; }
   .zeile.summe b { color: var(--dark); }
+  .mythos h2 { font-size: 76px; margin-top: 36px; line-height: 1.02; }
+  .mythos .box { padding: 30px 36px; }
+  .mythos .box p { font-size: 34px; }
+  .mythos .box ul { font-size: 34px; line-height: 1.38; }
+  .mythos .quelle { margin-top: 22px; font-size: 24px; color: var(--soft); }
   .hinweis { margin-top: 26px; font-size: 26px; color: var(--soft); line-height: 1.4; }
 """
 
@@ -70,6 +75,14 @@ def folie(nr, gesamt, f):
                   f'<div class="box falsch"><p class="t"><svg><use href="#x"/></svg>So nicht</p><p>{e(f["falsch"])}</p></div>'
                   f'<div class="box richtig"><p class="t"><svg><use href="#ok"/></svg>So geht\'s</p>{liste(f["richtig"])}</div>')
         klasse = "fehler"
+    elif art == "mythos":
+        inhalt = (f'<div class="kopf"><span class="nr">{f["nr"]}</span><p class="eyebrow">{e(f["eyebrow"])}</p></div>'
+                  f'<h2>„{e(f["titel"])}“</h2>'
+                  f'<div class="box falsch"><p class="t"><svg><use href="#x"/></svg>Stimmt so nicht</p><p>{e(f["falsch"])}</p></div>'
+                  f'<div class="box richtig"><p class="t"><svg><use href="#ok"/></svg>Das stimmt</p>{liste(f["richtig"])}</div>')
+        if f.get("quelle"):
+            inhalt += f'<p class="quelle">Studienlage: {e(f["quelle"])}</p>'
+        klasse = "fehler mythos"
     elif art == "tipp":
         chip = f'<span class="chip"><svg><use href="#uhr"/></svg>{e(f["chip"])}</span>' if f.get("chip") else ""
         inhalt = (f'<div class="kopf"><span class="nr">{f["nr"]}</span><p class="eyebrow">{e(f["eyebrow"])}</p></div>'
@@ -184,6 +197,53 @@ KARUSSELLS = {
         {"art": "cta", "eyebrow": "Firmenfitness", "titel": 'Fit im Büro – mit dem ganzen <span>Team?</span>',
          "text": "Workshops „Gesunder Rücken im Büro“ und Einzel-Coachings direkt bei euch in der Firma in Wolfsburg und Umgebung.",
          "knopf": "Jetzt anfragen · Link in Bio"},
+    ],
+    "protein-mythen": [
+        {"art": "cover", "zahl": "5", "eyebrow": "Mythen-Check",
+         "titel": 'Protein-<span>Mythen</span>', "text": "Was stimmt – und was du getrost vergessen kannst."},
+        {"art": "mythos", "nr": 1, "eyebrow": "Mythos Nummer eins",
+         "titel": "Mehr als 30 g Eiweiß pro Mahlzeit sind verschwendet.",
+         "falsch": "Dein Körper nutzt auch größere Portionen – nur über einen längeren Zeitraum.",
+         "richtig": ["Am wichtigsten ist die Menge pro Tag",
+                     "3 bis 4 eiweißreiche Mahlzeiten sind praktisch",
+                     "Große Portion am Abend? Kein Problem"],
+         "quelle": "Trommelen u. a., Cell Reports Medicine 2023"},
+        {"art": "mythos", "nr": 2, "eyebrow": "Mythos Nummer zwei",
+         "titel": "Ohne Shake kein Muskelaufbau.",
+         "falsch": "Ein Shake ist nur ein bequemer Weg zu mehr Eiweiß – kein Muss.",
+         "richtig": ["Quark, Eier, Fisch, Fleisch, Hülsenfrüchte reichen",
+                     "Der Shake hilft, wenn es schnell gehen muss",
+                     "Entscheidend: Training plus genug Eiweiß"],
+         "quelle": "Morton u. a., British Journal of Sports Medicine 2018"},
+        {"art": "mythos", "nr": 3, "eyebrow": "Mythos Nummer drei",
+         "titel": "Direkt nach dem Training – sonst ist alles umsonst.",
+         "falsch": "Das berühmte „30-Minuten-Fenster“ ist viel größer als gedacht.",
+         "richtig": ["Eiweißreich essen, einige Stunden vor oder nach dem Training",
+                     "Die Tagesmenge zählt mehr als die Uhrzeit",
+                     "Kein Stress, wenn das Essen später kommt"],
+         "quelle": "Schoenfeld u. a., JISSN 2013"},
+        {"art": "mythos", "nr": 4, "eyebrow": "Mythos Nummer vier",
+         "titel": "Viel Eiweiß schadet den Nieren.",
+         "falsch": "Bei gesunden Menschen zeigen Studien keine Schäden durch eine höhere Eiweißzufuhr.",
+         "richtig": ["Das gilt für gesunde Nieren",
+                     "Bei einer Nierenerkrankung die Menge ärztlich abklären",
+                     "Genug trinken gehört immer dazu"],
+         "quelle": "Devries u. a., Journal of Nutrition 2018"},
+        {"art": "mythos", "nr": 5, "eyebrow": "Mythos Nummer fünf",
+         "titel": "Pflanzliches Eiweiß bringt nichts.",
+         "falsch": "Auch pflanzliche Quellen zählen – gut kombiniert und in genug Menge.",
+         "richtig": ["Tofu, Linsen, Kichererbsen, Bohnen",
+                     "Kombinieren, z. B. Linsen mit Reis",
+                     "Rein pflanzlich: etwas mehr einplanen"],
+         "quelle": "Messina u. a., IJSNEM 2018"},
+        {"art": "check", "eyebrow": "Zum Speichern", "titel": "Das bleibt hängen",
+         "punkte": ["Die Tagesmenge zählt am meisten", "Beim Krafttraining etwa 1,6 g pro kg Körpergewicht",
+                    "Auf 3 bis 4 Mahlzeiten verteilen", "Echte Lebensmittel zuerst, Shake bei Bedarf",
+                    "Pflanzlich geht – gut kombiniert"],
+         "hinweis": "Richtwerte für gesunde Erwachsene. Bei Nierenerkrankungen die Eiweißmenge bitte ärztlich abklären."},
+        {"art": "cta", "eyebrow": "Personal Training", "titel": 'Training und Ernährung mit <span>Plan.</span>',
+         "text": "Bei STARK in 12 bekommst du Trainings- und Ernährungsplan in der App und wöchentliche Check-ins – und ich komme zu dir.",
+         "knopf": "Kennenlern-Training · Link in Bio"},
     ],
 }
 
