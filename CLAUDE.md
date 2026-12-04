@@ -157,7 +157,9 @@ Variante/Option ins Skript übernehmen.
 - Varianten (siehe `tools/reel/STIL.md`, Muster `tools/reel/vorlagen/`):
   **Wucht** (gesprochener Hook, große Versalien Wort für Wort, schnelle
   Schnitte, kühl), **Kino** (Balken, Amber, Schriftzug „MARK VON DAAK“,
-  Schwarzblenden), **Doku-SW** (Schwarzweiß, O-Ton-Einstieg). Ohne Angabe
+  Schwarzblenden), **Doku-SW** (Schwarzweiß, O-Ton-Einstieg), **Alltag**
+  (Essen in schnellen Makro-Schnitten → Training, sehr dunkel, keine Sätze,
+  nur winzige Serifen-Zeile `tagline:` mittig). Ohne Angabe
   den Grundstil nehmen; passt eine Variante klar besser, kurz vorschlagen.
 - Große Vorbild-/Rohvideos kommen über Google Drive: Datei per Drive-Suche
   finden, Mark „Jeder mit dem Link“ freigeben lassen, dann mit

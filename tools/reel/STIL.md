@@ -112,3 +112,27 @@ Hinweise:
   (Wortzeiten aus der Verschriftung, `wort_takt:` je Satz).
 - Für Montagen viele kurze Clips aus mehreren Aufnahmen; Schnitte auf die
   Schläge der Musik legen (Musik vorher wählen, Schlagzeiten notieren).
+
+## Variante Alltag (Vorbild @joshuamaier_, 04.12.2026)
+
+„Erst essen, dann trainieren“ – 14,5 s, ohne Sätze, lebt von Bildern und Takt.
+
+| Zeit | Inhalt | Schnitt |
+|---|---|---|
+| 0–4,3 s | Essen in Makro-Nahaufnahmen: Pfanne aufs Feld, Ölspray, Ei aufschlagen, Eier brutzeln, fertiger Teller | 6 Schnitte, je 0,5–0,8 s |
+| 4,3–10,4 s | Training im dunklen Gym (Latzug, Rudern, Rücken von hinten) | 3–4 Einstellungen, je 1,5–2,3 s |
+| 10,4–14,5 s | Endkarte (gleiche Vorlage wie immer) | – |
+
+- **Look sehr dunkel** (Ø-Helligkeit ~12 %), Low-Key, entsättigt, Lichter
+  bleiben hell → `look: dunkel`.
+- **Kein Satztext.** Nur eine winzige, weit gesperrte Serifen-Zeile in
+  Versalien genau in der Bildmitte („DONT BE LAZY“), halbtransparent, die
+  ganze Zeit sichtbar → `tagline: "…"` (2–4 Wörter, Haltung statt
+  Erklärung, z. B. „Kein Tag ohne“, „Erst essen. Dann ziehen.“).
+- Wasserzeichen-Wechsel nach links bei ~62 % – wie im Grundstil.
+- **Ton:** ruhiger Beat mit Vocal-Sample („You are beautiful“) ab Sekunde 0,
+  bricht zur Endkarte ab, ~0,4 s Stille, dann ein Akzent-Sound, wenn das
+  große Zeichen bunt wird. Musik aus der App wählen.
+- Passt für Marks Koch-/Meal-Prep-Clips + kurze Trainingsclips. Beim Filmen:
+  Handy nah ran (Makro), jede Handlung als eigener 2–3-s-Clip, Gym-Clips von
+  hinten/seitlich bei wenig Licht.

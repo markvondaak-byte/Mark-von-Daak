@@ -1,0 +1,31 @@
+# Variante ALLTAG (nach @joshuamaier_, 14,5 s): „Erst essen, dann trainieren“.
+# 0–4,3 s Essen in Makro-Nahaufnahmen, 6 schnelle Schnitte (0,5–0,8 s):
+#   Pfanne aufs Feld, Ölspray, Ei aufschlagen, brutzeln, fertiger Teller.
+# 4,3–10,4 s Training, 3–4 Einstellungen à 1,5–2,3 s (Rücken, Seilzug).
+# Ab 10,4 s Endkarte. Keine Sätze – nur eine winzige gesperrte Serifen-Zeile
+# mittig („DONT BE LAZY“), sehr dunkler Look. Musik: ruhiger Beat mit
+# Vocal-Sample, bricht zur Endkarte ab, dann ein Akzent-Sound.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/vorlage-alltag.mp4
+look: dunkel
+tagline: "Kein Tag ohne"          # 2–4 Wörter, Haltung statt Erklärung
+clips:
+  # Hier nur Platzhalter-Fotos; echt: 5–6 Essens-Clips (je von/bis ~0,7 s)
+  # und 3–4 Trainings-Clips (je ~1,8 s).
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/e6c32ace-IMG_1607.mov
+    von: 2.0
+    bis: 2.8
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/6a45c17a-IMG_1609.mov
+    von: 2.0
+    bis: 2.8
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/6a45c17a-IMG_1609.mov
+    von: 5.0
+    bis: 5.7
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/254f1c39-image.jpg
+    dauer: 1.0
+  - datei: personal-training/img/mark-outdoor.webp
+    dauer: 2.0
+  - datei: personal-training/img/mark-portrait-outdoor.webp
+    dauer: 6.0
+texte: []
+endkarte: 4.0

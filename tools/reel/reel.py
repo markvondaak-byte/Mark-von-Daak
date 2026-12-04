@@ -243,6 +243,9 @@ MARKE_SCHRIFT = FONTS / "Poppins-BoldItalic.ttf"
 MARKE_GROESSE = 44
 MARKE_Y = 0.773
 MARKE_FARBE = (236, 222, 190)                     # helles Gold wie im Vorbild
+TAG_SCHRIFT = FONTS / "Cinzel.ttf"               # Serifen-Versalien
+TAG_GROESSE = 22
+TAG_Y = 0.50
 BALKEN = 240                                      # px oben/unten → Bildfeld 3:4
 
 
@@ -255,6 +258,20 @@ def marke_sprite(text):
     ebene = Image.new("RGBA", (w, MARKE_GROESSE + 24), (0, 0, 0, 0))
     ImageDraw.Draw(ebene).text((10, 6), text, font=font, fill=MARKE_FARBE + (255,))
     return mit_schatten(ebene, 210, 5, 2)[0]
+
+
+def tag_sprite(text):
+    """Winzige, weit gesperrte Serifen-Zeile mittig („DONT BE LAZY“-Stil)."""
+    font = schrift(TAG_SCHRIFT, TAG_GROESSE)
+    try:
+        font.set_variation_by_name("Bold")
+    except Exception:
+        pass
+    text = "  ".join(text.upper()).replace("     ", "        ")
+    w = int(font.getlength(text)) + 16
+    ebene = Image.new("RGBA", (w, TAG_GROESSE + 16), (0, 0, 0, 0))
+    ImageDraw.Draw(ebene).text((8, 4), text, font=font, fill=(255, 255, 255, 200))
+    return mit_schatten(ebene, 150, 3, 1)[0]
 
 
 _wortsprites = {}
@@ -338,6 +355,10 @@ LOOKS = {
             "colorbalance=rs=-0.05:gs=0.01:bs=0.09:rm=-0.01:bm=0.03:rh=0.04:bh=-0.02,"
             "vignette=angle=0.45",
     "sw": "hue=s=0,eq=contrast=1.28:brightness=-0.03,vignette=angle=0.5",
+    # dunkel – Low-Key wie @joshuamaier_ (Ø-Helligkeit ~12 %): tiefe Schatten,
+    #          entsättigt, Haut leicht warm, Lichter bleiben
+    "dunkel": "eq=contrast=1.18:brightness=-0.07:saturation=0.82:gamma=0.92,"
+              "colorbalance=rs=0.01:bs=0.02:rm=0.04:bm=-0.03,vignette=angle=0.55",
 }
 
 
@@ -496,6 +517,7 @@ def bauen(cfg, vorschau=False):
         for tx in texte:
             tx["layout"] = wucht_layout(tx)
     marke = marke_sprite(cfg["marke"]) if cfg.get("marke") else None
+    tag = tag_sprite(cfg["tagline"]) if cfg.get("tagline") else None
     balken = bool(cfg.get("balken"))
     grenzen, anfang = [], 0.0
     for c, d in zip(clips, dauern):
@@ -538,6 +560,9 @@ def bauen(cfg, vorschau=False):
             d = ImageDraw.Draw(rahmen)
             d.rectangle([0, 0, B, BALKEN], fill=(0, 0, 0, 255))
             d.rectangle([0, H - BALKEN, B, H], fill=(0, 0, 0, 255))
+        if tag is not None:                       # bleibt stehen, wird mit der Endkarte gedimmt
+            einfuegen(rahmen, tag, (B - tag.width) / 2, H * TAG_Y - tag.height / 2,
+                      glatt((t - 0.1) / 0.3))
         if marke is not None and t < end_start:
             einfuegen(rahmen, marke, (B - marke.width) / 2, H * MARKE_Y - marke.height / 2,
                       glatt((t - 0.2) / 0.4))
