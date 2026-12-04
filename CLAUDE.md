@@ -135,8 +135,9 @@ Fester Ablauf, ohne Rückfrage, solange nichts unklar ist:
 2. Jeden Clip `--sichten` (Kontaktbögen ansehen; Duplikate, Querformat,
    Story-Exporte mit Stickern erkennen) und Clips mit Sprache
    `--verschriften --sprache de` – Texte müssen zum Gesagten passen.
-3. Variante wählen (Grundstil, sonst passend: Essen/Alltag → Grundstil mit
-   `schatten: stark`; Montage mit Stimme → Wucht; Stimmung → Kino/Doku-SW).
+3. Variante wählen (Grundstil, sonst passend: Essen + Trainingsclips →
+   Alltag; nur Essen mit Botschaft → Grundstil mit `schatten: stark`;
+   Montage mit Stimme → Wucht; Stimmung → Kino/Doku-SW).
 4. YAML unter `tools/reel/reels/<datum>-<thema>.yaml`, `--vorschau` ansehen
    und prüfen (Text verdeckt kein Gesicht/Motiv, kein Zeilenanfang mit „–“,
    Fotos aufrecht, Motiv wie ein Teller ganz im Bild via `motiv:`).
