@@ -160,6 +160,11 @@
 
 # Kurzlinks für die Link-Seite (Instagram-Bio)
 [[redirects]]
+  from = "/seminar"
+  to = "/kopf-schlaegt-kalorien-seminar/"
+  status = 301
+
+[[redirects]]
   from = "/link"
   to = "/links/"
   status = 301
