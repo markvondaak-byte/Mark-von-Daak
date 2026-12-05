@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Arbeitsblatt – Kopf schlägt Kalorien: Heißhunger verstehen</title>
+<meta name="robots" content="noindex">
+<!-- Quelle für arbeitsblatt.pdf. Erzeugen: node tools/arbeitsblatt_pdf.js -->
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../fonts/inter-400.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../fonts/inter-600.woff2) format("woff2"); }
+  @font-face { font-family: "Inter Display"; font-weight: 800; src: url(../fonts/interdisplay-800.woff2) format("woff2"); }
+  @page { size: A4; margin: 0; }
+  :root { --blue: #38B6FF; --blue-deep: #0077C2; --blue-soft: #E6F5FF; --ink: #0F1720; --soft: #4A5563; --line: #E3E8EE; --dark: #0B1218; --orange: #E8833A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .seite { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; break-after: page; }
+  .seite:last-child { page-break-after: auto; break-after: auto; }
+  .kopf { background: radial-gradient(90mm 60mm at 100% 0%, rgba(56,182,255,.32), transparent 70%), var(--dark); color: #F2F6FA; padding: 8mm 16mm 6.5mm; }
+  .kopf.klein { padding: 6mm 16mm; display: flex; justify-content: space-between; align-items: center; }
+  .marke { display: flex; align-items: center; gap: 3mm; }
+  .marke img { height: 10mm; }
+  .marke b { display: block; font-family: "Inter Display"; font-weight: 800; font-size: 12pt; letter-spacing: .03em; }
+  .marke span { display: block; font-size: 6.5pt; font-weight: 600; letter-spacing: .3em; color: var(--blue); margin-top: .6mm; }
+  .kopf.klein .t { font-size: 8pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A7B3BF; }
+  .eyebrow { margin: 5mm 0 0; font-size: 7.5pt; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-family: "Inter Display"; font-weight: 800; font-size: 25pt; line-height: 1.02; letter-spacing: -.03em; margin: 2.5mm 0 0; }
+  h1 span { color: var(--blue); }
+  .kopf p.lead { margin: 3.5mm 0 0; color: #C9D3DC; font-size: 10pt; max-width: 150mm; }
+  .name { display: flex; gap: 6mm; margin-top: 5mm; font-size: 8.6pt; color: #A7B3BF; }
+  .name div { flex: 1; border-bottom: 1px solid #3A4651; padding-bottom: 1mm; }
+  main { padding: 5mm 16mm 4mm; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4mm; }
+  .teil { display: grid; grid-template-columns: 9mm 1fr; gap: 3.5mm; }
+  .nr { width: 9mm; height: 9mm; border-radius: 50%; background: var(--blue); color: var(--dark); font-family: "Inter Display"; font-weight: 800; font-size: 11pt; display: grid; place-items: center; }
+  h2 { font-family: "Inter Display"; font-weight: 800; font-size: 13pt; letter-spacing: -.01em; margin: .8mm 0 0; }
+  h2 small { font-family: "Inter"; font-weight: 600; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-deep); margin-left: 2mm; }
+  .hinweis { margin: 1mm 0 2.6mm; color: var(--soft); font-size: 8.8pt; }
+  .linie { border-bottom: 1px solid #C7D0D9; height: 7mm; }
+  .linie + .linie { margin-top: 0; }
+  .feld { font-size: 8.4pt; font-weight: 600; color: var(--soft); margin-top: 2.5mm; }
+  .box { width: 3.6mm; height: 3.6mm; border: 1.4px solid var(--ink); border-radius: .9mm; flex: none; margin-top: .6mm; }
+  .tabelle { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .seite:first-child .hinweis { margin-bottom: 2mm; }
+  .spalte { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 4mm; }
+  .spalte.e { border-color: var(--blue); }
+  .spalte h3 { margin: 0 0 1.5mm; font-size: 10pt; font-weight: 600; }
+  .spalte.e h3 { color: var(--blue-deep); }
+  .spalte ul { list-style: none; margin: 0; padding: 0; }
+  .spalte li { padding: 1mm 0; border-top: 1px solid var(--line); font-size: 8.8pt; color: var(--soft); }
+  .frage { margin-top: 3mm; font-size: 8.8pt; }
+  .frage b { font-weight: 600; }
+  .wahl { display: flex; gap: 6mm; margin-top: 1.5mm; }
+  .wahl span { display: flex; gap: 2mm; align-items: flex-start; font-size: 8.8pt; }
+  .ausl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm 3mm; }
+  .ausl div { display: flex; gap: 2.4mm; border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.4mm 3mm; }
+  .ausl b { display: block; font-size: 9.2pt; font-weight: 600; }
+  .ausl i { display: block; font-style: normal; font-size: 8pt; color: var(--soft); }
+  .tag { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; text-align: center; }
+  .tag .akku { margin: 0 auto; width: 9mm; height: 13mm; border: 1.6px solid var(--ink); border-radius: 2mm; position: relative; }
+  .tag .akku::before { content: ""; position: absolute; top: -2.2mm; left: 3.5mm; width: 4mm; height: 1.6mm; border-radius: .6mm .6mm 0 0; background: var(--ink); }
+  .tag b { display: block; margin-top: 1.6mm; font-size: 9pt; }
+  .tag i { display: block; font-style: normal; font-size: 7.8pt; color: var(--soft); }
+  .skala { display: flex; gap: 2mm; }
+  .skala span { width: 9mm; height: 9mm; border: 1.4px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 9pt; }
+  .skala-legende { display: flex; justify-content: space-between; width: 108mm; font-size: 7.6pt; color: var(--soft); margin-top: 1mm; }
+  .wd { background: var(--blue-soft); border-radius: 3mm; padding: 3.5mm 4.5mm; }
+  .wd .z { display: grid; grid-template-columns: 18mm 1fr; align-items: end; gap: 2mm; }
+  .wd .z + .z { margin-top: 1mm; }
+  .wd .k { font-family: "Inter Display"; font-weight: 800; font-size: 13pt; color: var(--blue-deep); padding-bottom: 1mm; }
+  .wd .linie { border-color: #9FC6E0; }
+  .beispiel { margin-top: 2.4mm; font-size: 8.2pt; color: var(--soft); }
+  .beispiel b { color: var(--ink); font-weight: 600; }
+  .check { display: grid; gap: 2mm; }
+  .check div { display: flex; gap: 2.4mm; font-size: 8.8pt; }
+  .check div span.l { flex: 1; border-bottom: 1px solid #C7D0D9; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .satz { border-left: 3px solid var(--blue); padding: 1mm 0 1mm 4mm; font-size: 9.4pt; font-weight: 600; }
+  .karte { margin-top: 2mm; border: 1.6px dashed #9AA6B2; border-radius: 4mm; padding: 4mm 5mm; position: relative; }
+  .karte .schere { position: absolute; top: -3mm; left: 8mm; background: #fff; padding: 0 2mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .karte .innen { display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; }
+  .karte h3 { margin: 0 0 1.5mm; font-family: "Inter Display"; font-weight: 800; font-size: 12pt; }
+  .karte h3 span { color: var(--blue-deep); }
+  .karte .z { display: grid; grid-template-columns: 15mm 1fr; align-items: end; gap: 2mm; }
+  .karte .k { font-weight: 800; font-family: "Inter Display"; color: var(--blue-deep); padding-bottom: 1mm; }
+  .karte .regel { background: var(--dark); color: #F2F6FA; border-radius: 3mm; padding: 3mm; font-size: 8pt; line-height: 1.35; }
+  .karte .regel b { display: block; color: var(--blue); font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1mm; }
+  .fuss { background: var(--dark); color: #F2F6FA; padding: 4.5mm 16mm 5.5mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+  .fuss .k { font-family: "Inter Display"; font-weight: 800; font-size: 13pt; }
+  .fuss .k span { color: var(--blue); }
+  .fuss p { margin: 1.2mm 0 0; color: #A7B3BF; font-size: 8.4pt; }
+  .fuss .qr { background: #fff; padding: 2mm; border-radius: 2mm; width: 24mm; height: 24mm; }
+  .fuss .qr svg { width: 100%; height: 100%; display: block; }
+  .rechtlich { font-size: 6.8pt; color: #7E8B98; margin-top: 1.5mm; }
+</style>
+</head>
+<body>
+
+<section class="seite">
+  <header class="kopf">
+    <div class="marke"><img src="../img/pin.png" alt=""><div><b>MARK VON DAAK</b><span>PERSONAL TRAINING</span></div></div>
+    <p class="eyebrow">Arbeitsblatt · Kopf-schlägt-Kalorien-Seminar</p>
+    <h1>Heißhunger <span>verstehen.</span></h1>
+    <p class="lead">Füll das Blatt während des Seminars aus – Schritt für Schritt. Es gibt kein Richtig oder Falsch: Es geht nur um dich und deinen Alltag.</p>
+    <div class="name"><div>Name:</div><div>Datum:</div></div>
+  </header>
+
+  <main>
+    <div class="teil">
+      <div class="nr">1</div>
+      <div>
+        <h2>Welcher Hunger ist es?</h2>
+        <p class="hinweis">Körperlicher Hunger ist ein Signal des Körpers. Emotionaler Hunger ist eine Reaktion auf ein Gefühl oder eine Situation. Beides ist normal.</p>
+        <div class="tabelle">
+          <div class="spalte"><h3>Körperlicher Hunger</h3><ul><li>kommt langsam</li><li>offen für vieles – auch ein Brot oder ein Apfel</li><li>hört auf, wenn du satt bist</li></ul></div>
+          <div class="spalte e"><h3>Emotionaler Hunger</h3><ul><li>kommt plötzlich</li><li>will etwas Bestimmtes – meist süß oder salzig</li><li>hört nicht beim Sattsein auf</li></ul></div>
+        </div>
+        <p class="frage"><b>Denk an deinen letzten Heißhunger. Was war es?</b></p>
+        <div class="wahl"><span><i class="box"></i>eher körperlich</span><span><i class="box"></i>eher emotional</span><span><i class="box"></i>weiß ich nicht genau</span></div>
+      </div>
+    </div>
+
+    <div class="teil">
+      <div class="nr">2</div>
+      <div>
+        <h2>Meine Auslöser</h2>
+        <p class="hinweis">Kreuz an, was du von dir kennst – gern auch mehrere.</p>
+        <div class="ausl">
+          <div><i class="box"></i><span><b>Stress</b><i>Essen als schnelle Beruhigung</i></span></div>
+          <div><i class="box"></i><span><b>Langeweile</b><i>Essen gegen das Nichtstun</i></span></div>
+          <div><i class="box"></i><span><b>Müdigkeit</b><i>Der Körper sucht Energie</i></span></div>
+          <div><i class="box"></i><span><b>Belohnung</b><i>„Das habe ich mir verdient“</i></span></div>
+          <div><i class="box"></i><span><b>Zu wenig gegessen</b><i>Tagsüber gespart, abends Hunger</i></span></div>
+          <div><i class="box"></i><span><b>Etwas anderes</b><i>_______________________</i></span></div>
+        </div>
+        <p class="feld">Wo und wann kommt mein Heißhunger am häufigsten? (Büro, Couch, Auto, Wochenende …)</p>
+        <div class="linie"></div>
+      </div>
+    </div>
+
+    <div class="teil">
+      <div class="nr">3</div>
+      <div>
+        <h2>Mein Willenskraft-Akku</h2>
+        <p class="hinweis">Jede Entscheidung des Tages kostet Energie. Mal ein, wie voll dein Akku an einem typischen Tag ist.</p>
+        <div class="tag">
+          <div><div class="akku"></div><b>7 Uhr</b><i>Morgen</i></div>
+          <div><div class="akku"></div><b>12 Uhr</b><i>Mittag</i></div>
+          <div><div class="akku"></div><b>16 Uhr</b><i>Nachmittag</i></div>
+          <div><div class="akku"></div><b>20 Uhr</b><i>Abend</i></div>
+          <div><div class="akku"></div><b>22 Uhr</b><i>Couch</i></div>
+        </div>
+        <p class="feld">Was kostet mich tagsüber am meisten Kraft?</p>
+        <div class="linie"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <div>
+      <div class="k">Abends entscheidet die Gewohnheit – <span>nicht der Vorsatz.</span></div>
+      <p>Deshalb triffst du auf Seite 2 deine Entscheidung vorher – solange der Akku noch voll ist.</p>
+    </div>
+    <div style="font-size:9pt; font-weight:600; color:#A7B3BF;">Seite 1 / 2</div>
+  </footer>
+</section>
+
+<section class="seite">
+  <header class="kopf klein">
+    <div class="marke"><img src="../img/pin.png" alt=""><div><b>MARK VON DAAK</b><span>PERSONAL TRAINING</span></div></div>
+    <div class="t">Heißhunger verstehen · Seite 2</div>
+  </header>
+
+  <main>
+    <div class="teil">
+      <div class="nr">4</div>
+      <div>
+        <h2>Mitmach-Übung <small>4 Minuten</small></h2>
+        <p class="feld" style="margin-top:1.5mm;">a) Wie hungrig bist du gerade?</p>
+        <div class="skala" style="margin-top:1.5mm;"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+        <div class="skala-legende"><span>gar nicht</span><span>sehr hungrig</span></div>
+        <p class="feld">b) Mein häufigster Heißhunger-Moment – so genau wie möglich:</p>
+        <div class="linie"></div>
+        <p class="feld" style="margin-bottom:1.5mm;">c) Mein Wenn-dann-Plan für genau diesen Moment:</p>
+        <div class="wd">
+          <div class="z"><span class="k">WENN</span><div class="linie"></div></div>
+          <div class="z"><span class="k"></span><div class="linie"></div></div>
+          <div class="z"><span class="k">DANN</span><div class="linie"></div></div>
+          <div class="z"><span class="k"></span><div class="linie"></div></div>
+        </div>
+        <p class="beispiel"><b>Beispiel:</b> Wenn ich abends Lust auf Chips habe, dann trinke ich erst ein Glas Wasser und warte 10 Minuten. – <b>Tipp:</b> konkret, klein und an eine Situation gebunden. Ist der Dann-Teil zu groß? Mach ihn kleiner.</p>
+      </div>
+    </div>
+
+    <div class="teil">
+      <div class="nr">5</div>
+      <div>
+        <h2>Meine Umgebung</h2>
+        <p class="hinweis">Mach dir die gute Wahl leicht. Was änderst du diese Woche?</p>
+        <div class="check">
+          <div><i class="box"></i><b style="font-weight:600; width:38mm;">Unsichtbar machen:</b><span class="l"></span></div>
+          <div><i class="box"></i><b style="font-weight:600; width:38mm;">Griffbereit machen:</b><span class="l"></span></div>
+          <div><i class="box"></i><b style="font-weight:600; width:38mm;">Vorher entscheiden:</b><span class="l"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teil">
+      <div class="nr">6</div>
+      <div>
+        <h2>Und wenn es doch passiert?</h2>
+        <p class="hinweis">Was würdest du einer Freundin oder einem Freund nach einem Stück Kuchen sagen? Schreib den Satz auf – und sag ihn dir selbst.</p>
+        <div class="linie"></div>
+        <div class="satz" style="margin-top:3mm;">Ein Ausrutscher ist ein Keks – die nächste Mahlzeit zählt.</div>
+      </div>
+    </div>
+
+    <div class="karte">
+      <span class="schere">✂ Ausschneiden und an den Kühlschrank</span>
+      <div class="innen">
+        <div>
+          <h3>Mein <span>Wenn-dann-Plan</span></h3>
+          <div class="z"><span class="k">WENN</span><div class="linie"></div></div>
+          <div class="z"><span class="k">DANN</span><div class="linie"></div></div>
+        </div>
+        <div class="regel"><b>Merke</b>Hunger erkennen.<br>Vorher entscheiden.<br>Die nächste Mahlzeit zählt.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <div>
+      <div class="k">Du willst dranbleiben? <span>Lass uns sprechen.</span></div>
+      <p>Kostenloses Erstgespräch, 20 Minuten, ohne Verpflichtung – QR-Code scannen oder zeeg.me/info715151<br>markvondaak-coaching.de · info@markvondaak-coaching.de</p>
+      <p class="rechtlich">Dieses Arbeitsblatt dient der Information und ersetzt keine ärztliche oder therapeutische Beratung. Bei Essstörungen oder gesundheitlichen Beschwerden wende dich bitte an deine Ärztin oder deinen Arzt.</p>
+    </div>
+    <div class="qr"><svg version="1.1" viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg"><path d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM9,0H10V1H9zM11,0H12V1H11zM12,0H13V1H12zM13,0H14V1H13zM16,0H17V1H16zM18,0H19V1H18zM19,0H20V1H19zM20,0H21V1H20zM21,0H22V1H21zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM0,1H1V2H0zM6,1H7V2H6zM10,1H11V2H10zM11,1H12V2H11zM13,1H14V2H13zM14,1H15V2H14zM15,1H16V2H15zM16,1H17V2H16zM18,1H19V2H18zM24,1H25V2H24zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM10,2H11V3H10zM15,2H16V3H15zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM8,3H9V4H8zM10,3H11V4H10zM13,3H14V4H13zM14,3H15V4H14zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM9,4H10V5H9zM11,4H12V5H11zM12,4H13V5H12zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM24,4H25V5H24zM0,5H1V6H0zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM18,5H19V6H18zM24,5H25V6H24zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM8,7H9V8H8zM9,7H10V8H9zM11,7H12V8H11zM16,7H17V8H16zM0,8H1V9H0zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM9,8H10V9H9zM11,8H12V9H11zM12,8H13V9H12zM13,8H14V9H13zM14,8H15V9H14zM18,8H19V9H18zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM22,8H23V9H22zM2,9H3V10H2zM4,9H5V10H4zM8,9H9V10H8zM10,9H11V10H10zM12,9H13V10H12zM13,9H14V10H13zM19,9H20V10H19zM23,9H24V10H23zM0,10H1V11H0zM5,10H6V11H5zM6,10H7V11H6zM9,10H10V11H9zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM1,11H2V12H1zM2,11H3V12H2zM3,11H4V12H3zM11,11H12V12H11zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM24,11H25V12H24zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM13,12H14V13H13zM15,12H16V13H15zM17,12H18V13H17zM18,12H19V13H18zM19,12H20V13H19zM20,12H21V13H20zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM0,13H1V14H0zM3,13H4V14H3zM4,13H5V14H4zM5,13H6V14H5zM9,13H10V14H9zM12,13H13V14H12zM14,13H15V14H14zM16,13H17V14H16zM19,13H20V14H19zM21,13H22V14H21zM23,13H24V14H23zM0,14H1V15H0zM2,14H3V15H2zM5,14H6V15H5zM6,14H7V15H6zM10,14H11V15H10zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM24,14H25V15H24zM0,15H1V16H0zM2,15H3V16H2zM4,15H5V16H4zM7,15H8V16H7zM8,15H9V16H8zM9,15H10V16H9zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM20,15H21V16H20zM24,15H25V16H24zM0,16H1V17H0zM2,16H3V17H2zM4,16H5V17H4zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM13,16H14V17H13zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM22,16H23V17H22zM8,17H9V18H8zM11,17H12V18H11zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM20,17H21V18H20zM21,17H22V18H21zM0,18H1V19H0zM1,18H2V19H1zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM10,18H11V19H10zM16,18H17V19H16zM18,18H19V19H18zM20,18H21V19H20zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM0,19H1V20H0zM6,19H7V20H6zM8,19H9V20H8zM9,19H10V20H9zM14,19H15V20H14zM16,19H17V20H16zM20,19H21V20H20zM21,19H22V20H21zM0,20H1V21H0zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM8,20H9V21H8zM9,20H10V21H9zM13,20H14V21H13zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM0,21H1V22H0zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM6,21H7V22H6zM8,21H9V22H8zM9,21H10V22H9zM11,21H12V22H11zM12,21H13V22H12zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM0,22H1V23H0zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM14,22H15V23H14zM16,22H17V23H16zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM0,23H1V24H0zM6,23H7V24H6zM9,23H10V24H9zM12,23H13V24H12zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM0,24H1V25H0zM1,24H2V25H1zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM10,24H11V25H10zM13,24H14V25H13zM15,24H16V25H15zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+  </footer>
+</section>
+
+</body>
+</html>
