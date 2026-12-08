@@ -25,7 +25,7 @@
   input, select, textarea { width: 100%; font: inherit; font-size: .92rem; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(56,182,255,.2); }
   .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .uebung-zeile { display: grid; grid-template-columns: 22px 1fr 92px; gap: 6px; align-items: center; margin-top: 6px; }
+  .uebung-zeile { display: grid; grid-template-columns: 22px 1fr 76px 70px; gap: 6px; align-items: center; margin-top: 6px; }
   .uebung-zeile span { font-size: .75rem; font-weight: 600; color: var(--blue-deep); text-align: center; }
   .uebung-zeile input { padding: 7px 9px; font-size: .86rem; }
   .knopf { display: block; width: 100%; margin-top: 10px; font: 600 .95rem "Inter", sans-serif; padding: 13px; border: 0; border-radius: 999px; background: var(--blue); color: var(--dark); cursor: pointer; }
@@ -72,6 +72,7 @@
   .plan td.uebung { font-weight: 600; font-size: 10pt; }
   .plan td.uebung i { display: inline-grid; place-items: center; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--dark); color: #fff; font-size: 7pt; font-style: normal; margin-right: 2mm; vertical-align: .3mm; }
   .plan td.saetze { font-weight: 600; color: var(--blue-deep); text-align: center; }
+  .plan td.gewicht { font-weight: 600; text-align: center; font-size: 9pt; }
   .karten { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
   .karte { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 4.5mm; }
   .karte.dunkel { background: var(--dark); color: #F2F6FA; border: 0; }
@@ -156,7 +157,7 @@
 
   function leererTag(i) {
     var u = [];
-    for (var k = 0; k < MAX_UEBUNGEN; k++) u.push({ name: '', sw: '' });
+    for (var k = 0; k < MAX_UEBUNGEN; k++) u.push({ name: '', sw: '', kg: '' });
     return { name: STANDARD_TAGE[i], uebungen: u, finisher: '' };
   }
   function leererPlan() {
@@ -197,6 +198,7 @@
         if (Array.isArray(t.uebungen)) t.uebungen.slice(0, MAX_UEBUNGEN).forEach(function (u, k) {
           if (u && typeof u.name === 'string') neu.tage[i].uebungen[k].name = u.name;
           if (u && typeof u.sw === 'string') neu.tage[i].uebungen[k].sw = u.sw;
+          if (u && typeof u.kg === 'string') neu.tage[i].uebungen[k].kg = u.kg;
         });
       });
     }
@@ -215,7 +217,7 @@
       wrap.appendChild(el('label', null, 'Tag ' + (i + 1) + ' – Name'));
       var name = el('input'); name.value = t.name; name.dataset.tag = i; name.dataset.art = 'name';
       wrap.appendChild(name);
-      wrap.appendChild(el('label', null, 'Übungen (Name · Sätze × Wdh.)'));
+      wrap.appendChild(el('label', null, 'Übungen (Name · Sätze × Wdh. · Gewicht)'));
       for (var k = 0; k < MAX_UEBUNGEN; k++) {
         var z = el('div', 'uebung-zeile');
         z.appendChild(el('span', null, String(k + 1)));
@@ -223,7 +225,9 @@
         un.dataset.tag = i; un.dataset.art = 'uebung'; un.dataset.nr = k;
         var sw = el('input'); sw.value = t.uebungen[k].sw; sw.placeholder = '3 × 15';
         sw.dataset.tag = i; sw.dataset.art = 'sw'; sw.dataset.nr = k;
-        z.appendChild(un); z.appendChild(sw);
+        var kg = el('input'); kg.value = t.uebungen[k].kg; kg.placeholder = '12 kg';
+        kg.dataset.tag = i; kg.dataset.art = 'kg'; kg.dataset.nr = k;
+        z.appendChild(un); z.appendChild(sw); z.appendChild(kg);
         wrap.appendChild(z);
       }
       wrap.appendChild(el('label', null, 'Finisher Tag ' + (i + 1)));
@@ -254,32 +258,35 @@
     h.appendChild(el('span', 'tag', 'Tag ' + (i + 1)));
     frag.appendChild(h);
     frag.appendChild(el('p', 'erklaerung', i === 0
-      ? 'Trag nach jedem Training Gewicht × Wiederholungen ein, z. B. 12 kg × 15. Schaffst du in allen Sätzen die Wiederholungen sauber, darf es beim nächsten Mal etwas mehr sein.'
+      ? 'In der Spalte „Gewicht“ steht dein Startgewicht. Trag nach jedem Training Gewicht × Wiederholungen ein, z. B. 12 kg × 15. Schaffst du in allen Sätzen die Wiederholungen sauber, darf es beim nächsten Mal etwas mehr sein.'
       : 'Gleiches Prinzip: Gewicht × Wiederholungen eintragen und langsam steigern.'));
 
     var w = wochenAnzahl();
-    var benutzt = t.uebungen.filter(function (u) { return u.name.trim() || u.sw.trim(); }).length;
+    var benutzt = t.uebungen.filter(function (u) { return u.name.trim() || u.sw.trim() || u.kg.trim(); }).length;
     var zeilen = 7; // leerer Tag: 7 Zeilen zum Ausfüllen per Hand
     var tab = el('table', 'plan');
     var cg = el('colgroup');
-    var c1 = el('col'); c1.style.width = '36%'; cg.appendChild(c1);
+    var c1 = el('col'); c1.style.width = '31%'; cg.appendChild(c1);
     var c2 = el('col'); c2.style.width = '12%'; cg.appendChild(c2);
+    var c3 = el('col'); c3.style.width = '10%'; cg.appendChild(c3);
     for (var x = 0; x < w; x++) cg.appendChild(el('col'));
     tab.appendChild(cg);
     var kopf = el('tr');
     kopf.appendChild(el('th', null, 'Übung'));
     kopf.appendChild(el('th', 'mitte', 'Sätze × Wdh.'));
+    kopf.appendChild(el('th', 'mitte', 'Gewicht'));
     for (var x2 = 1; x2 <= w; x2++) kopf.appendChild(el('th', null, 'Woche ' + x2));
     tab.appendChild(kopf);
     var nr = 0;
     t.uebungen.forEach(function (u, k) {
-      if (benutzt && !(u.name.trim() || u.sw.trim())) return;
+      if (benutzt && !(u.name.trim() || u.sw.trim() || u.kg.trim())) return;
       if (!benutzt && k >= zeilen) return;
       nr++;
       var tr = el('tr');
       var td = el('td', 'uebung'); td.appendChild(el('i', null, String(nr))); td.appendChild(document.createTextNode(u.name));
       tr.appendChild(td);
       tr.appendChild(el('td', 'saetze', u.sw));
+      tr.appendChild(el('td', 'gewicht', u.kg));
       for (var y = 0; y < w; y++) tr.appendChild(el('td'));
       tab.appendChild(tr);
     });
@@ -371,6 +378,7 @@
       if (e.dataset.art === 'finisher') t.finisher = e.value;
       if (e.dataset.art === 'uebung') t.uebungen[Number(e.dataset.nr)].name = e.value;
       if (e.dataset.art === 'sw') t.uebungen[Number(e.dataset.nr)].sw = e.value;
+      if (e.dataset.art === 'kg') t.uebungen[Number(e.dataset.nr)].kg = e.value;
     }
     zeichnen(); sichernLokal();
   });
