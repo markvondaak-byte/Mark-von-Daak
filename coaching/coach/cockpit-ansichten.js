@@ -871,6 +871,14 @@ const VORLAGEN = [
   ['Firmenfitness-Infoblatt', 'Zum Weiterleiten an Personalabteilungen', '/firmenfitness/infoblatt.pdf']
 ];
 
+const SEMINAR = [
+  ['Seminar-Folien', 'Heißhunger verstehen – 23 Folien mit Sprechernotizen', 'https://claude.ai/artifact/DPKVFM8VUcmPELLXHhUeL3'],
+  ['Seminar-Leitfaden', 'Ablauf für 60 Minuten mit Texten und Zeiten', 'bibliothek/Seminar-Leitfaden.pdf'],
+  ['Arbeitsblatt zum Mitmachen', 'Für die Teilnehmer – Link vorab per Mail schicken', '/kopf-schlaegt-kalorien-seminar/arbeitsblatt.pdf'],
+  ['Mail-Texte', 'Bestätigung, Erinnerungen, Zusammenfassung', 'bibliothek/Seminar-Mail-Texte.pdf'],
+  ['Anmeldeseite', 'markvondaak-coaching.de/seminar', '/seminar']
+];
+
 const LINKS = [
   ['Website', 'markvondaak-coaching.de', 'https://markvondaak-coaching.de/'],
   ['Buchungsseite (Kunden)', 'zeeg.me/info715151', 'https://zeeg.me/info715151'],
@@ -913,6 +921,37 @@ const WISSEN = [
   ]]
 ];
 
+/* Eigene Dateien: PDFs, die nur auf diesem Gerät liegen (z. B. Konzepte mit Preisen).
+   Sie liegen im Speicher „belege“ mit dokument: true und sind so in der Sicherung enthalten. */
+async function eigeneDateienKarte() {
+  const k = karte('Eigene Dateien', 'liste');
+  k.append(el('p', 'leise', 'Nur auf diesem Gerät gespeichert – nicht im Internet. Gut für Konzepte mit Preisen.'));
+  const dateien = (await Kasse.alle('belege')).filter((b) => b.dokument).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  dateien.forEach((d) => k.append(zeileKnopf(d.name.replace(/\.pdf$/i, ''), 'Antippen zum Öffnen', null, () => dateiBlatt(d))));
+  const datei = el('input'); datei.type = 'file'; datei.accept = 'application/pdf,image/*'; datei.multiple = true; datei.className = 'versteckt';
+  datei.onchange = async () => {
+    for (const d of datei.files) await Kasse.speichern('belege', { id: neueId(), name: d.name, typ: d.type, blob: d, dokument: true });
+    toast(datei.files.length === 1 ? 'Datei gespeichert' : `${datei.files.length} Dateien gespeichert`);
+    zeichnen();
+  };
+  const r = el('div', 'reihe'); r.style.marginTop = '10px';
+  r.append(datei, knopf('PDF hinzufügen', 'knopf--zweit', () => datei.click(), 'plus'));
+  k.append(r);
+  return k;
+}
+
+function dateiBlatt(d) {
+  blattOeffnen(d.name, (blatt, schliessen) => {
+    const r = el('div', 'reihe');
+    r.append(knopf('Öffnen', null, () => oeffnenNeu(URL.createObjectURL(d.blob)), 'beleg'),
+      knopf('Löschen', 'knopf--gefahr', async () => {
+        if (!confirm('Datei von diesem Gerät löschen?')) return;
+        await Kasse.loeschen('belege', d.id); schliessen(); toast('Gelöscht'); zeichnen();
+      }, 'muell'));
+    blatt.append(r);
+  });
+}
+
 async function bibliothekZeichnen(inhalt) {
   inhalt.append(segment([['vorlagen', 'Vorlagen'], ['uebungen', 'Übungen'], ['rezepte', 'Rezepte'], ['links', 'Links'], ['wissen', 'Wissen']],
     Cockpit.bibTab, (id) => { Cockpit.bibTab = id; zeichnen(); }));
@@ -922,6 +961,10 @@ async function bibliothekZeichnen(inhalt) {
     const k = karte('Vorlagen & Werkzeuge', 'beleg');
     VORLAGEN.forEach(([t, m, url]) => k.append(zeileKnopf(t, m, null, () => oeffnenNeu(url))));
     inhalt.append(k);
+    const sem = karte('Kopf-schlägt-Kalorien-Seminar', 'buch');
+    SEMINAR.forEach(([t, m, url]) => sem.append(zeileKnopf(t, m, null, () => oeffnenNeu(url))));
+    inhalt.append(sem);
+    inhalt.append(await eigeneDateienKarte());
     inhalt.append(el('p', 'fusstext', 'Die Werkzeuge (Gutschein, Trainingsplan) laufen im Browser – Kundendaten werden dabei nicht hochgeladen. Online, also unter markvondaak-coaching.de, sind alle Links erreichbar.'));
   }
 
