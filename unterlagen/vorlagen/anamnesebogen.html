@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Anamnesebogen – Mark von Daak Personal Training</title>
+<!-- Quelle für unterlagen/Anamnesebogen.pdf. Erzeugen: node tools/unterlagen_pdf.js -->
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../personal-training/fonts/inter-400.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../personal-training/fonts/inter-600.woff2) format("woff2"); }
+  @font-face { font-family: "Inter Display"; font-weight: 800; src: url(../../personal-training/fonts/interdisplay-800.woff2) format("woff2"); }
+  @page { size: A4; margin: 0; }
+  :root { --blue: #38B6FF; --blue-deep: #0077C2; --blue-soft: #E6F5FF; --ink: #0F1720; --soft: #4A5563; --line: #E3E8EE; --rule: #C7D0D9; --dark: #0B1218; --warn: #FFF4E5; --warn-line: #F0B46A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .seite { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
+  .seite:last-child { break-after: auto; }
+  .kopf { background: radial-gradient(90mm 60mm at 100% 0%, rgba(56,182,255,.32), transparent 70%), var(--dark); color: #F2F6FA; padding: 8mm 15mm 6mm; }
+  .kopf.klein { padding: 5mm 15mm; display: flex; justify-content: space-between; align-items: center; }
+  .marke { display: flex; align-items: center; gap: 3mm; }
+  .marke img { height: 9mm; }
+  .marke b { display: block; font-family: "Inter Display"; font-weight: 800; font-size: 11.5pt; letter-spacing: .03em; }
+  .marke span { display: block; font-size: 6.3pt; font-weight: 600; letter-spacing: .3em; color: var(--blue); margin-top: .5mm; }
+  .kopf.klein .t { font-size: 7.6pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A7B3BF; }
+  .eyebrow { margin: 4.5mm 0 0; font-size: 7.3pt; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-family: "Inter Display"; font-weight: 800; font-size: 23pt; line-height: 1.02; letter-spacing: -.03em; margin: 2mm 0 0; }
+  h1 span { color: var(--blue); }
+  .kopf p.lead { margin: 3mm 0 0; color: #C9D3DC; font-size: 9.4pt; max-width: 165mm; }
+  main { padding: 5mm 15mm 3mm; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4.2mm; }
+  h2 { font-family: "Inter Display"; font-weight: 800; font-size: 12pt; letter-spacing: -.01em; margin: 0 0 1.6mm; display: flex; align-items: center; gap: 2.6mm; }
+  h2 i { font-style: normal; width: 7mm; height: 7mm; border-radius: 50%; background: var(--blue); color: var(--dark); font-size: 9.5pt; display: grid; place-items: center; flex: none; }
+  h2 small { font-family: "Inter"; font-weight: 400; font-size: 8pt; color: var(--soft); }
+  .hinweis { margin: 0 0 2mm; color: var(--soft); font-size: 8.4pt; }
+  .box { display: inline-block; width: 3.3mm; height: 3.3mm; border: 1.3px solid var(--ink); border-radius: .8mm; vertical-align: -.5mm; margin-right: 1.3mm; }
+  .felder { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 6mm; }
+  .felder.drei { grid-template-columns: 1.3fr 1fr 1fr; }
+  .feld { border-bottom: 1px solid var(--rule); height: 8.5mm; display: flex; align-items: flex-end; padding-bottom: 1mm; font-size: 7.6pt; font-weight: 600; color: var(--soft); }
+  .feld.voll { grid-column: 1 / -1; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { border-bottom: 1px solid var(--line); padding: 1.35mm 1.5mm; text-align: left; vertical-align: middle; }
+  th { font-size: 7pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-deep); background: var(--blue-soft); }
+  td.nr { width: 8mm; font-weight: 600; color: var(--blue-deep); }
+  td.jn { width: 13mm; text-align: center; }
+  th.jn { text-align: center; }
+  td.lbl { width: 62mm; font-weight: 600; font-size: 8.4pt; }
+  td.opt { font-size: 8.4pt; }
+  td.opt span { margin-right: 3.5mm; white-space: nowrap; }
+  .linie { border-bottom: 1px solid var(--rule); height: 7.5mm; }
+  .frage { font-size: 8.4pt; font-weight: 600; margin-top: 2mm; }
+  .frage + .linie { height: 6.5mm; }
+  .optionen { font-size: 8.4pt; margin-top: 1.2mm; }
+  .optionen span { margin-right: 4mm; white-space: nowrap; display: inline-block; margin-bottom: 1mm; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .achtung { background: var(--warn); border: 1px solid var(--warn-line); border-radius: 2.5mm; padding: 2.6mm 3.5mm; font-size: 8.3pt; }
+  .achtung b { font-weight: 600; }
+  .info { background: var(--blue-soft); border-radius: 2.5mm; padding: 2.6mm 3.5mm; font-size: 8.3pt; color: var(--soft); }
+  .info b { color: var(--ink); font-weight: 600; }
+  .skala th.s, .skala td.s { width: 11mm; text-align: center; font-size: 7.4pt; }
+  .skala td.s .box { margin: 0; }
+  .zahlen { display: flex; gap: 1.6mm; margin-top: 1.4mm; }
+  .zahlen span { width: 7mm; height: 7mm; border: 1.2px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: 8pt; font-weight: 600; }
+  .zahlen-leg { display: flex; justify-content: space-between; width: 84mm; font-size: 7.2pt; color: var(--soft); margin-top: .6mm; }
+  .unterschrift { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 2mm; }
+  .unterschrift div { border-bottom: 1px solid var(--ink); height: 12mm; display: flex; align-items: flex-end; }
+  .unterschrift p { margin: 1mm 0 0; font-size: 7.4pt; color: var(--soft); }
+  .trainer { border: 1.4px dashed #9AA6B2; border-radius: 3mm; padding: 2.8mm 4mm; font-size: 8.2pt; }
+  .trainer b { display: block; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-bottom: 1.4mm; }
+  .trainer span { margin-right: 5mm; white-space: nowrap; }
+  .fuss { background: var(--dark); color: #A7B3BF; padding: 3.5mm 15mm; font-size: 7.4pt; display: flex; justify-content: space-between; gap: 8mm; }
+  .fuss b { color: #F2F6FA; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Seite 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="marke"><img src="../../personal-training/img/pin.png" alt=""><div><b>MARK VON DAAK</b><span>PERSONAL TRAINING</span></div></div>
+    <p class="eyebrow">Vor deinem ersten Termin</p>
+    <h1>Dein <span>Anamnesebogen</span></h1>
+    <p class="lead">Damit ich dein Training und Coaching sicher und passend für dich plane, brauche ich ein paar Infos zu deiner Gesundheit, deinem Alltag und deinem Essverhalten. Bitte beantworte alles ehrlich – deine Angaben bleiben vertraulich.</p>
+  </header>
+
+  <main>
+    <div>
+      <h2><i>1</i>Über dich</h2>
+      <div class="felder">
+        <div class="feld">Vor- und Nachname</div>
+        <div class="feld">Geburtsdatum</div>
+        <div class="feld">Telefon</div>
+        <div class="feld">E-Mail</div>
+        <div class="feld">Größe (cm) · Gewicht (kg, freiwillig)</div>
+        <div class="feld">Hausärztin / Hausarzt</div>
+        <div class="feld voll">Notfallkontakt (Name, Telefon)</div>
+      </div>
+    </div>
+
+    <div>
+      <h2><i>2</i>Sicherheitsfragen</h2>
+      <table>
+        <tr><th></th><th>Frage</th><th class="jn">Ja</th><th class="jn">Nein</th></tr>
+        <tr><td class="nr">A1</td><td>Hat dir jemals eine Ärztin oder ein Arzt gesagt, dass du eine Herzerkrankung oder zu hohen Blutdruck hast?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A2</td><td>Hast du in Ruhe, im Alltag oder bei Belastung Schmerzen oder Druck in der Brust?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A3</td><td>Ist dir in den letzten 12 Monaten so schwindelig geworden, dass du das Gleichgewicht verloren hast, oder warst du bewusstlos?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A4</td><td>Wurde bei dir eine andere chronische Erkrankung festgestellt (z. B. Diabetes, Asthma, Krebs, Osteoporose)?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A5</td><td>Nimmst du derzeit verschreibungspflichtige Medikamente gegen eine chronische Erkrankung?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A6</td><td>Hast du aktuell oder hattest du in den letzten 12 Monaten Probleme mit Knochen, Gelenken, Muskeln, Sehnen oder Bändern, die durch Bewegung schlimmer werden könnten?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A7</td><td>Hattest du in den letzten 12 Monaten eine Operation oder einen Krankenhausaufenthalt?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A8</td><td>Bist du schwanger oder hast du in den letzten 6 Monaten entbunden?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A9</td><td>Hat dir eine Ärztin oder ein Arzt geraten, nur unter medizinischer Aufsicht Sport zu treiben?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+        <tr><td class="nr">A10</td><td>Wurde bei dir jemals eine Essstörung festgestellt, oder bist du deswegen in Behandlung?</td><td class="jn"><i class="box"></i></td><td class="jn"><i class="box"></i></td></tr>
+      </table>
+      <p class="frage">Bei „Ja“: Was genau? (kurz erläutern)</p>
+      <div class="linie"></div>
+      <p class="optionen" style="margin-top:2mm;"><span><i class="box"></i>Ärztliche Freigabe liegt vor, Datum: __________________</span></p>
+    </div>
+
+    <div class="achtung"><b>Wichtig:</b> Hast du eine Frage mit „Ja“ beantwortet, kläre bitte vor dem Start mit deiner Ärztin oder deinem Arzt, ob und wie du trainieren darfst. Bei einer Essstörung begleite ich dich nur in Absprache mit deiner Behandlung – Coaching ersetzt keine Therapie.</div>
+  </main>
+
+  <footer class="fuss"><span><b>Anamnesebogen</b> · Mark von Daak Personal Training · Wolfsburg</span><span>Seite 1 / 3</span></footer>
+</section>
+
+<!-- Seite 2 -->
+<section class="seite">
+  <header class="kopf klein">
+    <div class="marke"><img src="../../personal-training/img/pin.png" alt=""><div><b>MARK VON DAAK</b><span>PERSONAL TRAINING</span></div></div>
+    <div class="t">Anamnesebogen · Seite 2</div>
+  </header>
+
+  <main>
+    <div>
+      <h2><i>3</i>Beschwerden und Vorgeschichte</h2>
+      <p class="frage" style="margin-top:0;">Wo hast du derzeit Beschwerden oder Schmerzen?</p>
+      <p class="optionen"><span><i class="box"></i>Nacken</span><span><i class="box"></i>Schulter</span><span><i class="box"></i>oberer Rücken</span><span><i class="box"></i>unterer Rücken</span><span><i class="box"></i>Hüfte</span><span><i class="box"></i>Knie</span><span><i class="box"></i>Fuß/Sprunggelenk</span><span><i class="box"></i>keine</span></p>
+      <div class="felder" style="margin-top:.5mm;">
+        <div class="feld">Wie stark? 0 (keine) bis 10 (stärkste): ______</div>
+        <div class="feld">Seit wann?</div>
+        <div class="feld voll">Frühere Verletzungen oder Operationen (was, wann)</div>
+        <div class="feld voll">Medikamente (Name, wofür)</div>
+        <div class="feld voll">Allergien oder Unverträglichkeiten</div>
+      </div>
+    </div>
+
+    <div>
+      <h2><i>4</i>Alltag und Lebensstil</h2>
+      <table>
+        <tr><td class="lbl">Beruf / Arbeit überwiegend</td><td class="opt"><span><i class="box"></i>sitzend</span><span><i class="box"></i>stehend</span><span><i class="box"></i>körperlich</span><span><i class="box"></i>Schichtdienst</span></td></tr>
+        <tr><td class="lbl">Bewegung pro Woche derzeit</td><td class="opt">______ Stunden (Sport, Rad, Spaziergänge)</td></tr>
+        <tr><td class="lbl">Frühere Sporterfahrung</td><td class="opt">_______________________________________</td></tr>
+        <tr><td class="lbl">Schlaf pro Nacht</td><td class="opt">______ Stunden · Qualität <span style="margin-left:2mm;"><i class="box"></i>gut</span><span><i class="box"></i>mittel</span><span><i class="box"></i>schlecht</span></td></tr>
+        <tr><td class="lbl">Stress im Alltag</td><td class="opt"><span><i class="box"></i>niedrig</span><span><i class="box"></i>mittel</span><span><i class="box"></i>hoch</span></td></tr>
+        <tr><td class="lbl">Rauchen</td><td class="opt"><span><i class="box"></i>nein</span><span><i class="box"></i>ja, ______ pro Tag</span></td></tr>
+        <tr><td class="lbl">Alkohol</td><td class="opt"><span><i class="box"></i>selten</span><span><i class="box"></i>1–3 × pro Woche</span><span><i class="box"></i>häufiger</span></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h2><i>5</i>Dein Essverhalten <small>Teil 1 · Es gibt kein Richtig oder Falsch</small></h2>
+      <table>
+        <tr><td class="lbl">Mahlzeiten pro Tag</td><td class="opt">______ · <span style="margin-left:2mm;"><i class="box"></i>eher feste Zeiten</span><span><i class="box"></i>sehr unregelmäßig</span></td></tr>
+        <tr><td class="lbl">Frühstück</td><td class="opt"><span><i class="box"></i>meistens</span><span><i class="box"></i>manchmal</span><span><i class="box"></i>selten / nie</span></td></tr>
+        <tr><td class="lbl">Ernährungsform</td><td class="opt"><span><i class="box"></i>Mischkost</span><span><i class="box"></i>vegetarisch</span><span><i class="box"></i>vegan</span><span><i class="box"></i>andere: ________</span></td></tr>
+        <tr><td class="lbl">Trinken pro Tag (Wasser, Tee)</td><td class="opt"><span><i class="box"></i>unter 1 l</span><span><i class="box"></i>1–2 l</span><span><i class="box"></i>über 2 l</span></td></tr>
+        <tr><td class="lbl">Süße Getränke, Säfte, Energy</td><td class="opt"><span><i class="box"></i>selten</span><span><i class="box"></i>ein paar Mal pro Woche</span><span><i class="box"></i>täglich</span></td></tr>
+        <tr><td class="lbl">Wer kocht bei dir?</td><td class="opt"><span><i class="box"></i>ich selbst</span><span><i class="box"></i>Partner/Familie</span><span><i class="box"></i>Kantine, Lieferdienst, unterwegs</span></td></tr>
+        <tr><td class="lbl">Lebensmittel, die du nicht isst</td><td class="opt">_______________________________________</td></tr>
+      </table>
+      <div class="zwei" style="margin-top:2mm;">
+        <div>
+          <p class="frage" style="margin-top:0;">Wie oft hast du Heißhunger?</p>
+          <p class="optionen"><span><i class="box"></i>selten</span><span><i class="box"></i>1–2 × pro Woche</span><span><i class="box"></i>mehrmals pro Woche</span><span><i class="box"></i>täglich</span></p>
+          <p class="frage">Wann meistens?</p>
+          <p class="optionen"><span><i class="box"></i>vormittags</span><span><i class="box"></i>nachmittags</span><span><i class="box"></i>abends</span><span><i class="box"></i>nachts</span><span><i class="box"></i>am Wochenende</span></p>
+        </div>
+        <div>
+          <p class="frage" style="margin-top:0;">Worauf?</p>
+          <p class="optionen"><span><i class="box"></i>Süßes</span><span><i class="box"></i>Salziges</span><span><i class="box"></i>Fettiges</span><span><i class="box"></i>egal, Hauptsache viel</span></p>
+          <p class="frage">Was löst ihn meistens aus?</p>
+          <p class="optionen"><span><i class="box"></i>Stress</span><span><i class="box"></i>Langeweile</span><span><i class="box"></i>Müdigkeit</span><span><i class="box"></i>Belohnung</span><span><i class="box"></i>zu wenig gegessen</span><span><i class="box"></i>Fernsehen/Handy</span><span><i class="box"></i>Gesellschaft</span></p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="fuss"><span><b>Anamnesebogen</b> · Mark von Daak Personal Training · Wolfsburg</span><span>Seite 2 / 3</span></footer>
+</section>
+
+<!-- Seite 3 -->
+<section class="seite">
+  <header class="kopf klein">
+    <div class="marke"><img src="../../personal-training/img/pin.png" alt=""><div><b>MARK VON DAAK</b><span>PERSONAL TRAINING</span></div></div>
+    <div class="t">Anamnesebogen · Seite 3</div>
+  </header>
+
+  <main>
+    <div>
+      <h2><i>5</i>Dein Essverhalten <small>Teil 2</small></h2>
+      <table class="skala">
+        <tr><th>Wie sehr trifft das auf dich zu?</th><th class="s">nie</th><th class="s">selten</th><th class="s">manch&shy;mal</th><th class="s">oft</th><th class="s">fast immer</th></tr>
+        <tr><td>Ich esse weiter, obwohl ich eigentlich satt bin.</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+        <tr><td>Ich esse nebenbei (Handy, Fernsehen, Schreibtisch).</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+        <tr><td>Ich esse sehr schnell.</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+        <tr><td>Ich lasse tagsüber Mahlzeiten aus und esse abends viel.</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+        <tr><td>Nach dem Essen habe ich ein schlechtes Gewissen.</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+        <tr><td>Nach einem Ausrutscher denke ich: „Jetzt ist eh alles egal.“</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+        <tr><td>Ich gleiche Essen durch Hungern oder extra viel Sport aus.</td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td><td class="s"><i class="box"></i></td></tr>
+      </table>
+
+      <div class="zwei" style="margin-top:1mm;">
+        <div>
+          <p class="frage">Wie viele Diäten oder Neuanfänge hattest du schon?</p>
+          <p class="optionen"><span><i class="box"></i>keine</span><span><i class="box"></i>1</span><span><i class="box"></i>2–5</span><span><i class="box"></i>mehr als 5</span></p>
+        </div>
+        <div>
+          <p class="frage">Welche? Was hat geholfen, was nicht?</p>
+          <div class="linie"></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2><i>6</i>Deine Ziele</h2>
+      <div class="felder">
+        <div class="feld voll">Was möchtest du in 12 Wochen erreichen?</div>
+        <div class="feld voll">Warum ist dir das gerade jetzt wichtig?</div>
+        <div class="feld voll">Was hat dich bisher daran gehindert?</div>
+        <div class="feld">Zeit für Training pro Woche: ______ × à ______ Min.</div>
+        <div class="feld">Wo am liebsten? zuhause · draußen · Büro · online</div>
+      </div>
+      <p class="frage" style="margin-top:2.6mm;">Wie zuversichtlich bist du, dein Ziel zu erreichen?</p>
+      <div class="zahlen"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      <div class="zahlen-leg"><span>gar nicht</span><span>sehr</span></div>
+    </div>
+
+    <div>
+      <div class="info"><b>Bestätigung:</b> Ich habe die Fragen nach bestem Wissen und wahrheitsgemäß beantwortet. Ändert sich etwas an meiner Gesundheit (z. B. neue Beschwerden, Medikamente, Schwangerschaft), sage ich vor dem nächsten Termin Bescheid. Die Einwilligung in die Verarbeitung meiner Gesundheitsdaten habe ich gesondert erteilt (Vertragsunterlagen).</div>
+      <div class="unterschrift">
+        <div><p style="margin:0 0 -5mm;"></p></div>
+        <div></div>
+      </div>
+      <div class="unterschrift" style="margin-top:0;"><p>Ort, Datum</p><p>Unterschrift</p></div>
+    </div>
+
+    <div class="trainer"><b>Vom Trainer auszufüllen</b><span>Ampel: <i class="box"></i>Grün <i class="box"></i>Gelb <i class="box"></i>Rot</span><span>Besprochen am: __________</span><span>Kürzel: ______</span></div>
+  </main>
+
+  <footer class="fuss"><span><b>Anamnesebogen</b> · Mark von Daak Personal Training · Wolfsburg · markvondaak-coaching.de</span><span>Seite 3 / 3</span></footer>
+</section>
+
+</body>
+</html>

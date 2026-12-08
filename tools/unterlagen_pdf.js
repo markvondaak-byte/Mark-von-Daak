@@ -8,7 +8,10 @@ const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
 
 const wurzel = path.join(__dirname, '..', 'unterlagen');
-const vorlagen = [['trainingsplan-blanko.html', 'Trainingsplan-Blanko.pdf']];
+const vorlagen = [
+  ['trainingsplan-blanko.html', 'Trainingsplan-Blanko.pdf'],
+  ['anamnesebogen.html', 'Anamnesebogen.pdf'],
+];
 
 (async () => {
   const browser = await chromium.launch();
