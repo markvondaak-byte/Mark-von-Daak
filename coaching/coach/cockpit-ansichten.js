@@ -927,7 +927,7 @@ async function eigeneDateienKarte() {
   const k = karte('Eigene Dateien', 'liste');
   k.append(el('p', 'leise', 'Nur auf diesem Gerät gespeichert – nicht im Internet. Gut für Konzepte mit Preisen.'));
   const dateien = (await Kasse.alle('belege')).filter((b) => b.dokument).sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  dateien.forEach((d) => k.append(zeileKnopf(d.name.replace(/\.pdf$/i, ''), 'Antippen zum Öffnen', null, () => dateiBlatt(d))));
+  dateien.forEach((d) => k.append(zeileKnopf(d.name.replace(/\.pdf$/i, ''), 'Senden, drucken, ansehen', null, () => dateiBlatt(d))));
   const datei = el('input'); datei.type = 'file'; datei.accept = 'application/pdf,image/*'; datei.multiple = true; datei.className = 'versteckt';
   datei.onchange = async () => {
     for (const d of datei.files) await Kasse.speichern('belege', { id: neueId(), name: d.name, typ: d.type, blob: d, dokument: true });
@@ -941,15 +941,76 @@ async function eigeneDateienKarte() {
 }
 
 function dateiBlatt(d) {
-  blattOeffnen(d.name, (blatt, schliessen) => {
-    const r = el('div', 'reihe');
-    r.append(knopf('Öffnen', null, () => oeffnenNeu(URL.createObjectURL(d.blob)), 'beleg'),
-      knopf('Löschen', 'knopf--gefahr', async () => {
-        if (!confirm('Datei von diesem Gerät löschen?')) return;
-        await Kasse.loeschen('belege', d.id); schliessen(); toast('Gelöscht'); zeichnen();
-      }, 'muell'));
-    blatt.append(r);
+  pdfBlatt(d.name.replace(/\.pdf$/i, ''), 'Nur auf diesem Gerät gespeichert.', { blob: d.blob, dateiname: d.name },
+    (schliessen) => knopf('Vom Gerät löschen', 'knopf--gefahr', async () => {
+      if (!confirm('Datei von diesem Gerät löschen?')) return;
+      await Kasse.loeschen('belege', d.id); schliessen(); toast('Gelöscht'); zeichnen();
+    }, 'muell'));
+}
+
+/* ---------- PDF ansehen, drucken, senden, herunterladen ---------- */
+const istPdf = (url) => /\.pdf$/i.test(url);
+const istHandy = () => matchMedia('(pointer: coarse)').matches;
+
+function vorlageOeffnen(titel, meta, url) {
+  if (!istPdf(url)) { oeffnenNeu(url); return; }
+  pdfBlatt(titel, meta, { url: new URL(url, location.href).href, dateiname: decodeURIComponent(url.split('/').pop()) });
+}
+
+// quelle: { blob } (eigene Datei) oder { url } (Vorlage online), dazu dateiname.
+// Das PDF wird beim Öffnen des Blatts schon geladen, damit Teilen und Drucken
+// direkt auf den Klick reagieren (Safari erlaubt das Teilen nur unmittelbar nach dem Tippen).
+function pdfBlatt(titel, meta, quelle, extraKnopf) {
+  let datei = quelle.blob ? new File([quelle.blob], quelle.dateiname, { type: 'application/pdf' }) : null;
+  let fehler = false;
+  if (!datei) {
+    fetch(quelle.url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then((b) => { datei = new File([b], quelle.dateiname, { type: 'application/pdf' }); })
+      .catch(() => { fehler = true; });
+  }
+  const bereit = () => {
+    if (datei) return true;
+    toast(fehler ? 'PDF konnte nicht geladen werden – bist du online?' : 'PDF lädt noch, bitte gleich nochmal tippen');
+    return false;
+  };
+  const objektUrl = () => URL.createObjectURL(datei);
+
+  blattOeffnen(titel, (inhalt, schliessen) => {
+    if (meta) inhalt.append(el('p', 'leise', meta));
+    const raster = el('div', 'pdf-knoepfe');
+    raster.append(
+      knopf('Senden', null, () => {
+        if (!bereit()) return;
+        if (navigator.canShare && navigator.canShare({ files: [datei] })) {
+          navigator.share({ files: [datei], title: titel }).catch((e) => { if (e.name !== 'AbortError') toast('Teilen nicht möglich'); });
+        } else if (quelle.url) {
+          location.href = `mailto:?subject=${encodeURIComponent(titel)}&body=${encodeURIComponent(`Hallo,\n\nhier ist ${titel} als PDF:\n${quelle.url}\n\nViele Grüße\nMark von Daak`)}`;
+        } else {
+          herunterladen(); toast('Gespeichert – jetzt als Anhang versenden');
+        }
+      }, 'senden'),
+      knopf('Drucken', 'knopf--zweit', () => {
+        if (!bereit()) return;
+        if (istHandy()) { oeffnenNeu(objektUrl()); toast('Im PDF über Teilen → Drucken'); return; }
+        const rahmen = el('iframe'); rahmen.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+        rahmen.src = objektUrl();
+        rahmen.onload = () => {
+          try { rahmen.contentWindow.focus(); rahmen.contentWindow.print(); } catch (e) { oeffnenNeu(rahmen.src); }
+          setTimeout(() => rahmen.remove(), 60000);
+        };
+        document.body.append(rahmen);
+      }, 'drucker'),
+      knopf('Ansehen', 'knopf--zweit', () => { if (quelle.url) oeffnenNeu(quelle.url); else if (bereit()) oeffnenNeu(objektUrl()); }, 'beleg'),
+      knopf('Herunterladen', 'knopf--zweit', () => { if (bereit()) herunterladen(); }, 'download'));
+    inhalt.append(raster);
+    inhalt.append(el('p', 'fusstext', 'Senden öffnet auf dem Handy das Teilen-Menü (WhatsApp, Mail, AirDrop …). Am Computer wird eine Mail mit dem Link vorbereitet.'));
+    if (extraKnopf) { const r = el('div'); r.style.marginTop = '16px'; r.append(extraKnopf(schliessen)); inhalt.append(r); }
   });
+
+  function herunterladen() {
+    const a = el('a'); a.href = objektUrl(); a.download = quelle.dateiname;
+    document.body.append(a); a.click(); a.remove();
+  }
 }
 
 async function bibliothekZeichnen(inhalt) {
@@ -959,10 +1020,10 @@ async function bibliothekZeichnen(inhalt) {
 
   if (Cockpit.bibTab === 'vorlagen') {
     const k = karte('Vorlagen & Werkzeuge', 'beleg');
-    VORLAGEN.forEach(([t, m, url]) => k.append(zeileKnopf(t, m, null, () => oeffnenNeu(url))));
+    VORLAGEN.forEach(([t, m, url]) => k.append(zeileKnopf(t, m, null, () => vorlageOeffnen(t, m, url))));
     inhalt.append(k);
     const sem = karte('Kopf-schlägt-Kalorien-Seminar', 'buch');
-    SEMINAR.forEach(([t, m, url]) => sem.append(zeileKnopf(t, m, null, () => oeffnenNeu(url))));
+    SEMINAR.forEach(([t, m, url]) => sem.append(zeileKnopf(t, m, null, () => vorlageOeffnen(t, m, url))));
     inhalt.append(sem);
     inhalt.append(await eigeneDateienKarte());
     inhalt.append(el('p', 'fusstext', 'Die Werkzeuge (Gutschein, Trainingsplan) laufen im Browser – Kundendaten werden dabei nicht hochgeladen. Online, also unter markvondaak-coaching.de, sind alle Links erreichbar.'));
