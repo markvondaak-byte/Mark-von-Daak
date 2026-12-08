@@ -865,6 +865,7 @@ const VORLAGEN = [
   ['Trainingsplan erstellen', 'Trainingsplan-Generator im Website-Design', '/trainingsplan/'],
   ['Vertragsunterlagen', 'Trainingsvertrag, AGB, Widerrufsbelehrung, Einwilligungen (ohne IBAN)', 'bibliothek/Vertragsunterlagen-Vorlage.pdf'],
   ['Gesundheits-Check', 'Fragebogen, Testanleitungen, Zielvereinbarung', 'bibliothek/Gesundheits-Check.pdf'],
+  ['Anamnesebogen', 'Gesundheit, Alltag, Essverhalten, Ziele – zum Ausgeben an Kunden', 'bibliothek/Anamnesebogen.pdf'],
   ['Trainingsplan Blanko', 'Zum Ausfüllen per Hand', 'bibliothek/Trainingsplan-Blanko.pdf'],
   ['Trainingsplan Kunde (leer)', 'Im Website-Design zum Ausfüllen', 'bibliothek/Trainingsplan-Kunde-Vorlage.pdf'],
   ['Firmenfitness-Infoblatt', 'Zum Weiterleiten an Personalabteilungen', '/firmenfitness/infoblatt.pdf']
