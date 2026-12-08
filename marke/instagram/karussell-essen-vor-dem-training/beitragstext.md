@@ -29,11 +29,11 @@ Richtwerte für gesunde Erwachsene – kein Ersatz für ärztliche oder ernähru
 
 ## Folien
 
-1. Cover: Essen vor dem Training
-2. Hauptmahlzeit 2–3 h vorher
+1. Cover: Essen vor dem Training (Foto: eigene Reispfanne)
+2. Hauptmahlzeit 2–3 h vorher (Foto: Reispfanne in der Pfanne)
 3. Snack 30–60 min vorher + Faustregel
 4. Nüchtern trainieren?
 5. Schwer im Magen – lieber nicht
 6. Trinken gehört dazu
 7. Beispiele für deinen Tag (zum Speichern)
-8. CTA: STARK in 12 · Kennenlern-Training
+8. CTA: STARK in 12 · Kennenlern-Training (Foto: Mark outdoor)

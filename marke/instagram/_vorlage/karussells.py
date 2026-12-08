@@ -36,6 +36,12 @@ EXTRA_CSS = """
   .mythos .box p { font-size: 34px; }
   .mythos .box ul { font-size: 34px; line-height: 1.38; }
   .mythos .quelle { margin-top: 22px; font-size: 24px; color: var(--soft); }
+  .s > .hg { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+  .s > .hg::after { content: ""; position: absolute; inset: 0; background: var(--verlauf); }
+  .s.mitbild > *:not(.hg):not(.fuss):not(.gross-zahl):not(.foto) { position: relative; z-index: 1; }
+  .s.mitbild > .fuss { z-index: 1; }
+  .foto { position: absolute; left: 80px; right: 80px; bottom: 150px; border-radius: 28px; overflow: hidden; border: 2px solid var(--line); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hinweis { margin-top: 26px; font-size: 26px; color: var(--soft); line-height: 1.4; }
 """
 
@@ -111,6 +117,17 @@ def folie(nr, gesamt, f):
         klasse = "cta"
     else:
         raise ValueError(art)
+    if f.get("hintergrund"):
+        h = f["hintergrund"]
+        inhalt = (f'<div class="hg" style="background-image:url({h["datei"]});background-position:{h.get("position", "center")};'
+                  f'--verlauf:{h["verlauf"]}"></div>' + inhalt)
+        klasse += " mitbild"
+    if f.get("foto"):
+        b = f["foto"]
+        inhalt += (f'<div class="foto" style="height:{b["hoehe"]}px"><img src="{b["datei"]}" alt="" '
+                   f'style="object-position:{b.get("position", "center")}"></div>')
+    if f.get("css"):
+        inhalt = f'<style>{f["css"].replace("#k", f"#k{nr}")}</style>' + inhalt
     return f'<div class="s {klasse}" id="k{nr}">{inhalt}{fuss(nr, gesamt)}</div>'
 
 
@@ -246,10 +263,14 @@ KARUSSELLS = {
          "knopf": "Kennenlern-Training · Link in Bio"},
     ],
     "essen-vor-dem-training": [
-        {"art": "cover", "zahl": "⏱", "eyebrow": "Ernährung",
-         "titel": 'Essen vor\u00a0dem <span>Training</span>', "text": "Was, wann und wie viel – damit du Energie hast und nichts schwer im Magen liegt."},
+        {"art": "cover", "zahl": "", "eyebrow": "Ernährung",
+         "hintergrund": {"datei": "bilder/reispfanne-teller.jpg", "position": "center top",
+                         "verlauf": "linear-gradient(180deg, rgba(11,18,24,.55) 0%, rgba(11,18,24,0) 14%, rgba(11,18,24,0) 27%, rgba(11,18,24,.92) 44%, #0B1218 51%)"},
+         "css": "#k{padding-top:560px} #k .hg{background-size:100% auto} #k h1{font-size:124px;margin-top:22px} #k .wisch{margin-top:44px} #k .gross-zahl{display:none}",
+         "titel": 'Essen vor\u00a0dem <span>Training</span>', "text": "Was, wann und wie viel – für volle Energie im Training."},
         {"art": "tipp", "nr": 1, "eyebrow": "Die Hauptmahlzeit", "titel": "Normal essen – mit etwas Abstand.",
          "chip": "2 bis 3 Stunden vorher",
+         "foto": {"datei": "bilder/reispfanne-pfanne.jpg", "hoehe": 190, "position": "center 55%"},
          "punkte": ["Kohlenhydrate als Energie: Reis, Kartoffeln, Nudeln, Brot",
                     "Dazu Eiweiß: Hähnchen, Fisch, Eier, Quark oder Tofu",
                     "Eher wenig Fett – das verdaut langsamer"]},
@@ -281,6 +302,8 @@ KARUSSELLS = {
          "summe": ["Faustregel", "je näher, desto kleiner"],
          "hinweis": "Richtwerte für gesunde Erwachsene. Teste, was dir bekommt – jeder Magen ist anders."},
         {"art": "cta", "eyebrow": "Personal Training", "titel": 'Training und Ernährung mit <span>Plan.</span>',
+         "hintergrund": {"datei": "../../../personal-training/img/mark-portrait-outdoor.webp", "position": "70% top",
+                         "verlauf": "linear-gradient(180deg, rgba(11,18,24,.35) 0%, rgba(11,18,24,.85) 35%, rgba(11,18,24,.97) 55%)"},
          "text": "Bei STARK in 12 bekommst du Trainings- und Ernährungsplan in der App und wöchentliche Check-ins – und ich komme zu dir.",
          "knopf": "Kennenlern-Training · Link in Bio"},
     ],
