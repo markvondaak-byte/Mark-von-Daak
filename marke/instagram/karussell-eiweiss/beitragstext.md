@@ -18,7 +18,7 @@ Eiweiß macht satt, unterstützt deine Muskeln und hilft beim Abnehmen. So klapp
 
 💾 Speichern für deinen nächsten Einkauf.
 
-Du willst deine Ernährung dauerhaft umstellen? 10 Wochen Ernährungs-Coaching mit App – Link in der Bio.
+Du willst deine Ernährung dauerhaft umstellen? 12 Wochen Ernährungs-Coaching mit App – Link in der Bio.
 
 Hinweis: Richtwerte für gesunde Erwachsene. Bei Nierenerkrankungen die Eiweißmenge bitte ärztlich abklären.
 
