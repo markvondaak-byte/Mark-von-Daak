@@ -380,7 +380,10 @@ const SCHNELL_POSITIONEN = [
   ['Kennenlern-Training (60 Min.)', 4900],
   ['10er-Karte Personal Training', 69000],
   ['STARK in 12 – 12-Wochen-Programm (24 Einheiten)', 165600],
-  ['STARK in 12 – Rate', 55200]
+  ['STARK in 12 – Rate', 55200],
+  ['Ernährungscoaching – 12 Wochen', 69000],
+  ['Ernährungscoaching – Rate (1 von 3)', 23900],
+  ['Ernährungscoaching – Zusatz für Trainingskunden', 49000]
 ];
 
 async function rechnungBlatt(id) {

@@ -276,10 +276,11 @@ const istUeberfaellig = (r) => r.status === 'offen' && r.faellig && r.faellig < 
 const PAKET_ARTEN = [
   { id: '10er', name: '10er-Karte', einheiten: 10, monate: 12 },
   { id: 'stark12', name: 'STARK in 12', einheiten: 24, monate: 4 },
+  { id: 'ernaehrung12', name: 'Ernährungscoaching 12 Wochen (Check-ins)', einheiten: 12, monate: 4 },
   { id: 'gutschein', name: 'Gutschein', einheiten: 1, monate: 36 },
   { id: 'sonstiges', name: 'Sonstiges Paket', einheiten: 5, monate: 6 }
 ];
-const paketArt = (id) => PAKET_ARTEN.find((a) => a.id === id) || PAKET_ARTEN[3];
+const paketArt = (id) => PAKET_ARTEN.find((a) => a.id === id) || PAKET_ARTEN.find((a) => a.id === 'sonstiges');
 const paketRest = (p) => Math.max(0, (p.einheiten || 0) - (p.genutzt || []).length);
 
 /* --- Export ------------------------------------------------------------- */
