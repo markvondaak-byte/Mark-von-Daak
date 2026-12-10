@@ -587,7 +587,7 @@ def bauen(cfg, vorschau=False):
                 sprite, rand = textsprite(tx["text"])
                 deck = glatt((t - tx["von"]) / TEXT_EINBLENDEN) if i == 0 else 1.0
                 x = (B - sprite.width) / 2
-                y = H * TEXT_MITTE_Y - sprite.height / 2
+                y = H * float(tx.get("y", TEXT_MITTE_Y)) - sprite.height / 2
                 einfuegen(rahmen, sprite, x, y, deck)
         # 2) kleines Wasserzeichen (vor der Endkarte)
         if t < end_start:

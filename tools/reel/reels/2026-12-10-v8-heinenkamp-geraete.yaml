@@ -1,0 +1,46 @@
+# Reel für v8 fitness Heinenkamp (Heinenkamp 14, Wolfsburg): Geräte-Montage
+# (6 Clips von Mark, 10.12.2026), Variante KINO. Handle laut v8fitness.de.
+# Rohdateien sind Uploads von Mark (nicht im Repository).
+# Gesichtet: alle 6 Clips ohne Ton, je eine Kamerafahrt Nahaufnahme ->
+# ganzes Gerät, keine Personen. Nur 464 x 832 px (wird hochgerechnet).
+# Je Clip die ersten ~1 s (unscharfe Extrem-Nahaufnahme) weggelassen.
+handle: "@v8fitness.de"
+ausgabe: tools/reel/out/2026-12-10-v8-heinenkamp-geraete.mp4
+look: warm
+balken: true
+marke: "v8 fitness Heinenkamp"
+
+clips:
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/0920c39b-e47b9064-346a-4277-9462-424520c528a4.mp4
+    von: 0.3                  # Polster nah -> Brustpresse ganz
+    bis: 4.6
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/6c6493b4-0ec343bf-c2a0-4d6e-8d25-debddf18ecb2.mov
+    von: 1.5                  # Beinstrecker
+    bis: 5.5
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/e9aa9b79-44858289-1791-45f6-8057-6d2951457481.mov
+    von: 1.0                  # Beinbeuger
+    bis: 5.0
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/62cb3c4f-b51565a0-091d-4f83-9076-4d0db86de983.mov
+    von: 1.0                  # Butterfly / Rückenpolster
+    bis: 5.0
+    blende: schwarz
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/3f12103c-76af057b-0e18-4db3-8e3a-ff9eb5d9b631.mov
+    von: 1.5                  # Ruder-Gerät
+    bis: 5.9
+  - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/78b55717-37d9acb7-1e02-4628-bd3f-4a1c1a10de85.mp4
+    von: 6.0                  # Rückenstrecker, endet in der Totalen (Endkarte)
+    bis: 11.6
+
+texte:
+  - text: "Die Geräte stehen bereit."
+    von: 1.0
+    bis: 4.3
+    y: 0.66
+  - text: "Die Frage ist nur: Bist du es auch?"
+    von: 13.0
+    bis: 16.8
+    y: 0.66
+
+endkarte: 4.0
+musik: null                   # epische/cineastische Musik in der App wählen
+ton_original: false
