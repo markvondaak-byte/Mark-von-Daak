@@ -384,6 +384,25 @@ def _bild_filtern(bild, filt):
     return Image.frombytes("RGB", (w, h), out)
 
 
+BILDQUALITAET = None        # „hoch“: stabilisieren, entrauschen, nachschärfen
+
+
+def _stabil_daten(pfad, von, dauer):
+    """Pass 1 von vidstab: Verwacklungen messen (Datei im Ausgabeordner)."""
+    import hashlib
+    ziel = HIER / "out" / "stabil"
+    ziel.mkdir(parents=True, exist_ok=True)
+    trf = ziel / (hashlib.md5(f"{pfad}|{von}|{dauer}".encode()).hexdigest() + ".trf")
+    if not trf.exists():
+        cmd = ["ffmpeg", "-v", "error", "-ss", str(von)]
+        if dauer is not None:
+            cmd += ["-t", str(dauer)]
+        cmd += ["-i", str(pfad), "-an", "-vf",
+                f"vidstabdetect=shakiness=6:accuracy=15:result={trf}", "-f", "null", "-"]
+        subprocess.run(cmd, check=True)
+    return trf
+
+
 def clip_frames(clip, look):
     """Liefert Einzelbilder (PIL, 1080 × 1920) eines Clips."""
     pfad = Path(clip["datei"])
@@ -415,8 +434,15 @@ def clip_frames(clip, look):
     bis = clip.get("bis")
     filt = (f"scale={B}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
             f"crop={B}:{H},fps={FPS},format=rgb24")
+    hoch = clip.get("bildqualitaet", BILDQUALITAET) == "hoch"
+    if hoch:                                         # nach dem Hochrechnen schärfen
+        filt = filt.replace(f"crop={B}:{H},", f"crop={B}:{H},cas=0.55,")
     if look_filter(look):
         filt = look_filter(look) + "," + filt
+    if hoch:                                         # vorher: ruhig + rauscharm
+        trf = _stabil_daten(pfad, von, None if bis is None else float(bis) - von)
+        filt = (f"vidstabtransform=input={trf}:smoothing=24:optzoom=1:interpol=bicubic,"
+                f"hqdn3d=2:2:6:6," + filt)
     cmd = ["ffmpeg", "-v", "error", "-ss", str(von)]
     if bis is not None:
         cmd += ["-t", str(float(bis) - von)]
@@ -504,6 +530,8 @@ def bauen(cfg, vorschau=False):
     # Unruhiger, heller Hintergrund (z. B. Essen): stärkerer Schatten
     if cfg.get("schatten") == "stark":
         SCHATTEN_DECKKRAFT, SCHATTEN_WEICH = 235, 10
+    global BILDQUALITAET
+    BILDQUALITAET = cfg.get("bildqualitaet")
     look = cfg.get("look", True)
     handle = cfg.get("handle", "@markvondaak.coaching")
     clips = cfg["clips"]
@@ -538,6 +566,21 @@ def bauen(cfg, vorschau=False):
 
     wz_handle = handle_sprite(handle, WZ_HANDLE)
     end_handle, end_rand = mit_schatten(handle_sprite(handle, END_HANDLE), 120, 6)
+    end_logo = None                                  # Kundenlogo statt großem IG-Zeichen
+    if cfg.get("endkarte_logo"):
+        lp = Path(cfg["endkarte_logo"])
+        lp = lp if lp.is_absolute() else WURZEL / lp
+        end_logo = Image.open(lp).convert("RGBA")
+        lb = int(B * float(cfg.get("endkarte_logo_breite", 0.56)))
+        end_logo = end_logo.resize((lb, round(end_logo.height * lb / end_logo.width)), Image.LANCZOS)
+    end_zeilen = []                                  # z. B. Studio + Adresse
+    for i, z in enumerate(cfg.get("endkarte_zeilen") or []):
+        g = 46 if i == 0 else 36
+        font = schrift(FONTS / "Poppins-SemiBold.ttf", g)
+        ebene = Image.new("RGBA", (int(font.getlength(z)) + 12, int(g * 1.5)), (0, 0, 0, 0))
+        farbe = (255, 255, 255, 255) if i == 0 else (205, 205, 205, 255)
+        ImageDraw.Draw(ebene).text((6, 2), z, font=font, fill=farbe)
+        end_zeilen.append(mit_schatten(ebene, 140, 6)[0])
 
     ausgabe = Path(cfg.get("ausgabe", HIER / "out" / "reel.mp4"))
     if not ausgabe.is_absolute():
@@ -620,11 +663,30 @@ def bauen(cfg, vorschau=False):
             dauer = gesamt - end_start
             auf = glatt((e - 0.15) / 0.35)
             farbig = min(glatt((e - 0.45) / 0.35), glatt((dauer - 1.3 - e) / 0.4))
-            groesse = round(END_GLYPHE * lerp(0.86, 1.0, auf))
-            g = glyphe(groesse, farbig, versatz=(e * 0.35) % 1 if farbig > 0 else 0)
-            einfuegen(rahmen, g, (B - groesse) / 2, H * END_GLYPHE_Y - groesse / 2, auf)
-            einfuegen(rahmen, end_handle, (B - end_handle.width) / 2,
-                      H * END_HANDLE_Y - end_handle.height / 2, glatt((e - 0.3) / 0.35))
+            if end_logo is not None:
+                z = lerp(0.92, 1.0, auf)
+                lg = end_logo.resize((round(end_logo.width * z), round(end_logo.height * z)), Image.LANCZOS)
+                ly = H * 0.44 - lg.height / 2
+                einfuegen(rahmen, lg, (B - lg.width) / 2, ly, auf)
+                hy = H * 0.44 + end_logo.height / 2 + 70
+                kg = round(END_HANDLE * 0.9)          # kleines IG-Zeichen vor dem Handle
+                g = glyphe(kg, farbig, versatz=(e * 0.35) % 1 if farbig > 0 else 0)
+                gesamtb = kg + 22 + end_handle.width
+                x0 = (B - gesamtb) / 2
+                d = glatt((e - 0.3) / 0.35)
+                einfuegen(rahmen, g, x0, hy - kg / 2, d)
+                einfuegen(rahmen, end_handle, x0 + kg + 22, hy - end_handle.height / 2, d)
+                zy = hy + end_handle.height / 2 + 34
+            else:
+                groesse = round(END_GLYPHE * lerp(0.86, 1.0, auf))
+                g = glyphe(groesse, farbig, versatz=(e * 0.35) % 1 if farbig > 0 else 0)
+                einfuegen(rahmen, g, (B - groesse) / 2, H * END_GLYPHE_Y - groesse / 2, auf)
+                einfuegen(rahmen, end_handle, (B - end_handle.width) / 2,
+                          H * END_HANDLE_Y - end_handle.height / 2, glatt((e - 0.3) / 0.35))
+                zy = H * END_HANDLE_Y + end_handle.height / 2 + 40
+            for k, zs in enumerate(end_zeilen):
+                einfuegen(rahmen, zs, (B - zs.width) / 2, zy, glatt((e - 0.55 - 0.15 * k) / 0.35))
+                zy += zs.height + 4
         return rahmen.convert("RGB")
 
     def alle_frames():

@@ -1,18 +1,21 @@
-# Reel für v8 fitness Heinenkamp (Heinenkamp 14, Wolfsburg): Geräte-Montage
-# (6 Clips von Mark, 10.12.2026), Variante KINO. Handle laut v8fitness.de.
-# Rohdateien sind Uploads von Mark (nicht im Repository).
-# Gesichtet: alle 6 Clips ohne Ton, je eine Kamerafahrt Nahaufnahme ->
-# ganzes Gerät, keine Personen. Nur 464 x 832 px (wird hochgerechnet).
-# Je Clip die ersten ~1 s (unscharfe Extrem-Nahaufnahme) weggelassen.
+# Reel für v8 fitness Heinenkamp (Heinenkamp 14, 38444 Wolfsburg):
+# Geräte-Montage aus 6 Clips von Mark (10.12.2026), Variante KINO + große
+# Versalien (Wucht-Schrift), Logo auf der Endkarte. Handle laut v8fitness.de.
+# Rohdateien sind Uploads von Mark (nicht im Repository). Gesichtet: alle
+# 6 Clips ohne Ton, je eine Kamerafahrt Nahaufnahme -> ganzes Gerät, keine
+# Personen, nur 464 x 832 px -> bildqualitaet: hoch (stabilisieren,
+# entrauschen, nachschärfen). Erste ~1 s je Clip (unscharf) weggelassen.
 handle: "@v8fitness.de"
 ausgabe: tools/reel/out/2026-12-10-v8-heinenkamp-geraete.mp4
 look: warm
 balken: true
-marke: "v8 fitness Heinenkamp"
+bildqualitaet: hoch
+marke: "Heinenkamp · Wolfsburg"
+textart: wucht
 
 clips:
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/0920c39b-e47b9064-346a-4277-9462-424520c528a4.mp4
-    von: 0.3                  # Polster nah -> Brustpresse ganz
+    von: 0.3                  # Polster nah -> ganzes Gerät
     bis: 4.6
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/6c6493b4-0ec343bf-c2a0-4d6e-8d25-debddf18ecb2.mov
     von: 1.5                  # Beinstrecker
@@ -21,26 +24,32 @@ clips:
     von: 1.0                  # Beinbeuger
     bis: 5.0
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/62cb3c4f-b51565a0-091d-4f83-9076-4d0db86de983.mov
-    von: 1.0                  # Butterfly / Rückenpolster
+    von: 1.0
     bis: 5.0
     blende: schwarz
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/3f12103c-76af057b-0e18-4db3-8e3a-ff9eb5d9b631.mov
-    von: 1.5                  # Ruder-Gerät
+    von: 1.5                  # Rudergerät
     bis: 5.9
   - datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/78b55717-37d9acb7-1e02-4628-bd3f-4a1c1a10de85.mp4
-    von: 6.0                  # Rückenstrecker, endet in der Totalen (Endkarte)
+    von: 6.0                  # Rückenstrecker bis zur Totalen (Endkarte)
     bis: 11.6
 
 texte:
-  - text: "Die Geräte stehen bereit."
-    von: 1.0
-    bis: 4.3
-    y: 0.66
-  - text: "Die Frage ist nur: Bist du es auch?"
-    von: 13.0
-    bis: 16.8
-    y: 0.66
+  - text: "Jedes Gerät.|*Ein Ziel.*"
+    von: 0.6
+    bis: 4.1
+    y: 0.30
+  - text: "Von den Beinen|*bis zum Rücken.*"
+    von: 4.6
+    bis: 9.6
+    y: 0.30
+  - text: "Dein Training.|*Dein Studio.*"
+    von: 16.6
+    bis: 21.0
+    y: 0.30
 
-endkarte: 4.0
+endkarte: 4.5
+endkarte_logo: tools/reel/kunden/v8-fitness/logo-weiss.png
+endkarte_zeilen: ["Heinenkamp 14 · Wolfsburg"]
 musik: null                   # epische/cineastische Musik in der App wählen
 ton_original: false

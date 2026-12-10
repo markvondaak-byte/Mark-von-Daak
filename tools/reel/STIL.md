@@ -136,3 +136,17 @@ Hinweise:
 - Passt für Marks Koch-/Meal-Prep-Clips + kurze Trainingsclips. Beim Filmen:
   Handy nah ran (Makro), jede Handlung als eigener 2–3-s-Clip, Gym-Clips von
   hinten/seitlich bei wenig Licht.
+
+## Reels für Kunden/Studios (z. B. v8 fitness Heinenkamp, 10.12.2026)
+
+- Handle des Studios statt `@markvondaak.coaching` (vom Studio-Impressum bzw.
+  der Website übernehmen, nicht raten); `marke:` = Standort-Zeile.
+- `endkarte_logo:` Kundenlogo (Fassung für dunklen Grund, unter
+  `tools/reel/kunden/<kunde>/`) ersetzt das große Instagram-Zeichen; darunter
+  kleines Zeichen + Handle und `endkarte_zeilen:` (z. B. Adresse).
+- Schwache Handy-/Story-Clips (unter 1080 px): `bildqualitaet: hoch`
+  (vidstab-Stabilisierung, Entrauschen, Nachschärfen nach dem Hochrechnen).
+- „Professionell“ = Kino-Look + große Versalien (`textart: wucht`, kurze
+  Paare „Jedes Gerät.|*Ein Ziel.*“, `y: 0.30` unter dem Wasserzeichen),
+  Schwarzblende in der Mitte, Endkarte 4,5 s mit Logo.
+- Satz-Texte (`textart: satz`) können mit `y:` verschoben werden.
