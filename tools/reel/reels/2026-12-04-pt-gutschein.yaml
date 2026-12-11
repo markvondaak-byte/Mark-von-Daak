@@ -4,7 +4,7 @@ ausgabe: tools/reel/out/2026-12-04-pt-gutschein.mp4
 clips:
   - datei: personal-training/img/mark-portrait-outdoor.webp
     dauer: 8
-  - datei: assets/mark-portrait.webp
+  - datei: personal-training/img/mark-outdoor.webp
     dauer: 8
 texte:
   - "Noch kein Weihnachtsgeschenk?"

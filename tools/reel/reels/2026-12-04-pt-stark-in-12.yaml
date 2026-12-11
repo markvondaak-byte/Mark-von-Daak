@@ -31,6 +31,6 @@ texte:
     y: 0.14
   - text: "Das ist|*Stark in 12.*"
     von: 10.2
-    bis: 16.0
+    bis: 12.0
     y: 0.16
 endkarte: 4.0

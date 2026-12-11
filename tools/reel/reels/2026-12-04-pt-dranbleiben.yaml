@@ -5,17 +5,26 @@ look: warm
 balken: true
 marke: "Mark von Daak"
 clips:
-  - datei: assets/mark-portrait.webp
+  - datei: personal-training/img/mark-portrait-outdoor.webp
     dauer: 6
+    motiv: [0.12, 0.02, 0.88, 0.62]   # Nahaufnahme Gesicht
+    motiv_breite: 1.0
+    motiv_y: 0.36
   - datei: personal-training/img/mark-outdoor.webp
     dauer: 6
     blende: schwarz
   - datei: personal-training/img/mark-portrait-outdoor.webp
     dauer: 6
     blende: schwarz
-texte:
-  - "Du weißt, was zu tun wäre."
-  - "Aber Job, Familie und Alltag kommen dazwischen."
-  - "Darum: feste Termine, ein klarer Plan und ein Coach, der zu dir kommt."
+texte:                        # y 0.66: über dem Schriftzug „MARK VON DAAK“
+  - text: "Du weißt, was zu tun wäre."
+    von: 0.6
+    y: 0.66
+  - text: "Aber Job, Familie und Alltag kommen dazwischen."
+    von: 6.0
+    y: 0.66
+  - text: "Darum: feste Termine, ein klarer Plan und ein Coach, der zu dir kommt."
+    von: 12.0
+    y: 0.66
 schatten: stark
 endkarte: 4.0
