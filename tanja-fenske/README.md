@@ -13,7 +13,6 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 | `fonts/` | Fraunces + Inter, lokal eingebunden (OFL, kein Google Fonts) |
 | `img/koerper-geist-seele.webp` | Markenbild „Körper · Geist · Seele“ mit Tanja, bei Über mich |
 | `img/plakette.svg`, `favicon.png`, `icon-180.png`, `og.jpg` | Ausschnitte des Logos für Kopfzeile, Browser-Tab, Handy-Startbildschirm, Link-Vorschau |
-| `img/tanja-fenske.webp` | Foto von Tanja am Strand, groß im Einstieg |
 
 ## Vor der Veröffentlichung ausfüllen
 
