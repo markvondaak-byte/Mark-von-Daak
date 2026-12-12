@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanja Fenske – Lifecoaching für Körper, Geist und Seele</title>
+<meta name="description" content="Lifecoaching mit Tanja Fenske: Begleitung für Menschen, die wieder ganz bei sich ankommen wollen – im Körper, im Kopf und im Herzen. Persönlich oder online.">
+<meta name="theme-color" content="#1E2B25">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tanja Fenske – Lifecoaching für Körper, Geist und Seele">
+<meta property="og:description" content="Wieder ganz bei dir. Persönliche Begleitung vor Ort und online.">
+<link rel="preload" href="fonts/fraunces-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Tanja Fenske – Lifecoaching",
+  "description": "Lifecoaching für Körper, Geist und Seele – persönlich und online.",
+  "address": {"@type": "PostalAddress", "addressCountry": "DE"}
+}
+</script>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/fraunces-400.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/fraunces-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-weight: 500; font-style: normal; font-display: swap; src: url(fonts/fraunces-500.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter-400.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url(fonts/inter-500.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(fonts/inter-600.woff2) format("woff2"); }
+
+  :root {
+    --sand: #F5EFE6;
+    --sand-2: #EDE4D6;
+    --paper: #FBF8F3;
+    --forest: #1E2B25;
+    --forest-2: #2A3A32;
+    --ink: #1F2622;
+    --ink-soft: #57625B;
+    --line: #DDD3C3;
+    --koerper: #B9653F;      /* Terrakotta */
+    --geist: #5E7F74;        /* Salbei */
+    --seele: #8A6A9A;        /* Flieder */
+    --gold: #C9A46A;
+    --on-dark: #F3EEE6;
+    --on-dark-soft: #B9BFB5;
+    --radius: 22px;
+    --maxw: 1180px;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(31,38,34,.05), 0 24px 50px -30px rgba(31,38,34,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  h1 em, h2 em { font-style: italic; color: var(--koerper); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+  h3 { font-size: 1.45rem; font-weight: 500; }
+  p { margin: 0; }
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: .8em; font-size: .76rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--geist); margin-bottom: 20px; }
+  .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+  .dark .eyebrow { color: var(--gold); }
+  .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 60ch; margin-top: 22px; }
+  .dark .lead { color: var(--on-dark-soft); }
+  .section { padding: 120px 0; }
+  .section-head { max-width: 760px; margin-bottom: 60px; }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+  .center .eyebrow::after { content: ""; width: 30px; height: 1px; background: currentColor; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 1rem/1 var(--sans); padding: 18px 28px; border-radius: 999px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; white-space: nowrap; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--forest); color: var(--on-dark); }
+  .btn-primary:hover { background: var(--forest-2); transform: translateY(-2px); }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .dark .btn-primary { background: var(--gold); color: var(--forest); }
+  .dark .btn-primary:hover { background: #D7B67F; }
+
+  /* ---------- Kopfzeile ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(251,248,243,.86); backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { width: 38px; height: 38px; flex: none; }
+  .brand-name { display: block; font-family: var(--serif); font-size: 1.22rem; line-height: 1; letter-spacing: -.01em; }
+  .brand-sub { display: block; font-size: .6rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
+  .menu { display: flex; align-items: center; gap: 30px; font-size: .93rem; }
+  .menu a { text-decoration: none; color: var(--ink-soft); transition: color .2s; }
+  .menu a:hover { color: var(--ink); }
+  .menu .btn { padding: 13px 20px; font-size: .9rem; color: var(--on-dark); }
+  .burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink); }
+  .burger svg { width: 28px; height: 28px; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 110px; background:
+      radial-gradient(700px 420px at 88% 18%, rgba(138,106,154,.13), transparent 65%),
+      radial-gradient(640px 420px at 70% 85%, rgba(185,101,63,.11), transparent 65%),
+      radial-gradient(560px 360px at 10% 10%, rgba(94,127,116,.12), transparent 65%), var(--paper); }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5.4rem); line-height: 1.02; letter-spacing: -.03em; }
+  .hero .lead { font-size: 1.22rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+  .hero-note { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; font-size: .9rem; color: var(--ink-soft); }
+  .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-note svg { width: 16px; height: 16px; color: var(--geist); }
+
+  .venn { position: relative; width: 100%; max-width: 500px; margin-left: auto; aspect-ratio: 1; }
+  .venn svg { width: 100%; height: 100%; overflow: visible; }
+  .venn .ring { mix-blend-mode: multiply; transform-origin: 250px 250px; animation: atmen 9s ease-in-out infinite; }
+  .venn .r2 { animation-delay: -3s; } .venn .r3 { animation-delay: -6s; }
+  @keyframes atmen { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  .venn text { font-family: var(--serif); font-size: 22px; fill: var(--ink); }
+  .venn .mitte { font-style: italic; font-size: 20px; fill: var(--forest); }
+
+  /* ---------- Wiedererkennen ---------- */
+  .kennst { background: var(--sand); }
+  .kennst-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
+  .kennst-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .kennst-list li { display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; font-size: 1.05rem; }
+  .kennst-list li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; border-radius: 50%; background: var(--koerper); box-shadow: 0 0 0 5px rgba(185,101,63,.15); }
+  .kennst-list li:nth-child(3n+2)::before { background: var(--geist); box-shadow: 0 0 0 5px rgba(94,127,116,.15); }
+  .kennst-list li:nth-child(3n)::before { background: var(--seele); box-shadow: 0 0 0 5px rgba(138,106,154,.15); }
+  .kennst-schluss { margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.35; color: var(--forest); }
+
+  /* ---------- Drei Säulen ---------- */
+  .saeulen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .saeule { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 34px 36px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+  .saeule:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .saeule::after { content: ""; position: absolute; right: -60px; top: -60px; width: 170px; height: 170px; border-radius: 50%; background: var(--c); opacity: .1; }
+  .saeule .icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); margin-bottom: 26px; }
+  .saeule .icon svg { width: 26px; height: 26px; }
+  .saeule .nr { font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c); }
+  .saeule h3 { margin: 8px 0 14px; font-size: 2rem; }
+  .saeule p { color: var(--ink-soft); }
+  .saeule ul { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line); }
+  .saeule li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .95rem; display: flex; gap: 10px; }
+  .saeule li::before { content: "—"; color: var(--c); }
+  .k { --c: var(--koerper); } .g { --c: var(--geist); } .s { --c: var(--seele); }
+  .saeulen-fuss { margin-top: 44px; text-align: center; font-family: var(--serif); font-size: 1.3rem; color: var(--ink-soft); }
+  .saeulen-fuss em { color: var(--ink); }
+
+  /* ---------- Themen ---------- */
+  .themen { background: var(--forest); color: var(--on-dark); }
+  .themen h2 em { color: var(--gold); }
+  .themen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(243,238,230,.12); border: 1px solid rgba(243,238,230,.12); border-radius: var(--radius); overflow: hidden; }
+  .thema { background: var(--forest); padding: 36px 32px; transition: background .3s; }
+  .thema:hover { background: var(--forest-2); }
+  .thema .zahl { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.1rem; }
+  .thema h3 { margin: 12px 0 10px; font-size: 1.4rem; }
+  .thema p { color: var(--on-dark-soft); font-size: .97rem; }
+
+  /* ---------- Ablauf ---------- */
+  .ablauf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: schritt; position: relative; }
+  .ablauf::before { content: ""; position: absolute; top: 31px; left: 32px; right: 32px; height: 1px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+  .schritt { position: relative; }
+  .schritt .punkt { position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; font-family: var(--serif); font-size: 1.5rem; color: var(--forest); margin-bottom: 26px; }
+  .schritt:nth-child(1) .punkt { border-color: var(--geist); }
+  .schritt:nth-child(4) .punkt { background: var(--forest); color: var(--on-dark); border-color: var(--forest); }
+  .schritt h3 { font-size: 1.35rem; margin-bottom: 10px; }
+  .schritt p { color: var(--ink-soft); font-size: .97rem; }
+  .schritt .dauer { display: inline-block; margin-top: 14px; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--geist); }
+
+  /* ---------- Angebote ---------- */
+  .angebote { background: var(--sand); }
+  .preise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .preis { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 34px; }
+  .preis.featured { background: var(--forest); color: var(--on-dark); border-color: var(--forest); box-shadow: 0 50px 90px -50px rgba(30,43,37,.9); transform: translateY(-14px); }
+  .tag { align-self: flex-start; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 7px 13px; border-radius: 999px; background: rgba(94,127,116,.14); color: var(--geist); margin-bottom: 22px; }
+  .featured .tag { background: rgba(201,164,106,.18); color: var(--gold); }
+  .preis h3 { font-size: 1.85rem; }
+  .preis .format { margin-top: 8px; font-size: .92rem; color: var(--ink-soft); }
+  .featured .format { color: var(--on-dark-soft); }
+  .preis > p.text { margin-top: 18px; color: var(--ink-soft); font-size: .98rem; }
+  .featured > p.text { color: var(--on-dark-soft); }
+  .preis ul { list-style: none; padding: 0; margin: 24px 0 30px; display: grid; gap: 11px; font-size: .95rem; }
+  .preis li { display: flex; gap: 12px; align-items: flex-start; }
+  .preis li svg { flex: none; width: 18px; height: 18px; margin-top: 4px; color: var(--geist); }
+  .featured li svg { color: var(--gold); }
+  .preis .btn { margin-top: auto; width: 100%; }
+  .featured .btn-ghost { border-color: var(--gold); color: var(--forest); background: var(--gold); }
+  .featured .btn-ghost:hover { background: #D7B67F; border-color: #D7B67F; }
+  .preise-hinweis { margin-top: 40px; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+  .orte { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .orte span { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: .88rem; }
+
+  /* ---------- Zitat ---------- */
+  .zitat { padding: 130px 0; text-align: center; background:
+      radial-gradient(500px 300px at 50% 50%, rgba(201,164,106,.16), transparent 70%), var(--paper); }
+  .zitat blockquote { margin: 0 auto; max-width: 900px; font-family: var(--serif); font-size: clamp(1.8rem, 3.8vw, 2.9rem); line-height: 1.25; letter-spacing: -.015em; }
+  .zitat blockquote em { color: var(--geist); }
+  .zitat cite { display: block; margin-top: 30px; font-style: normal; font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ---------- Über mich ---------- */
+  .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: center; }
+  .about-photo { position: relative; }
+  .about-photo img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); }
+  .about-photo::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--gold); border-radius: 200px 200px var(--radius) var(--radius); z-index: -1; }
+  .foto-platzhalter { aspect-ratio: 4/5; border-radius: 200px 200px var(--radius) var(--radius); display: grid; place-items: center; background:
+      radial-gradient(circle at 35% 35%, rgba(185,101,63,.35), transparent 55%),
+      radial-gradient(circle at 65% 40%, rgba(94,127,116,.4), transparent 55%),
+      radial-gradient(circle at 50% 70%, rgba(138,106,154,.35), transparent 55%), var(--sand); }
+  .foto-platzhalter span { font-family: var(--serif); font-style: italic; font-size: 5rem; color: var(--forest); opacity: .55; }
+  .about-copy p { color: var(--ink-soft); margin-top: 18px; font-size: 1.05rem; }
+  .about-copy h2 { margin-bottom: 8px; }
+  .sign { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--ink) !important; }
+  .werte { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
+  .wert { border-left: 2px solid var(--c, var(--geist)); padding: 4px 0 4px 16px; }
+  .wert b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; }
+  .wert span { font-size: .92rem; color: var(--ink-soft); }
+
+  /* ---------- Wichtig ---------- */
+  .wichtig { padding: 0 0 120px; }
+  .wichtig-box { display: grid; grid-template-columns: auto 1fr; gap: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 38px 42px; }
+  .wichtig-box .icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(94,127,116,.12); color: var(--geist); }
+  .wichtig-box .icon svg { width: 26px; height: 26px; }
+  .wichtig-box h3 { font-size: 1.5rem; margin-bottom: 10px; }
+  .wichtig-box p { color: var(--ink-soft); }
+  .wichtig-box p + p { margin-top: 10px; }
+  .wichtig-box a { color: var(--forest); font-weight: 600; }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-family: var(--serif); font-size: 1.25rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2622' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat; transition: transform .25s ease; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq .antwort { padding: 0 56px 26px 0; color: var(--ink-soft); }
+
+  /* ---------- Kontakt ---------- */
+  .kontakt { background: var(--forest); color: var(--on-dark); }
+  .kontakt h2 em { color: var(--gold); }
+  .kontakt-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
+  .direkt { display: grid; gap: 14px; margin-top: 40px; }
+  .direkt a { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 18px 20px; border: 1px solid rgba(243,238,230,.16); border-radius: 16px; transition: background .2s, border-color .2s; }
+  .direkt a:hover { background: var(--forest-2); border-color: rgba(201,164,106,.5); }
+  .direkt svg { width: 22px; height: 22px; color: var(--gold); flex: none; }
+  .direkt small { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-soft); }
+  form.karte { background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 40px; box-shadow: 0 50px 90px -50px rgba(0,0,0,.8); }
+  .form-titel { font-family: var(--serif); font-size: 1.8rem; }
+  .form-sub { color: var(--ink-soft); margin-top: 6px; font-size: .95rem; }
+  .felder { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+  .feld { display: flex; flex-direction: column; gap: 7px; }
+  .feld.voll { grid-column: 1 / -1; }
+  .feld label { font-size: .84rem; font-weight: 600; }
+  .feld input, .feld select, .feld textarea { width: 100%; min-width: 0; font: 400 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; transition: border-color .2s, box-shadow .2s; }
+  .feld textarea { min-height: 120px; resize: vertical; }
+  .feld input:focus, .feld select:focus, .feld textarea:focus { outline: none; border-color: var(--geist); box-shadow: 0 0 0 4px rgba(94,127,116,.15); }
+  .einwilligung { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: .84rem; color: var(--ink-soft); }
+  .einwilligung input { margin-top: 4px; accent-color: var(--forest); }
+  .einwilligung a { color: var(--forest); }
+  .form-btn { margin-top: 22px; width: 100%; }
+  .form-btn[disabled] { opacity: .6; cursor: wait; }
+  .form-status { margin-top: 12px; font-size: .92rem; color: #A3341C; min-height: 1.2em; }
+  .hidden { display: none; }
+
+  /* ---------- Fußzeile ---------- */
+  footer { background: #17211C; color: var(--on-dark-soft); padding: 54px 0; font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  footer .brand-name { color: var(--on-dark); }
+  footer .brand-sub { color: var(--on-dark-soft); }
+  footer nav a { text-decoration: none; margin-left: 24px; }
+  footer nav a:first-child { margin-left: 0; }
+  footer nav a:hover { color: var(--on-dark); }
+
+  /* ---------- Bewegung ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .venn .ring { animation: none; }
+  }
+
+  /* ---------- Responsiv ---------- */
+  @media (max-width: 1020px) {
+    .hero-grid, .kennst-grid, .about-grid, .faq-grid, .kontakt-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .venn { max-width: 420px; margin: 0 auto; }
+    .saeulen, .preise { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
+    .preis.featured { transform: none; }
+    .themen-grid { grid-template-columns: 1fr 1fr; }
+    .ablauf { grid-template-columns: 1fr 1fr; gap: 44px 28px; }
+    .ablauf::before { display: none; }
+    .about-photo { max-width: 440px; }
+  }
+  @media (max-width: 860px) {
+    .menu { position: fixed; inset: 76px 0 auto 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 24px 24px; transform: translateY(-120%); transition: transform .35s ease; z-index: -1; }
+    .menu.offen { transform: none; }
+    .menu a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; color: var(--ink); }
+    .menu .btn { margin-top: 18px; border-bottom: 0; }
+    .burger { display: block; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .section { padding: 84px 0; }
+    .hero { padding: 40px 0 80px; }
+    .themen-grid, .ablauf, .werte, .felder { grid-template-columns: minmax(0, 1fr); }
+    .btn { white-space: normal; text-align: center; line-height: 1.3; }
+    .wichtig-box { grid-template-columns: 1fr; padding: 30px 26px; }
+    form.karte { padding: 28px 22px; }
+    .hero-cta .btn { width: 100%; }
+    .faq .antwort { padding-right: 0; }
+    footer nav a { margin: 0 18px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-koerper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v6M7 10.5l5-2 5 2M9.5 21l2.5-7.5 2.5 7.5"/></symbol>
+  <symbol id="i-geist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3.5 3.5 0 0 0-3.5 3.5 3.5 3.5 0 0 0-1 6.5A3.5 3.5 0 0 0 9 19.5h.5V4.5z"/><path d="M15 4.5A3.5 3.5 0 0 1 18.5 8a3.5 3.5 0 0 1 1 6.5 3.5 3.5 0 0 1-4.5 5h-.5V4.5z"/><path d="M9.5 9H8M14.5 9H16M9.5 14H8M14.5 14H16"/></symbol>
+  <symbol id="i-seele" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-herz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 40 40"><circle cx="15" cy="16" r="10" fill="#B9653F" opacity=".75"/><circle cx="25" cy="16" r="10" fill="#5E7F74" opacity=".75"/><circle cx="20" cy="25" r="10" fill="#8A6A9A" opacity=".75"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tanja Fenske Lifecoaching – zum Seitenanfang">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <span><span class="brand-name">Tanja Fenske</span><span class="brand-sub">Lifecoaching</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <a href="#ansatz">Ansatz</a>
+      <a href="#themen">Themen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#angebote">Angebote</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#fragen">Fragen</a>
+      <a class="btn btn-primary" href="#kontakt">Kennenlerngespräch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Lifecoaching · Körper, Geist &amp; Seele</p>
+        <h1>Wieder ganz <em>bei&nbsp;dir</em> ankommen.</h1>
+        <p class="lead">Du funktionierst – aber du lebst nicht mehr richtig. Im Coaching schauen wir gemeinsam hin: Was braucht dein Körper, was beschäftigt deinen Kopf, und was ist dir wirklich wichtig? Schritt für Schritt findest du zurück zu mehr Ruhe, Klarheit und Lebendigkeit.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#kontakt">Kennenlerngespräch anfragen <svg><use href="#i-pfeil"/></svg></a>
+          <a class="btn btn-ghost" href="#ansatz">Meinen Ansatz kennenlernen</a>
+        </div>
+        <div class="hero-note">
+          <span><svg><use href="#i-ort"/></svg>Persönlich vor Ort</span>
+          <span><svg><use href="#i-video"/></svg>Online im Video-Call</span>
+          <span><svg><use href="#i-herz"/></svg>Vertraulich &amp; auf Augenhöhe</span>
+        </div>
+      </div>
+      <div class="venn reveal" aria-hidden="true">
+        <svg viewBox="0 0 500 500">
+          <circle class="ring r1" cx="185" cy="195" r="135" fill="#B9653F" opacity=".32"/>
+          <circle class="ring r2" cx="315" cy="195" r="135" fill="#5E7F74" opacity=".34"/>
+          <circle class="ring r3" cx="250" cy="310" r="135" fill="#8A6A9A" opacity=".30"/>
+          <circle cx="185" cy="195" r="135" fill="none" stroke="#B9653F" stroke-opacity=".5"/>
+          <circle cx="315" cy="195" r="135" fill="none" stroke="#5E7F74" stroke-opacity=".5"/>
+          <circle cx="250" cy="310" r="135" fill="none" stroke="#8A6A9A" stroke-opacity=".5"/>
+          <text x="128" y="160" text-anchor="middle">Körper</text>
+          <text x="372" y="160" text-anchor="middle">Geist</text>
+          <text x="250" y="395" text-anchor="middle">Seele</text>
+          <text class="mitte" x="250" y="240" text-anchor="middle">du</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wiedererkennen -->
+  <section class="section kennst">
+    <div class="wrap kennst-grid">
+      <div class="reveal">
+        <p class="eyebrow">Kennst du das?</p>
+        <h2>Von außen läuft alles. <em>Innen</em> fühlt es sich anders an.</h2>
+        <p class="lead">Viele Menschen, die zu mir kommen, haben kein „großes Problem“. Sie spüren nur, dass etwas nicht mehr stimmt – und wissen nicht genau, wo sie anfangen sollen.</p>
+      </div>
+      <div class="reveal">
+        <ul class="kennst-list">
+          <li>Du bist ständig müde, obwohl du eigentlich genug schläfst.</li>
+          <li>Dein Kopf kommt abends nicht zur Ruhe – das Gedankenkarussell dreht sich weiter.</li>
+          <li>Du kümmerst dich um alle, nur nicht um dich selbst.</li>
+          <li>Dein Körper meldet sich mit Verspannungen, Unruhe oder Erschöpfung.</li>
+          <li>Du weißt, was du ändern willst – aber im Alltag kommt immer etwas dazwischen.</li>
+          <li>Du fragst dich, ob das jetzt alles gewesen sein soll.</li>
+        </ul>
+        <p class="kennst-schluss">Dann ist das kein Zeichen von Schwäche – sondern eine Einladung, genauer hinzuschauen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ansatz -->
+  <section class="section" id="ansatz">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Mein Ansatz</p>
+        <h2>Drei Ebenen. <em>Ein</em> Mensch.</h2>
+        <p class="lead center">Was im Kopf passiert, spürt der Körper. Was der Körper erlebt, prägt die Stimmung. Und was dir wirklich wichtig ist, gibt allem eine Richtung. Darum arbeite ich nicht an einem Symptom, sondern mit dir als Ganzem.</p>
+      </div>
+      <div class="saeulen">
+        <article class="saeule k reveal">
+          <div class="icon"><svg><use href="#i-koerper"/></svg></div>
+          <span class="nr">Ebene 01</span>
+          <h3>Körper</h3>
+          <p>Dein Körper ist kein Werkzeug, das einfach funktionieren muss. Er ist dein Zuhause – und oft der Erste, der merkt, wenn etwas aus dem Gleichgewicht gerät.</p>
+          <ul>
+            <li>Schlaf, Erholung und Energie</li>
+            <li>Stress im Körper wahrnehmen und lösen</li>
+            <li>Bewegung, die guttut statt stresst</li>
+            <li>Alltagsrhythmus und Ernährung mit Gefühl</li>
+          </ul>
+        </article>
+        <article class="saeule g reveal">
+          <div class="icon"><svg><use href="#i-geist"/></svg></div>
+          <span class="nr">Ebene 02</span>
+          <h3>Geist</h3>
+          <p>Gedanken formen, wie wir die Welt erleben. Wir schauen gemeinsam, welche Muster dich tragen – und welche dich ausbremsen.</p>
+          <ul>
+            <li>Klarheit bei Entscheidungen</li>
+            <li>Innere Antreiber und Glaubenssätze</li>
+            <li>Fokus, Grenzen und Selbstorganisation</li>
+            <li>Gewohnheiten, die wirklich bleiben</li>
+          </ul>
+        </article>
+        <article class="saeule s reveal">
+          <div class="icon"><svg><use href="#i-seele"/></svg></div>
+          <span class="nr">Ebene 03</span>
+          <h3>Seele</h3>
+          <p>Hinter jedem Ziel steht die Frage: Wofür eigentlich? Hier geht es um das, was dich lebendig macht und deinem Leben Sinn gibt.</p>
+          <ul>
+            <li>Werte und innerer Kompass</li>
+            <li>Selbstwert und Selbstmitgefühl</li>
+            <li>Beziehungen, Nähe und Abgrenzung</li>
+            <li>Sinn, Freude und Dankbarkeit</li>
+          </ul>
+        </article>
+      </div>
+      <p class="saeulen-fuss reveal">Nicht „mehr leisten“, sondern <em>stimmiger leben</em>.</p>
+    </div>
+  </section>
+
+  <!-- Themen -->
+  <section class="section themen dark" id="themen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Themen</p>
+        <h2>Womit Menschen zu mir <em>kommen</em>.</h2>
+        <p class="lead">Jeder Weg ist anders. Diese Themen begegnen mir im Coaching besonders oft – vielleicht findest du dich in einem davon wieder.</p>
+      </div>
+      <div class="themen-grid reveal">
+        <div class="thema"><span class="zahl">01</span><h3>Stress &amp; Erschöpfung</h3><p>Wieder Kraft tanken, Warnsignale früher erkennen und Pausen machen, ohne schlechtes Gewissen.</p></div>
+        <div class="thema"><span class="zahl">02</span><h3>Neuorientierung</h3><p>Beruflicher Wechsel, Trennung, Kinder aus dem Haus: Wenn das Alte nicht mehr passt und das Neue noch keinen Namen hat.</p></div>
+        <div class="thema"><span class="zahl">03</span><h3>Selbstwert &amp; Selbstvertrauen</h3><p>Den inneren Kritiker leiser drehen und dir selbst wieder etwas zutrauen.</p></div>
+        <div class="thema"><span class="zahl">04</span><h3>Grenzen &amp; Beziehungen</h3><p>Nein sagen lernen, ohne Schuldgefühle – und Beziehungen leben, die dich nähren statt auslaugen.</p></div>
+        <div class="thema"><span class="zahl">05</span><h3>Gewohnheiten &amp; Veränderung</h3><p>Vom Wissen ins Tun: kleine Schritte, die in deinen Alltag passen und dauerhaft bleiben.</p></div>
+        <div class="thema"><span class="zahl">06</span><h3>Sinn &amp; Lebensfreude</h3><p>Herausfinden, was dir wirklich wichtig ist – und mehr davon in dein Leben holen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ablauf -->
+  <section class="section" id="ablauf">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">So läuft es ab</p>
+        <h2>Ein klarer Weg – <em>in&nbsp;deinem</em> Tempo.</h2>
+        <p class="lead">Coaching ist kein Kurs mit festem Lehrplan. Es gibt aber einen roten Faden, an dem du dich festhalten kannst.</p>
+      </div>
+      <div class="ablauf">
+        <div class="schritt reveal">
+          <div class="punkt">1</div>
+          <h3>Kennenlernen</h3>
+          <p>Wir sprechen in Ruhe darüber, was dich bewegt und was du dir wünschst. Du spürst, ob die Chemie stimmt – ganz ohne Verpflichtung.</p>
+          <span class="dauer">ca. 30 Minuten</span>
+        </div>
+        <div class="schritt reveal">
+          <div class="punkt">2</div>
+          <h3>Standort</h3>
+          <p>Wo stehst du gerade – körperlich, gedanklich, emotional? Wir sortieren, was dich stärkt und was dich Kraft kostet, und formulieren dein Ziel.</p>
+          <span class="dauer">erste Sitzung</span>
+        </div>
+        <div class="schritt reveal">
+          <div class="punkt">3</div>
+          <h3>Begleitung</h3>
+          <p>In regelmäßigen Sitzungen arbeiten wir an deinen Themen. Zwischen den Terminen probierst du Neues im Alltag aus – mit kleinen, machbaren Schritten.</p>
+          <span class="dauer">alle 2–3 Wochen</span>
+        </div>
+        <div class="schritt reveal">
+          <div class="punkt">4</div>
+          <h3>Verankern</h3>
+          <p>Wir schauen zurück auf das, was sich verändert hat, und sorgen dafür, dass du es auch ohne mich weiterleben kannst.</p>
+          <span class="dauer">Abschluss</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Angebote -->
+  <section class="section angebote" id="angebote">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Angebote</p>
+        <h2>Begleitung, die zu <em>dir</em> passt.</h2>
+        <p class="lead center">Ob du ein konkretes Anliegen klären oder dich über mehrere Monate begleiten lassen möchtest – wir finden gemeinsam das passende Format.</p>
+      </div>
+      <div class="preise">
+        <article class="preis reveal">
+          <span class="tag">Zum Ausprobieren</span>
+          <h3>Einzelsitzung</h3>
+          <p class="format">60–90 Minuten · persönlich oder online</p>
+          <p class="text">Für ein konkretes Anliegen, eine anstehende Entscheidung oder einen ersten tieferen Einblick ins Coaching.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Fokus auf ein Thema deiner Wahl</li>
+            <li><svg><use href="#i-check"/></svg>Konkrete Impulse für deinen Alltag</li>
+            <li><svg><use href="#i-check"/></svg>Kurze Zusammenfassung im Anschluss</li>
+          </ul>
+          <a class="btn btn-ghost" href="#kontakt" data-paket="Einzelsitzung">Anfragen</a>
+        </article>
+        <article class="preis featured reveal">
+          <span class="tag">Am häufigsten gewählt</span>
+          <h3>Ganz bei mir</h3>
+          <p class="format">3 Monate Begleitung · persönlich oder online</p>
+          <p class="text">Die intensive Begleitung für echte Veränderung auf allen drei Ebenen – Körper, Geist und Seele.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Ausführliche Standortbestimmung zum Start</li>
+            <li><svg><use href="#i-check"/></svg>6 Coaching-Sitzungen à 75 Minuten</li>
+            <li><svg><use href="#i-check"/></svg>Kurze Impulse zwischen den Terminen</li>
+            <li><svg><use href="#i-check"/></svg>Erreichbar per Nachricht bei Fragen</li>
+            <li><svg><use href="#i-check"/></svg>Abschlussgespräch mit Blick nach vorn</li>
+          </ul>
+          <a class="btn btn-ghost" href="#kontakt" data-paket="Begleitung „Ganz bei mir“ (3 Monate)">Kennenlerngespräch vereinbaren</a>
+        </article>
+        <article class="preis reveal">
+          <span class="tag">Draußen &amp; in Bewegung</span>
+          <h3>Walk &amp; Talk</h3>
+          <p class="format">90 Minuten · draußen in der Natur</p>
+          <p class="text">Coaching im Gehen: Bewegung löst Gedanken, die am Tisch festhängen. Ideal, wenn dir Stillsitzen schwerfällt.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Gespräch beim Spazierengehen</li>
+            <li><svg><use href="#i-check"/></svg>Kein Leistungsdruck, kein Training</li>
+            <li><svg><use href="#i-check"/></svg>Auch als Teil der Begleitung buchbar</li>
+          </ul>
+          <a class="btn btn-ghost" href="#kontakt" data-paket="Walk &amp; Talk">Anfragen</a>
+        </article>
+      </div>
+      <p class="preise-hinweis reveal">Preise und Termine bespreche ich gern persönlich im Kennenlerngespräch.</p>
+      <div class="orte reveal"><span>Vor Ort in [ORT]</span><span>Online (Video-Call)</span><span>Draußen in der Natur</span></div>
+    </div>
+  </section>
+
+  <!-- Zitat -->
+  <section class="zitat">
+    <div class="wrap reveal">
+      <blockquote>„Du musst nicht erst ein anderer Mensch werden. Es reicht, wieder <em>mehr du selbst</em> zu sein.“</blockquote>
+      <cite>Leitgedanke meiner Arbeit</cite>
+    </div>
+  </section>
+
+  <!-- Über mich -->
+  <section class="section" id="ueber-mich" style="padding-top:40px">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <!-- PLATZHALTER: Foto von Tanja als img/portrait.webp (Hochformat 4:5) ablegen und diese Zeile ersetzen durch:
+             <img src="img/portrait.webp" alt="Porträt von Tanja Fenske" width="960" height="1200" loading="lazy"> -->
+        <div class="foto-platzhalter" role="img" aria-label="Platzhalter für Porträtfoto"><span>TF</span></div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow">Über mich</p>
+        <h2>Hallo, ich bin Tanja.</h2>
+        <!-- PLATZHALTER: Die Absätze unten sind ein Entwurf – bitte mit Tanjas eigenem Werdegang, Ausbildung(en) und Geschichte ersetzen. -->
+        <p>Ich begleite Menschen, die spüren, dass sich etwas in ihrem Leben verändern darf – und die dabei nicht nur an einer Stelle ansetzen wollen. Denn ich habe immer wieder erlebt: Körper, Gedanken und Gefühle hängen enger zusammen, als wir im Alltag wahrhaben wollen.</p>
+        <p>[Hier ein paar Sätze zu deinem Weg: Was hat dich zum Coaching gebracht? Welche Ausbildungen und Erfahrungen bringst du mit? Was ist dir in der Arbeit mit Menschen besonders wichtig?]</p>
+        <p>Was ich dir anbiete, ist ein geschützter Raum, ehrliches Zuhören, gute Fragen und jemanden, der an deiner Seite bleibt, während du deinen eigenen Weg findest. Coaching ersetzt dabei keine Therapie – und ich sage dir offen, wenn ein anderes Angebot besser zu dir passt.</p>
+        <p class="sign">– Tanja</p>
+        <div class="werte">
+          <div class="wert" style="--c:var(--koerper)"><b>Ehrlich</b><span>Klare Worte statt leerer Versprechen</span></div>
+          <div class="wert" style="--c:var(--geist)"><b>Vertraulich</b><span>Was du mir erzählst, bleibt bei mir</span></div>
+          <div class="wert" style="--c:var(--seele)"><b>Auf Augenhöhe</b><span>Du bist Expertin oder Experte für dein Leben</span></div>
+          <div class="wert" style="--c:var(--gold)"><b>Alltagsnah</b><span>Schritte, die in dein echtes Leben passen</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wichtig -->
+  <section class="wichtig">
+    <div class="wrap">
+      <div class="wichtig-box reveal">
+        <div class="icon"><svg><use href="#i-hand"/></svg></div>
+        <div>
+          <h3>Gut zu wissen</h3>
+          <p>Coaching ist eine Begleitung für gesunde Menschen, die sich weiterentwickeln möchten. Es ersetzt keine ärztliche, psychotherapeutische oder psychiatrische Behandlung und stellt keine Diagnosen. Wenn ich merke, dass ein anderes Angebot besser zu dir passt, sage ich dir das offen.</p>
+          <p>Bist du in einer akuten Krise? Dann wende dich bitte sofort an die <strong>Telefonseelsorge</strong> unter <a href="tel:08001110111">0800 111 0 111</a> oder <a href="tel:08001110222">0800 111 0 222</a> (kostenlos, rund um die Uhr) oder im Notfall an den Notruf <a href="tel:112">112</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section angebote" id="fragen">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <p class="eyebrow">Häufige Fragen</p>
+        <h2>Was du vielleicht <em>noch</em> wissen möchtest.</h2>
+        <p class="lead">Deine Frage ist nicht dabei? Schreib mir einfach – ich antworte persönlich.</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Was ist der Unterschied zwischen Coaching und Therapie?</summary>
+          <div class="antwort">Eine Therapie behandelt seelische Erkrankungen und wird von approbierten Fachleuten durchgeführt. Coaching richtet sich an Menschen, die grundsätzlich stabil sind und an einem Thema wachsen möchten: mehr Klarheit, mehr Balance, eine Entscheidung, eine Veränderung. Der Blick geht dabei vor allem nach vorn.</div>
+        </details>
+        <details>
+          <summary>Muss ich schon genau wissen, woran ich arbeiten will?</summary>
+          <div class="antwort">Nein. Viele starten mit einem diffusen Gefühl, dass sich etwas ändern soll. Genau das herauszufinden, ist oft schon der erste wichtige Schritt – und Teil des Coachings.</div>
+        </details>
+        <details>
+          <summary>Funktioniert Coaching auch online?</summary>
+          <div class="antwort">Ja, sehr gut. Viele schätzen es, von zu Hause aus und ohne Anfahrt zu sprechen. Du brauchst nur einen ruhigen Ort, eine stabile Internetverbindung und ein Gerät mit Kamera. Wenn du in [ORT] und Umgebung wohnst, können wir uns auch persönlich oder zum Walk &amp; Talk treffen.</div>
+        </details>
+        <details>
+          <summary>Wie viele Sitzungen brauche ich?</summary>
+          <div class="antwort">Das hängt von deinem Anliegen ab. Manchmal bringt schon eine Einzelsitzung viel Klarheit. Für tiefere Veränderungen, die im Alltag wirklich ankommen sollen, hat sich eine Begleitung über etwa drei Monate bewährt.</div>
+        </details>
+        <details>
+          <summary>Bleibt alles, was ich erzähle, vertraulich?</summary>
+          <div class="antwort">Ja. Alles, was du im Coaching erzählst, bleibt zwischen uns. Ich gebe nichts an Dritte weiter – weder an Arbeitgeber noch an Angehörige.</div>
+        </details>
+        <details>
+          <summary>Was kostet das Coaching?</summary>
+          <div class="antwort">Die Kosten hängen vom Format und vom Umfang ab. Im Kennenlerngespräch schauen wir, was du brauchst, und ich nenne dir einen klaren Preis – ohne versteckte Kosten und ohne Abo.</div>
+        </details>
+        <details>
+          <summary>Zahlt die Krankenkasse das Coaching?</summary>
+          <div class="antwort">In der Regel nicht, denn Coaching ist keine Heilbehandlung. Wenn es um deine berufliche Entwicklung geht, kann sich in manchen Fällen dein Arbeitgeber beteiligen – frag dort gern nach.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="section kontakt dark" id="kontakt">
+    <div class="wrap kontakt-grid">
+      <div class="reveal">
+        <p class="eyebrow">Kontakt</p>
+        <h2>Der erste Schritt ist <em>der&nbsp;leichteste</em>.</h2>
+        <p class="lead">Erzähl mir kurz, was dich zu mir führt. Ich melde mich persönlich bei dir, und wir vereinbaren ein unverbindliches Kennenlerngespräch.</p>
+        <div class="direkt">
+          <a href="tel:+490000000000"><svg><use href="#i-tel"/></svg><span><small>Anrufen</small>[TELEFON]</span></a>
+          <a href="https://wa.me/490000000000" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span><small>WhatsApp</small>Nachricht schreiben</span></a>
+          <a href="mailto:kontakt@example.de"><svg><use href="#i-mail"/></svg><span><small>E-Mail</small>[E-MAIL]</span></a>
+        </div>
+      </div>
+      <form class="karte reveal" id="anfrage" method="POST" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="WEB3FORMS-SCHLUESSEL-VON-TANJA">
+        <input type="hidden" name="subject" value="Neue Lifecoaching-Anfrage">
+        <input type="hidden" name="from_name" value="Website Tanja Fenske Lifecoaching">
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-titel">Kennenlerngespräch anfragen</p>
+        <p class="form-sub">Unverbindlich und vertraulich. Ich melde mich in der Regel innerhalb von 24 Stunden.</p>
+        <div class="felder">
+          <div class="feld"><label for="f-name">Name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
+          <div class="feld voll"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+          <div class="feld"><label for="f-paket">Interesse an</label>
+            <select id="f-paket" name="angebot">
+              <option>Noch unsicher – erst mal kennenlernen</option>
+              <option>Einzelsitzung</option>
+              <option>Begleitung „Ganz bei mir“ (3 Monate)</option>
+              <option>Walk &amp; Talk</option>
+            </select>
+          </div>
+          <div class="feld"><label for="f-ort">Am liebsten</label>
+            <select id="f-ort" name="ort">
+              <option>Egal</option>
+              <option>Persönlich vor Ort</option>
+              <option>Online</option>
+              <option>Draußen (Walk &amp; Talk)</option>
+            </select>
+          </div>
+          <div class="feld voll"><label for="f-text">Was führt dich zu mir? <span style="font-weight:400;color:var(--ink-soft)">(freiwillig)</span></label><textarea id="f-text" name="nachricht" placeholder="Ein paar Sätze genügen."></textarea></div>
+        </div>
+        <label class="einwilligung"><input type="checkbox" name="einwilligung" value="ja" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Mehr dazu in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>. *</span></label>
+        <button class="btn btn-primary form-btn" type="submit">Anfrage senden <svg><use href="#i-pfeil"/></svg></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <span><span class="brand-name">Tanja Fenske</span><span class="brand-sub">Lifecoaching · Körper, Geist &amp; Seele</span></span>
+    </a>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <span style="margin-left:24px">© <span id="jahr">2026</span> Tanja Fenske</span>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 10); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+    burger.addEventListener('click', function () {
+      var offen = menu.classList.toggle('offen');
+      burger.setAttribute('aria-expanded', offen);
+      burger.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { menu.classList.remove('offen'); burger.setAttribute('aria-expanded', 'false'); });
+    });
+
+    document.getElementById('jahr').textContent = new Date().getFullYear();
+
+    // Angebot im Formular vorauswählen
+    var auswahl = document.getElementById('f-paket');
+    document.querySelectorAll('[data-paket]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var ziel = a.getAttribute('data-paket');
+        Array.prototype.forEach.call(auswahl.options, function (o) { if (o.text === ziel) auswahl.value = o.value; });
+      });
+    });
+
+    var form = document.getElementById('anfrage');
+    var status = document.getElementById('form-status');
+    var knopf = form.querySelector('button[type=submit]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      knopf.disabled = true; status.textContent = '';
+      var daten = {};
+      new FormData(form).forEach(function (wert, schluessel) { daten[schluessel] = wert; });
+      fetch(form.action, { method: 'POST', body: JSON.stringify(daten), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+        .then(function (d) {
+          if (d && d.success) { window.location.href = 'danke.html'; return; }
+          throw new Error('fehlgeschlagen');
+        })
+        .catch(function () {
+          knopf.disabled = false;
+          status.textContent = 'Das hat leider nicht geklappt. Bitte versuche es noch einmal oder schreib mir direkt per E-Mail oder WhatsApp.';
+        });
+    });
+
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+</script>
+</body>
+</html>
