@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tresologie – Lifecoaching für Körper, Geist und Seele | Tanja Fenske</title>
-<meta name="description" content="Tresologie – Lifecoaching mit Tanja Fenske: Begleitung für Menschen, die wieder ganz bei sich ankommen wollen – im Körper, im Kopf und im Herzen. Persönlich oder online.">
+<meta name="description" content="Tresologie – Lifecoaching mit Tanja Fenske (zertifizierte Coaching-Ausbildung bei Greator): Begleitung für Menschen, die wieder ganz bei sich ankommen wollen – im Körper, im Kopf und im Herzen. Persönlich oder online.">
 <meta name="theme-color" content="#1E2B25">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -208,6 +208,13 @@
   .about-photo::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--gold); border-radius: var(--radius); z-index: -1; }
   .about-copy p { color: var(--ink-soft); margin-top: 18px; font-size: 1.05rem; }
   .about-copy h2 { margin-bottom: 8px; }
+  .about-copy .about-intro { font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.4; color: var(--ink); }
+  .nachweise { list-style: none; padding: 0; margin: 30px 0 6px; display: grid; gap: 12px; }
+  .nachweise li { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+  .nw-icon { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--gold); font-size: 1.25rem; line-height: 1; }
+  .nachweise b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.1rem; color: var(--ink); }
+  .nachweise span span, .nachweise li > span:last-child { font-size: .92rem; color: var(--ink-soft); }
+  @media (min-width: 1021px) { .about-grid { align-items: start; } .about-photo { position: sticky; top: 110px; } }
   .sign { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--ink) !important; }
   .werte { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
   .wert { border-left: 2px solid var(--c, var(--geist)); padding: 4px 0 4px 16px; }
@@ -357,7 +364,7 @@
       <div class="reveal">
         <p class="eyebrow">Lifecoaching · Körper, Geist &amp; Seele</p>
         <h1>Wieder ganz <em>bei&nbsp;dir</em> ankommen.</h1>
-        <p class="lead">Du funktionierst – aber du lebst nicht mehr richtig. Im Coaching schauen wir gemeinsam hin: Was braucht dein Körper, was beschäftigt deinen Kopf, und was ist dir wirklich wichtig? Schritt für Schritt findest du zurück zu mehr Ruhe, Klarheit und Lebendigkeit.</p>
+        <p class="lead">Du funktionierst – aber du lebst nicht mehr richtig. Im Coaching schauen wir gemeinsam hin: Was braucht dein Körper, was beschäftigt deinen Kopf, und was ist dir wirklich wichtig? Schritt für Schritt findest du zurück zu mehr Ruhe, Klarheit und Selbstwirksamkeit.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#kontakt">Kennenlerngespräch anfragen <svg><use href="#i-pfeil"/></svg></a>
           <a class="btn btn-ghost" href="#ansatz">Meinen Ansatz kennenlernen</a>
@@ -366,6 +373,7 @@
           <span><svg><use href="#i-ort"/></svg>Persönlich vor Ort</span>
           <span><svg><use href="#i-video"/></svg>Online im Video-Call</span>
           <span><svg><use href="#i-herz"/></svg>Vertraulich &amp; auf Augenhöhe</span>
+          <span><svg><use href="#i-check"/></svg>Zertifizierte Coaching-Ausbildung (Greator)</span>
         </div>
       </div>
       <figure class="logo-buehne reveal">
@@ -460,7 +468,7 @@
         <div class="thema"><span class="zahl">02</span><h3>Neuorientierung</h3><p>Beruflicher Wechsel, Trennung, Kinder aus dem Haus: Wenn das Alte nicht mehr passt und das Neue noch keinen Namen hat.</p></div>
         <div class="thema"><span class="zahl">03</span><h3>Selbstwert &amp; Selbstvertrauen</h3><p>Den inneren Kritiker leiser drehen und dir selbst wieder etwas zutrauen.</p></div>
         <div class="thema"><span class="zahl">04</span><h3>Grenzen &amp; Beziehungen</h3><p>Nein sagen lernen, ohne Schuldgefühle – und Beziehungen leben, die dich nähren statt auslaugen.</p></div>
-        <div class="thema"><span class="zahl">05</span><h3>Gewohnheiten &amp; Veränderung</h3><p>Vom Wissen ins Tun: kleine Schritte, die in deinen Alltag passen und dauerhaft bleiben.</p></div>
+        <div class="thema"><span class="zahl">05</span><h3>Selbstwirksamkeit &amp; ins Tun kommen</h3><p>Vom Wissen ins Handeln: dein Leben wieder selbst in die Hand nehmen – mit kleinen Schritten, die bleiben.</p></div>
         <div class="thema"><span class="zahl">06</span><h3>Sinn &amp; Lebensfreude</h3><p>Herausfinden, was dir wirklich wichtig ist – und mehr davon in dein Leben holen.</p></div>
       </div>
     </div>
@@ -573,16 +581,22 @@
       <div class="about-copy reveal">
         <p class="eyebrow">Über mich</p>
         <h2>Hallo, ich bin Tanja.</h2>
-        <!-- PLATZHALTER: Die Absätze unten sind ein Entwurf – bitte mit Tanjas eigenem Werdegang, Ausbildung(en) und Geschichte ersetzen. -->
-        <p>Ich begleite Menschen, die spüren, dass sich etwas in ihrem Leben verändern darf – und die dabei nicht nur an einer Stelle ansetzen wollen. Denn ich habe immer wieder erlebt: Körper, Gedanken und Gefühle hängen enger zusammen, als wir im Alltag wahrhaben wollen.</p>
-        <p>[Hier ein paar Sätze zu deinem Weg: Was hat dich zum Coaching gebracht? Welche Ausbildungen und Erfahrungen bringst du mit? Was ist dir in der Arbeit mit Menschen besonders wichtig?]</p>
-        <p>Was ich dir anbiete, ist ein geschützter Raum, ehrliches Zuhören, gute Fragen und jemanden, der an deiner Seite bleibt, während du deinen eigenen Weg findest. Coaching ersetzt dabei keine Therapie – und ich sage dir offen, wenn ein anderes Angebot besser zu dir passt.</p>
+        <p class="about-intro">Ich weiß, wie es ist, mit vielen eigenen Themen unterwegs zu sein. Und ich weiß, wie schön es ist, wenn sich etwas löst und man wieder bei sich ankommt.</p>
+        <p>Mit 28 habe ich mich auf den Weg der Persönlichkeitsentwicklung gemacht. Ein Wendepunkt war ein sehr intensives Retreat: Dort habe ich erlebt, wie wundervoll es ist, wenn Menschen sich wirklich komplett öffnen. Danach war für mich klar: Ich möchte nicht nur für mich selbst etwas tun, sondern das, was ich erfahren habe, an andere Menschen weitergeben.</p>
+        <p>Dass mich das Begleiten von Menschen erfüllt, habe ich schon im Network Marketing gespürt. Gleichzeitig habe ich gemerkt: Ein Produktkonzept allein reicht nicht für jeden Menschen. Echte Veränderung braucht den Blick auf das Ganze – auf Körper, Geist und Seele. Deshalb habe ich meine Coaching-Ausbildung bei <strong>Greator in Köln</strong> gemacht, einer zertifizierten Ausbildungsstätte für Coaching und Lifecoaching. In meinen Sitzungen arbeite ich unter anderem mit der <strong>liegenden Acht</strong>.</p>
+        <p>Was mich antreibt? Dieser magische Moment, wenn jemand wieder ins Tun kommt und sein Leben selbst in die Hand nimmt. Menschen zurück in ihre <strong>Selbstwirksamkeit</strong> zu begleiten, berührt mich jedes Mal aufs Neue – und genau das inspiriert mich in jeder einzelnen Coaching-Sitzung.</p>
+        <p>Bei mir darfst du so sein, wie du bist – mit allem, was dich gerade bewegt. Ich begegne dir offen, herzlich und ehrlich, mit Tiefe und auch mit einem Lachen. Coaching ersetzt keine Therapie; wenn ein anderes Angebot besser zu dir passt, sage ich dir das offen.</p>
         <p class="sign">– Tanja</p>
+        <ul class="nachweise">
+          <li><span class="nw-icon">✓</span><span><b>Zertifizierte Coaching-Ausbildung</b>Greator, Köln</span></li>
+          <li><span class="nw-icon">∞</span><span><b>Arbeit mit der liegenden Acht</b>in meinen Coaching-Sitzungen</span></li>
+          <li><span class="nw-icon">◎</span><span><b>Selbst erlebt</b>Persönlichkeitsentwicklung seit meinem 28. Lebensjahr</span></li>
+        </ul>
         <div class="werte">
-          <div class="wert" style="--c:var(--koerper)"><b>Ehrlich</b><span>Klare Worte statt leerer Versprechen</span></div>
+          <div class="wert" style="--c:var(--koerper)"><b>Herzlich &amp; ehrlich</b><span>Mit Wärme, Humor und klaren Worten</span></div>
           <div class="wert" style="--c:var(--geist)"><b>Vertraulich</b><span>Was du mir erzählst, bleibt bei mir</span></div>
           <div class="wert" style="--c:var(--forest)"><b>Auf Augenhöhe</b><span>Du bist Expertin oder Experte für dein Leben</span></div>
-          <div class="wert" style="--c:var(--gold)"><b>Alltagsnah</b><span>Schritte, die in dein echtes Leben passen</span></div>
+          <div class="wert" style="--c:var(--gold)"><b>Ins Tun kommen</b><span>Schritte, die in dein echtes Leben passen</span></div>
         </div>
       </div>
     </div>
@@ -630,6 +644,10 @@
         <details>
           <summary>Bleibt alles, was ich erzähle, vertraulich?</summary>
           <div class="antwort">Ja. Alles, was du im Coaching erzählst, bleibt zwischen uns. Ich gebe nichts an Dritte weiter – weder an Arbeitgeber noch an Angehörige.</div>
+        </details>
+        <details>
+          <summary>Welche Ausbildung hast du?</summary>
+          <div class="antwort">Ich habe meine Coaching-Ausbildung bei Greator in Köln gemacht, einer zertifizierten Ausbildungsstätte für Coaching und Lifecoaching. Dazu kommt meine eigene Erfahrung: Seit meinem 28. Lebensjahr beschäftige ich mich intensiv mit Persönlichkeitsentwicklung – ich kenne den Weg also auch von der anderen Seite.</div>
         </details>
         <details>
           <summary>Was kostet das Coaching?</summary>
