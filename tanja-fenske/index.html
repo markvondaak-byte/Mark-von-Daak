@@ -40,9 +40,10 @@
     --ink: #1F2622;
     --ink-soft: #57625B;
     --line: #DDD3C3;
-    --koerper: #B9653F;      /* Terrakotta */
+    --bernstein-dunkel: #8C5F10; /* Akzent-Text auf hellem Grund (5,3:1) */
+    --koerper: var(--bernstein-dunkel);
     --geist: #5E7F74;        /* Salbei */
-    --seele: #8A6A9A;        /* Flieder */
+    --seele: var(--forest);
     --gold: #D9A23A;       /* Bernstein aus dem Tresologie-Logo */
     --on-dark: #F3EEE6;
     --on-dark-soft: #B9BFB5;
@@ -59,7 +60,7 @@
   img { max-width: 100%; display: block; }
   a { color: inherit; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
-  h1 em, h2 em { font-style: italic; color: var(--koerper); }
+  h1 em, h2 em { font-style: italic; color: var(--bernstein-dunkel); }
   h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
   h3 { font-size: 1.45rem; font-weight: 500; }
   p { margin: 0; }
@@ -103,8 +104,8 @@
 
   /* ---------- Hero ---------- */
   .hero { position: relative; overflow: hidden; padding: 72px 0 110px; background:
-      radial-gradient(700px 420px at 88% 18%, rgba(138,106,154,.13), transparent 65%),
-      radial-gradient(640px 420px at 70% 85%, rgba(185,101,63,.11), transparent 65%),
+      radial-gradient(700px 420px at 88% 18%, rgba(217,162,58,.12), transparent 65%),
+      radial-gradient(640px 420px at 70% 85%, rgba(140,95,16,.08), transparent 65%),
       radial-gradient(560px 360px at 10% 10%, rgba(94,127,116,.12), transparent 65%), var(--paper); }
   .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
   .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5.4rem); line-height: 1.02; letter-spacing: -.03em; }
@@ -121,22 +122,15 @@
   .logo-buehne figcaption { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
   .logo-buehne figcaption span { font-family: var(--serif); font-size: 1.05rem; padding: 6px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
   .logo-buehne .k { color: var(--koerper); } .logo-buehne .g { color: var(--geist); } .logo-buehne .s { color: var(--seele); }
-  .venn { position: relative; width: 100%; max-width: 500px; margin-left: auto; aspect-ratio: 1; }
-  .venn svg { width: 100%; height: 100%; overflow: visible; }
-  .venn .ring { mix-blend-mode: multiply; transform-origin: 250px 250px; animation: atmen 9s ease-in-out infinite; }
-  .venn .r2 { animation-delay: -3s; } .venn .r3 { animation-delay: -6s; }
-  @keyframes atmen { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-  .venn text { font-family: var(--serif); font-size: 22px; fill: var(--ink); }
-  .venn .mitte { font-style: italic; font-size: 20px; fill: var(--forest); }
 
   /* ---------- Wiedererkennen ---------- */
   .kennst { background: var(--sand); }
   .kennst-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
   .kennst-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .kennst-list li { display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; font-size: 1.05rem; }
-  .kennst-list li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; border-radius: 50%; background: var(--koerper); box-shadow: 0 0 0 5px rgba(185,101,63,.15); }
+  .kennst-list li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; border-radius: 50%; background: var(--koerper); box-shadow: 0 0 0 5px rgba(140,95,16,.15); }
   .kennst-list li:nth-child(3n+2)::before { background: var(--geist); box-shadow: 0 0 0 5px rgba(94,127,116,.15); }
-  .kennst-list li:nth-child(3n)::before { background: var(--seele); box-shadow: 0 0 0 5px rgba(138,106,154,.15); }
+  .kennst-list li:nth-child(3n)::before { background: var(--seele); box-shadow: 0 0 0 5px rgba(30,43,37,.12); }
   .kennst-schluss { margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.35; color: var(--forest); }
 
   /* ---------- Drei Säulen ---------- */
@@ -184,7 +178,7 @@
   .preis { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 34px; }
   .preis.featured { background: var(--forest); color: var(--on-dark); border-color: var(--forest); box-shadow: 0 50px 90px -50px rgba(30,43,37,.9); transform: translateY(-14px); }
   .tag { align-self: flex-start; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 7px 13px; border-radius: 999px; background: rgba(94,127,116,.14); color: var(--geist); margin-bottom: 22px; }
-  .featured .tag { background: rgba(201,164,106,.18); color: var(--gold); }
+  .featured .tag { background: rgba(217,162,58,.18); color: var(--gold); }
   .preis h3 { font-size: 1.85rem; }
   .preis .format { margin-top: 8px; font-size: .92rem; color: var(--ink-soft); }
   .featured .format { color: var(--on-dark-soft); }
@@ -213,11 +207,6 @@
   .about-photo { position: relative; }
   .about-photo img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: var(--radius); }
   .about-photo::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--gold); border-radius: var(--radius); z-index: -1; }
-  .foto-platzhalter { aspect-ratio: 4/5; border-radius: 200px 200px var(--radius) var(--radius); display: grid; place-items: center; background:
-      radial-gradient(circle at 35% 35%, rgba(185,101,63,.35), transparent 55%),
-      radial-gradient(circle at 65% 40%, rgba(94,127,116,.4), transparent 55%),
-      radial-gradient(circle at 50% 70%, rgba(138,106,154,.35), transparent 55%), var(--sand); }
-  .foto-platzhalter span { font-family: var(--serif); font-style: italic; font-size: 5rem; color: var(--forest); opacity: .55; }
   .about-copy p { color: var(--ink-soft); margin-top: 18px; font-size: 1.05rem; }
   .about-copy h2 { margin-bottom: 8px; }
   .sign { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--ink) !important; }
@@ -288,13 +277,13 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .venn .ring, .logo-buehne::before { animation: none; }
+    .logo-buehne::before { animation: none; }
   }
 
   /* ---------- Responsiv ---------- */
   @media (max-width: 1020px) {
     .hero-grid, .kennst-grid, .about-grid, .faq-grid, .kontakt-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-    .venn, .logo-buehne { max-width: 420px; margin: 0 auto; }
+    .logo-buehne { max-width: 420px; margin: 0 auto; }
     .saeulen, .preise { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
     .preis.featured { transform: none; }
     .themen-grid { grid-template-columns: 1fr 1fr; }
@@ -593,7 +582,7 @@
         <div class="werte">
           <div class="wert" style="--c:var(--koerper)"><b>Ehrlich</b><span>Klare Worte statt leerer Versprechen</span></div>
           <div class="wert" style="--c:var(--geist)"><b>Vertraulich</b><span>Was du mir erzählst, bleibt bei mir</span></div>
-          <div class="wert" style="--c:var(--seele)"><b>Auf Augenhöhe</b><span>Du bist Expertin oder Experte für dein Leben</span></div>
+          <div class="wert" style="--c:var(--forest)"><b>Auf Augenhöhe</b><span>Du bist Expertin oder Experte für dein Leben</span></div>
           <div class="wert" style="--c:var(--gold)"><b>Alltagsnah</b><span>Schritte, die in dein echtes Leben passen</span></div>
         </div>
       </div>
