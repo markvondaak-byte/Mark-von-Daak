@@ -136,6 +136,23 @@
   .kennst-schluss { margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.35; color: var(--forest); }
 
   /* ---------- Drei Säulen ---------- */
+  .tresologie { background: radial-gradient(700px 400px at 50% 45%, rgba(217,162,58,.14), transparent 70%), var(--forest); color: var(--on-dark); overflow: hidden; }
+  .tresologie h2 em { color: var(--gold); }
+  .tresologie .lead strong, .tres-text strong { color: var(--on-dark); font-weight: 600; }
+  .acht-buehne { margin: 10px auto 0; max-width: 820px; }
+  .acht { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(217,162,58,.35)); }
+  .acht-lauf { animation: acht-lauf 9s linear infinite; }
+  @keyframes acht-lauf { to { stroke-dashoffset: -100; } }
+  .acht-stationen { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; text-align: center; margin-top: 18px; }
+  .acht-stationen b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.45rem; color: var(--gold); }
+  .acht-stationen span { font-size: .9rem; color: var(--on-dark-soft); }
+  .tres-text { max-width: 760px; margin: 56px auto 0; display: grid; gap: 16px; color: var(--on-dark-soft); font-size: 1.08rem; text-align: center; }
+  .tres-text em { color: var(--gold); }
+  .tres-drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 56px; background: rgba(243,238,230,.12); border: 1px solid rgba(243,238,230,.12); border-radius: var(--radius); overflow: hidden; }
+  .tres-drei > div { background: var(--forest); padding: 32px 30px; }
+  .tres-nr { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.1rem; }
+  .tres-drei h3 { margin: 8px 0 10px; }
+  .tres-drei p { color: var(--on-dark-soft); font-size: .97rem; }
   .saeulen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .saeule { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 34px 36px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
   .saeule:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
@@ -295,7 +312,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .logo-buehne::before { animation: none; }
+    .logo-buehne::before, .acht-lauf { animation: none; }
   }
 
   /* ---------- Responsiv ---------- */
@@ -323,7 +340,9 @@
     body { font-size: 16px; }
     .section { padding: 84px 0; }
     .hero { padding: 40px 0 80px; }
-    .themen-grid, .ablauf, .werte, .felder { grid-template-columns: minmax(0, 1fr); }
+    .themen-grid, .ablauf, .werte, .felder, .tres-drei { grid-template-columns: minmax(0, 1fr); }
+    .acht-stationen { gap: 8px; } .acht-stationen b { font-size: 1.05rem; } .acht-stationen span { font-size: .75rem; }
+    .tres-text { text-align: left; }
     .btn { white-space: normal; text-align: center; line-height: 1.3; }
     .wichtig-box { grid-template-columns: 1fr; padding: 30px 26px; }
     form.karte { padding: 28px 22px; }
@@ -360,7 +379,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="menu" id="menu" aria-label="Hauptmenü">
-      <a href="#ansatz">Ansatz</a>
+      <a href="#tresologie">Tresologie</a>
       <a href="#themen">Themen</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#angebote">Angebote</a>
@@ -383,7 +402,7 @@
         <p class="lead">Du funktionierst – aber du lebst nicht mehr richtig. Im Coaching schauen wir gemeinsam hin: Was braucht dein Körper, was beschäftigt deinen Kopf, und was ist dir wirklich wichtig? Schritt für Schritt findest du zurück zu mehr Ruhe, Klarheit und Selbstwirksamkeit.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#kontakt">Kennenlerngespräch anfragen <svg><use href="#i-pfeil"/></svg></a>
-          <a class="btn btn-ghost" href="#ansatz">Meinen Ansatz kennenlernen</a>
+          <a class="btn btn-ghost" href="#tresologie">Was ist Tresologie?</a>
         </div>
         <div class="hero-note">
           <span><svg><use href="#i-ort"/></svg>Persönlich vor Ort</span>
@@ -424,13 +443,50 @@
     </div>
   </section>
 
+  <!-- Tresologie -->
+  <section class="section tresologie dark" id="tresologie">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Was ist Tresologie?</p>
+        <h2>Drei&nbsp;Ebenen. Drei&nbsp;Zeiten. <em>Eine&nbsp;Mitte:</em>&nbsp;du.</h2>
+        <p class="lead center">Tresologie ist mein Ansatz für ganzheitliches Coaching. Der Name verbindet das lateinische „tres“ – drei – mit „-logie“, der Lehre. Gemeint sind die drei Ebenen, die in jedem Menschen zusammenwirken: <strong>Körper, Geist und Seele</strong>. Ihr Zeichen ist die Triskele – drei Spiralen, die aus einer gemeinsamen Mitte wachsen.</p>
+      </div>
+
+      <figure class="acht-buehne reveal">
+          <svg class="acht" viewBox="0 0 700 300" role="img" aria-label="Liegende Acht: links Vergangenheit, in der Mitte das Jetzt mit dem Tresologie-Zeichen, rechts Zukunft">
+            <defs><linearGradient id="acht-verlauf" x1="0" x2="1"><stop offset="0" stop-color="#8C5F10"/><stop offset=".5" stop-color="#F0C46A"/><stop offset="1" stop-color="#D9A23A"/></linearGradient></defs>
+            <path d="M650.0,150.0 L649.9,155.2 L649.5,160.5 L648.8,165.6 L647.8,170.8 L646.6,175.9 L645.1,180.8 L643.4,185.8 L641.4,190.6 L639.2,195.2 L636.8,199.8 L634.1,204.2 L631.3,208.5 L628.2,212.6 L625.0,216.5 L621.6,220.3 L618.0,223.9 L614.3,227.3 L610.4,230.5 L606.5,233.5 L602.4,236.3 L598.2,238.9 L593.9,241.4 L589.6,243.6 L585.2,245.6 L580.7,247.5 L576.2,249.1 L571.6,250.6 L567.0,251.9 L562.5,253.0 L557.8,253.9 L553.2,254.7 L548.6,255.3 L544.0,255.7 L539.5,255.9 L534.9,256.1 L530.4,256.0 L525.9,255.9 L521.4,255.5 L517.0,255.1 L512.6,254.5 L508.3,253.8 L504.0,253.0 L499.8,252.1 L495.6,251.1 L491.4,250.0 L487.3,248.8 L483.3,247.5 L479.3,246.1 L475.4,244.6 L471.5,243.1 L467.7,241.5 L463.9,239.8 L460.2,238.0 L456.6,236.2 L453.0,234.4 L449.4,232.4 L445.9,230.4 L442.5,228.4 L439.1,226.3 L435.7,224.2 L432.4,222.1 L429.1,219.9 L425.9,217.6 L422.7,215.4 L419.6,213.1 L416.5,210.8 L413.5,208.4 L410.4,206.0 L407.4,203.6 L404.5,201.2 L401.6,198.8 L398.7,196.3 L395.8,193.8 L393.0,191.3 L390.2,188.8 L387.4,186.3 L384.6,183.7 L381.9,181.2 L379.2,178.6 L376.4,176.0 L373.8,173.5 L371.1,170.9 L368.4,168.3 L365.8,165.7 L363.1,163.1 L360.5,160.5 L357.9,157.9 L355.2,155.2 L352.6,152.6 L350.0,150.0 L347.4,147.4 L344.8,144.8 L342.1,142.1 L339.5,139.5 L336.9,136.9 L334.2,134.3 L331.6,131.7 L328.9,129.1 L326.2,126.5 L323.6,124.0 L320.8,121.4 L318.1,118.8 L315.4,116.3 L312.6,113.7 L309.8,111.2 L307.0,108.7 L304.2,106.2 L301.3,103.7 L298.4,101.2 L295.5,98.8 L292.6,96.4 L289.6,94.0 L286.5,91.6 L283.5,89.2 L280.4,86.9 L277.3,84.6 L274.1,82.4 L270.9,80.1 L267.6,77.9 L264.3,75.8 L260.9,73.7 L257.5,71.6 L254.1,69.6 L250.6,67.6 L247.0,65.6 L243.4,63.8 L239.8,62.0 L236.1,60.2 L232.3,58.5 L228.5,56.9 L224.6,55.4 L220.7,53.9 L216.7,52.5 L212.7,51.2 L208.6,50.0 L204.4,48.9 L200.2,47.9 L196.0,47.0 L191.7,46.2 L187.4,45.5 L183.0,44.9 L178.6,44.5 L174.1,44.1 L169.6,44.0 L165.1,43.9 L160.5,44.1 L156.0,44.3 L151.4,44.7 L146.8,45.3 L142.2,46.1 L137.5,47.0 L133.0,48.1 L128.4,49.4 L123.8,50.9 L119.3,52.5 L114.8,54.4 L110.4,56.4 L106.1,58.6 L101.8,61.1 L97.6,63.7 L93.5,66.5 L89.6,69.5 L85.7,72.7 L82.0,76.1 L78.4,79.7 L75.0,83.5 L71.8,87.4 L68.7,91.5 L65.9,95.8 L63.2,100.2 L60.8,104.8 L58.6,109.4 L56.6,114.2 L54.9,119.2 L53.4,124.1 L52.2,129.2 L51.2,134.4 L50.5,139.5 L50.1,144.8 L50.0,150.0 L50.1,155.2 L50.5,160.5 L51.2,165.6 L52.2,170.8 L53.4,175.9 L54.9,180.8 L56.6,185.8 L58.6,190.6 L60.8,195.2 L63.2,199.8 L65.9,204.2 L68.7,208.5 L71.8,212.6 L75.0,216.5 L78.4,220.3 L82.0,223.9 L85.7,227.3 L89.6,230.5 L93.5,233.5 L97.6,236.3 L101.8,238.9 L106.1,241.4 L110.4,243.6 L114.8,245.6 L119.3,247.5 L123.8,249.1 L128.4,250.6 L133.0,251.9 L137.5,253.0 L142.2,253.9 L146.8,254.7 L151.4,255.3 L156.0,255.7 L160.5,255.9 L165.1,256.1 L169.6,256.0 L174.1,255.9 L178.6,255.5 L183.0,255.1 L187.4,254.5 L191.7,253.8 L196.0,253.0 L200.2,252.1 L204.4,251.1 L208.6,250.0 L212.7,248.8 L216.7,247.5 L220.7,246.1 L224.6,244.6 L228.5,243.1 L232.3,241.5 L236.1,239.8 L239.8,238.0 L243.4,236.2 L247.0,234.4 L250.6,232.4 L254.1,230.4 L257.5,228.4 L260.9,226.3 L264.3,224.2 L267.6,222.1 L270.9,219.9 L274.1,217.6 L277.3,215.4 L280.4,213.1 L283.5,210.8 L286.5,208.4 L289.6,206.0 L292.6,203.6 L295.5,201.2 L298.4,198.8 L301.3,196.3 L304.2,193.8 L307.0,191.3 L309.8,188.8 L312.6,186.3 L315.4,183.7 L318.1,181.2 L320.8,178.6 L323.6,176.0 L326.2,173.5 L328.9,170.9 L331.6,168.3 L334.2,165.7 L336.9,163.1 L339.5,160.5 L342.1,157.9 L344.8,155.2 L347.4,152.6 L350.0,150.0 L352.6,147.4 L355.2,144.8 L357.9,142.1 L360.5,139.5 L363.1,136.9 L365.8,134.3 L368.4,131.7 L371.1,129.1 L373.8,126.5 L376.4,124.0 L379.2,121.4 L381.9,118.8 L384.6,116.3 L387.4,113.7 L390.2,111.2 L393.0,108.7 L395.8,106.2 L398.7,103.7 L401.6,101.2 L404.5,98.8 L407.4,96.4 L410.4,94.0 L413.5,91.6 L416.5,89.2 L419.6,86.9 L422.7,84.6 L425.9,82.4 L429.1,80.1 L432.4,77.9 L435.7,75.8 L439.1,73.7 L442.5,71.6 L445.9,69.6 L449.4,67.6 L453.0,65.6 L456.6,63.8 L460.2,62.0 L463.9,60.2 L467.7,58.5 L471.5,56.9 L475.4,55.4 L479.3,53.9 L483.3,52.5 L487.3,51.2 L491.4,50.0 L495.6,48.9 L499.8,47.9 L504.0,47.0 L508.3,46.2 L512.6,45.5 L517.0,44.9 L521.4,44.5 L525.9,44.1 L530.4,44.0 L534.9,43.9 L539.5,44.1 L544.0,44.3 L548.6,44.7 L553.2,45.3 L557.8,46.1 L562.5,47.0 L567.0,48.1 L571.6,49.4 L576.2,50.9 L580.7,52.5 L585.2,54.4 L589.6,56.4 L593.9,58.6 L598.2,61.1 L602.4,63.7 L606.5,66.5 L610.4,69.5 L614.3,72.7 L618.0,76.1 L621.6,79.7 L625.0,83.5 L628.2,87.4 L631.3,91.5 L634.1,95.8 L636.8,100.2 L639.2,104.8 L641.4,109.4 L643.4,114.2 L645.1,119.2 L646.6,124.1 L647.8,129.2 L648.8,134.4 L649.5,139.5 L649.9,144.8 L650.0,150.0 Z" fill="none" stroke="url(#acht-verlauf)" stroke-width="5" stroke-linecap="round"/>
+            <path class="acht-lauf" d="M650.0,150.0 L649.9,155.2 L649.5,160.5 L648.8,165.6 L647.8,170.8 L646.6,175.9 L645.1,180.8 L643.4,185.8 L641.4,190.6 L639.2,195.2 L636.8,199.8 L634.1,204.2 L631.3,208.5 L628.2,212.6 L625.0,216.5 L621.6,220.3 L618.0,223.9 L614.3,227.3 L610.4,230.5 L606.5,233.5 L602.4,236.3 L598.2,238.9 L593.9,241.4 L589.6,243.6 L585.2,245.6 L580.7,247.5 L576.2,249.1 L571.6,250.6 L567.0,251.9 L562.5,253.0 L557.8,253.9 L553.2,254.7 L548.6,255.3 L544.0,255.7 L539.5,255.9 L534.9,256.1 L530.4,256.0 L525.9,255.9 L521.4,255.5 L517.0,255.1 L512.6,254.5 L508.3,253.8 L504.0,253.0 L499.8,252.1 L495.6,251.1 L491.4,250.0 L487.3,248.8 L483.3,247.5 L479.3,246.1 L475.4,244.6 L471.5,243.1 L467.7,241.5 L463.9,239.8 L460.2,238.0 L456.6,236.2 L453.0,234.4 L449.4,232.4 L445.9,230.4 L442.5,228.4 L439.1,226.3 L435.7,224.2 L432.4,222.1 L429.1,219.9 L425.9,217.6 L422.7,215.4 L419.6,213.1 L416.5,210.8 L413.5,208.4 L410.4,206.0 L407.4,203.6 L404.5,201.2 L401.6,198.8 L398.7,196.3 L395.8,193.8 L393.0,191.3 L390.2,188.8 L387.4,186.3 L384.6,183.7 L381.9,181.2 L379.2,178.6 L376.4,176.0 L373.8,173.5 L371.1,170.9 L368.4,168.3 L365.8,165.7 L363.1,163.1 L360.5,160.5 L357.9,157.9 L355.2,155.2 L352.6,152.6 L350.0,150.0 L347.4,147.4 L344.8,144.8 L342.1,142.1 L339.5,139.5 L336.9,136.9 L334.2,134.3 L331.6,131.7 L328.9,129.1 L326.2,126.5 L323.6,124.0 L320.8,121.4 L318.1,118.8 L315.4,116.3 L312.6,113.7 L309.8,111.2 L307.0,108.7 L304.2,106.2 L301.3,103.7 L298.4,101.2 L295.5,98.8 L292.6,96.4 L289.6,94.0 L286.5,91.6 L283.5,89.2 L280.4,86.9 L277.3,84.6 L274.1,82.4 L270.9,80.1 L267.6,77.9 L264.3,75.8 L260.9,73.7 L257.5,71.6 L254.1,69.6 L250.6,67.6 L247.0,65.6 L243.4,63.8 L239.8,62.0 L236.1,60.2 L232.3,58.5 L228.5,56.9 L224.6,55.4 L220.7,53.9 L216.7,52.5 L212.7,51.2 L208.6,50.0 L204.4,48.9 L200.2,47.9 L196.0,47.0 L191.7,46.2 L187.4,45.5 L183.0,44.9 L178.6,44.5 L174.1,44.1 L169.6,44.0 L165.1,43.9 L160.5,44.1 L156.0,44.3 L151.4,44.7 L146.8,45.3 L142.2,46.1 L137.5,47.0 L133.0,48.1 L128.4,49.4 L123.8,50.9 L119.3,52.5 L114.8,54.4 L110.4,56.4 L106.1,58.6 L101.8,61.1 L97.6,63.7 L93.5,66.5 L89.6,69.5 L85.7,72.7 L82.0,76.1 L78.4,79.7 L75.0,83.5 L71.8,87.4 L68.7,91.5 L65.9,95.8 L63.2,100.2 L60.8,104.8 L58.6,109.4 L56.6,114.2 L54.9,119.2 L53.4,124.1 L52.2,129.2 L51.2,134.4 L50.5,139.5 L50.1,144.8 L50.0,150.0 L50.1,155.2 L50.5,160.5 L51.2,165.6 L52.2,170.8 L53.4,175.9 L54.9,180.8 L56.6,185.8 L58.6,190.6 L60.8,195.2 L63.2,199.8 L65.9,204.2 L68.7,208.5 L71.8,212.6 L75.0,216.5 L78.4,220.3 L82.0,223.9 L85.7,227.3 L89.6,230.5 L93.5,233.5 L97.6,236.3 L101.8,238.9 L106.1,241.4 L110.4,243.6 L114.8,245.6 L119.3,247.5 L123.8,249.1 L128.4,250.6 L133.0,251.9 L137.5,253.0 L142.2,253.9 L146.8,254.7 L151.4,255.3 L156.0,255.7 L160.5,255.9 L165.1,256.1 L169.6,256.0 L174.1,255.9 L178.6,255.5 L183.0,255.1 L187.4,254.5 L191.7,253.8 L196.0,253.0 L200.2,252.1 L204.4,251.1 L208.6,250.0 L212.7,248.8 L216.7,247.5 L220.7,246.1 L224.6,244.6 L228.5,243.1 L232.3,241.5 L236.1,239.8 L239.8,238.0 L243.4,236.2 L247.0,234.4 L250.6,232.4 L254.1,230.4 L257.5,228.4 L260.9,226.3 L264.3,224.2 L267.6,222.1 L270.9,219.9 L274.1,217.6 L277.3,215.4 L280.4,213.1 L283.5,210.8 L286.5,208.4 L289.6,206.0 L292.6,203.6 L295.5,201.2 L298.4,198.8 L301.3,196.3 L304.2,193.8 L307.0,191.3 L309.8,188.8 L312.6,186.3 L315.4,183.7 L318.1,181.2 L320.8,178.6 L323.6,176.0 L326.2,173.5 L328.9,170.9 L331.6,168.3 L334.2,165.7 L336.9,163.1 L339.5,160.5 L342.1,157.9 L344.8,155.2 L347.4,152.6 L350.0,150.0 L352.6,147.4 L355.2,144.8 L357.9,142.1 L360.5,139.5 L363.1,136.9 L365.8,134.3 L368.4,131.7 L371.1,129.1 L373.8,126.5 L376.4,124.0 L379.2,121.4 L381.9,118.8 L384.6,116.3 L387.4,113.7 L390.2,111.2 L393.0,108.7 L395.8,106.2 L398.7,103.7 L401.6,101.2 L404.5,98.8 L407.4,96.4 L410.4,94.0 L413.5,91.6 L416.5,89.2 L419.6,86.9 L422.7,84.6 L425.9,82.4 L429.1,80.1 L432.4,77.9 L435.7,75.8 L439.1,73.7 L442.5,71.6 L445.9,69.6 L449.4,67.6 L453.0,65.6 L456.6,63.8 L460.2,62.0 L463.9,60.2 L467.7,58.5 L471.5,56.9 L475.4,55.4 L479.3,53.9 L483.3,52.5 L487.3,51.2 L491.4,50.0 L495.6,48.9 L499.8,47.9 L504.0,47.0 L508.3,46.2 L512.6,45.5 L517.0,44.9 L521.4,44.5 L525.9,44.1 L530.4,44.0 L534.9,43.9 L539.5,44.1 L544.0,44.3 L548.6,44.7 L553.2,45.3 L557.8,46.1 L562.5,47.0 L567.0,48.1 L571.6,49.4 L576.2,50.9 L580.7,52.5 L585.2,54.4 L589.6,56.4 L593.9,58.6 L598.2,61.1 L602.4,63.7 L606.5,66.5 L610.4,69.5 L614.3,72.7 L618.0,76.1 L621.6,79.7 L625.0,83.5 L628.2,87.4 L631.3,91.5 L634.1,95.8 L636.8,100.2 L639.2,104.8 L641.4,109.4 L643.4,114.2 L645.1,119.2 L646.6,124.1 L647.8,129.2 L648.8,134.4 L649.5,139.5 L649.9,144.8 L650.0,150.0 Z" fill="none" stroke="#FFE3A3" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"/>
+            <circle cx="164.0" cy="150" r="7" fill="#D9A23A"/><circle cx="536.0" cy="150" r="7" fill="#D9A23A"/>
+            <image href="img/plakette.svg" x="302" y="102" width="96" height="96"/>
+          </svg>
+        <figcaption class="acht-stationen">
+          <div><b>Vergangenheit</b><span>Woher du kommst – was dich geprägt hat</span></div>
+          <div><b>Jetzt</b><span>Wo du stehst – Körper, Geist und Seele</span></div>
+          <div><b>Zukunft</b><span>Wohin du willst – was du dir wünschst</span></div>
+        </figcaption>
+      </figure>
+
+      <div class="tres-text reveal">
+        <p>Die Drei steckt auch in der <strong>liegenden Acht</strong>, mit der ich arbeite: Links liegt deine Vergangenheit, rechts deine Zukunft – und in der Mitte, dort, wo sich beide Schleifen kreuzen, das Jetzt. Die Acht hat keinen Anfang und kein Ende. Sie zeigt, dass alles in Bewegung ist und miteinander in Verbindung steht.</p>
+        <p>Genau an diesem Kreuzungspunkt setzt Tresologie an. Hier treffen sich die drei Zeiten deines Lebens und die drei Ebenen deines Seins. Wir schauen gemeinsam, was dich aus der Vergangenheit noch bewegt, was du dir für deine Zukunft wünschst – und was dein Körper, dein Geist und deine Seele <em>jetzt</em> brauchen, damit du wieder ins Fließen kommst und deinen Weg selbstwirksam gehst.</p>
+      </div>
+
+      <div class="tres-drei">
+        <div class="reveal"><span class="tres-nr">I</span><h3>Verstehen</h3><p>Wir blicken auf den linken Bogen: Welche Erfahrungen, Muster und Gefühle aus deiner Vergangenheit wirken bis heute in dir?</p></div>
+        <div class="reveal"><span class="tres-nr">II</span><h3>Ankommen</h3><p>Wir kehren in die Mitte zurück: Was spürst du im Körper, was denkst du, was fühlst du – genau jetzt?</p></div>
+        <div class="reveal"><span class="tres-nr">III</span><h3>Gestalten</h3><p>Wir öffnen den rechten Bogen: Was möchtest du in dein Leben holen – und welcher erste Schritt bringt dich dorthin?</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Ansatz -->
   <section class="section" id="ansatz">
     <div class="wrap">
       <div class="section-head center reveal">
         <p class="eyebrow">Mein Ansatz</p>
         <h2>Drei Ebenen. <em>Ein</em> Mensch.</h2>
-        <p class="lead center"><strong style="color:var(--ink);font-weight:600">Tresologie</strong> kommt von „tres“ – drei. Das Zeichen dafür ist die Triskele: drei Spiralen, die aus einer gemeinsamen Mitte wachsen. Was im Kopf passiert, spürt der Körper. Was der Körper erlebt, prägt die Stimmung. Und was dir wirklich wichtig ist, gibt allem eine Richtung. Darum arbeite ich nicht an einem Symptom, sondern mit dir als Ganzem.</p>
+        <p class="lead center">Was im Kopf passiert, spürt der Körper. Was der Körper erlebt, prägt die Stimmung. Und was dir wirklich wichtig ist, gibt allem eine Richtung. Darum arbeite ich nicht an einem Symptom, sondern mit dir als Ganzem.</p>
       </div>
       <div class="saeulen">
         <article class="saeule k reveal">
