@@ -12,8 +12,7 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 | `recht.css` | Gestaltung der Unterseiten |
 | `fonts/` | Fraunces + Inter, lokal eingebunden (OFL, kein Google Fonts) |
 | `img/koerper-geist-seele.webp` | Markenbild „Körper · Geist · Seele“ mit Tanja, groß im Einstieg |
-| `img/tresologie.webp`, `img/marke-gross.webp` | Markenlogo Tresologie (Triskele), im Abschnitt Ansatz |
-| `img/marke.webp`, `favicon.png`, `icon-180.png`, `og.jpg` | Ausschnitte des Logos für Kopfzeile, Browser-Tab, Handy-Startbildschirm, Link-Vorschau |
+| `img/plakette.svg`, `favicon.png`, `icon-180.png`, `og.jpg` | Ausschnitte des Logos für Kopfzeile, Browser-Tab, Handy-Startbildschirm, Link-Vorschau |
 | `img/tanja-fenske.webp` | Foto von Tanja (Über mich) |
 
 ## Vor der Veröffentlichung ausfüllen
@@ -28,9 +27,10 @@ Suchen nach `[` bzw. `PLATZHALTER` zeigt alle Stellen:
     web3forms.com mit Tanjas E-Mail-Adresse anlegen; Anfragen landen dann
     direkt bei ihr
   - „Über mich“: Absatz mit Werdegang und Ausbildungen
-- **Bildrechte:** Tanja muss die Rechte am Foto (Fotograf) und am Logo haben.
-  Falls das Logo mit einem KI-Bildgenerator erstellt wurde: prüfen, ob die
-  kommerzielle Nutzung im genutzten Tarif erlaubt ist.
+- **Bildrechte:** Tanja muss die Rechte am Foto (Fotograf) und am Markenbild
+  „Körper · Geist · Seele“ haben (bei KI-Bildern: kommerzielle Nutzung im
+  Tarif erlaubt?). Das Tresologie-Zeichen in `marke/` ist eigens neu
+  gezeichnet und frei nutzbar.
 - **Ansatz:** Erklärung „Tresologie = tres, drei; Triskele“ ist ein Vorschlag –
   von Tanja bestätigen oder durch ihre eigene Deutung ersetzen.
 - **Angebote:** Formate, Dauer und Leistungen sind Vorschläge – an Tanjas
