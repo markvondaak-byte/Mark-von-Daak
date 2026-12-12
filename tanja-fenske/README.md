@@ -24,8 +24,6 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 Suchen nach `[` bzw. `PLATZHALTER` zeigt alle Stellen:
 
 - **index.html**
-  - Telefonnummer (`[TELEFON]`, `tel:+490000000000`, `wa.me/490000000000`)
-  - E-Mail (`[E-MAIL]`, `mailto:kontakt@example.de`)
   - Ort (`[ORT]`, zweimal)
   - Web3Forms-Schlüssel (`WEB3FORMS-SCHLUESSEL-VON-TANJA`) – kostenlos auf
     web3forms.com mit Tanjas E-Mail-Adresse anlegen; Anfragen landen dann
