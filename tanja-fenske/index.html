@@ -27,6 +27,7 @@
   "email": "tanjafenske@hotmail.de"
 }
 </script>
+<script>try{if(sessionStorage.getItem("intro"))document.documentElement.classList.add("intro-gesehen")}catch(e){}</script>
 <style>
   @font-face { font-family: "Fraunces"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/fraunces-400.woff2) format("woff2"); }
   @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/fraunces-400-italic.woff2) format("woff2"); }
@@ -356,9 +357,37 @@
     .faq .antwort { padding-right: 0; }
     footer nav a { margin: 0 18px 0 0; }
   }
+
+  /* Intro: liegende Acht beim Aufruf */
+  .intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(600px 380px at 50% 46%, rgba(217,162,58,.16), transparent 70%), var(--forest); cursor: pointer; animation: intro-aus .9s ease 3.4s forwards; }
+  .intro-inhalt { width: min(84vw, 580px); text-align: center; }
+  .intro svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(217,162,58,.45)); }
+  .intro-linie { stroke-dasharray: 100; stroke-dashoffset: 100; animation: intro-zeichnen 1.9s cubic-bezier(.6,.1,.3,1) .2s forwards; }
+  .intro-mitte { transform-origin: 350px 150px; transform: scale(.3); opacity: 0; animation: intro-mitte .8s cubic-bezier(.2,.9,.3,1.2) 1.5s forwards; }
+  .intro-name { margin-top: 18px; font-family: var(--serif); font-size: clamp(2rem, 6vw, 3.1rem); color: var(--on-dark); letter-spacing: -.01em; opacity: 0; transform: translateY(10px); animation: intro-text .8s ease 2s forwards; }
+  .intro-name em { color: var(--gold); }
+  .intro-sub { margin-top: 8px; font-size: .72rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); opacity: 0; animation: intro-text .8s ease 2.3s forwards; }
+  @keyframes intro-zeichnen { to { stroke-dashoffset: 0; } }
+  @keyframes intro-mitte { to { transform: scale(1); opacity: 1; } }
+  @keyframes intro-text { to { opacity: 1; transform: none; } }
+  @keyframes intro-aus { to { opacity: 0; visibility: hidden; } }
+  .intro.weg { animation: intro-aus .5s ease forwards; }
+  html.intro-gesehen .intro { display: none; }
+  @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inhalt">
+    <svg viewBox="0 0 700 300">
+      <defs><linearGradient id="intro-verlauf" x1="0" x2="1"><stop offset="0" stop-color="#8C5F10"/><stop offset=".5" stop-color="#F0C46A"/><stop offset="1" stop-color="#D9A23A"/></linearGradient></defs>
+      <path class="intro-linie" pathLength="100" d="M650.0,150.0 L649.9,155.2 L649.5,160.5 L648.8,165.6 L647.8,170.8 L646.6,175.9 L645.1,180.8 L643.4,185.8 L641.4,190.6 L639.2,195.2 L636.8,199.8 L634.1,204.2 L631.3,208.5 L628.2,212.6 L625.0,216.5 L621.6,220.3 L618.0,223.9 L614.3,227.3 L610.4,230.5 L606.5,233.5 L602.4,236.3 L598.2,238.9 L593.9,241.4 L589.6,243.6 L585.2,245.6 L580.7,247.5 L576.2,249.1 L571.6,250.6 L567.0,251.9 L562.5,253.0 L557.8,253.9 L553.2,254.7 L548.6,255.3 L544.0,255.7 L539.5,255.9 L534.9,256.1 L530.4,256.0 L525.9,255.9 L521.4,255.5 L517.0,255.1 L512.6,254.5 L508.3,253.8 L504.0,253.0 L499.8,252.1 L495.6,251.1 L491.4,250.0 L487.3,248.8 L483.3,247.5 L479.3,246.1 L475.4,244.6 L471.5,243.1 L467.7,241.5 L463.9,239.8 L460.2,238.0 L456.6,236.2 L453.0,234.4 L449.4,232.4 L445.9,230.4 L442.5,228.4 L439.1,226.3 L435.7,224.2 L432.4,222.1 L429.1,219.9 L425.9,217.6 L422.7,215.4 L419.6,213.1 L416.5,210.8 L413.5,208.4 L410.4,206.0 L407.4,203.6 L404.5,201.2 L401.6,198.8 L398.7,196.3 L395.8,193.8 L393.0,191.3 L390.2,188.8 L387.4,186.3 L384.6,183.7 L381.9,181.2 L379.2,178.6 L376.4,176.0 L373.8,173.5 L371.1,170.9 L368.4,168.3 L365.8,165.7 L363.1,163.1 L360.5,160.5 L357.9,157.9 L355.2,155.2 L352.6,152.6 L350.0,150.0 L347.4,147.4 L344.8,144.8 L342.1,142.1 L339.5,139.5 L336.9,136.9 L334.2,134.3 L331.6,131.7 L328.9,129.1 L326.2,126.5 L323.6,124.0 L320.8,121.4 L318.1,118.8 L315.4,116.3 L312.6,113.7 L309.8,111.2 L307.0,108.7 L304.2,106.2 L301.3,103.7 L298.4,101.2 L295.5,98.8 L292.6,96.4 L289.6,94.0 L286.5,91.6 L283.5,89.2 L280.4,86.9 L277.3,84.6 L274.1,82.4 L270.9,80.1 L267.6,77.9 L264.3,75.8 L260.9,73.7 L257.5,71.6 L254.1,69.6 L250.6,67.6 L247.0,65.6 L243.4,63.8 L239.8,62.0 L236.1,60.2 L232.3,58.5 L228.5,56.9 L224.6,55.4 L220.7,53.9 L216.7,52.5 L212.7,51.2 L208.6,50.0 L204.4,48.9 L200.2,47.9 L196.0,47.0 L191.7,46.2 L187.4,45.5 L183.0,44.9 L178.6,44.5 L174.1,44.1 L169.6,44.0 L165.1,43.9 L160.5,44.1 L156.0,44.3 L151.4,44.7 L146.8,45.3 L142.2,46.1 L137.5,47.0 L133.0,48.1 L128.4,49.4 L123.8,50.9 L119.3,52.5 L114.8,54.4 L110.4,56.4 L106.1,58.6 L101.8,61.1 L97.6,63.7 L93.5,66.5 L89.6,69.5 L85.7,72.7 L82.0,76.1 L78.4,79.7 L75.0,83.5 L71.8,87.4 L68.7,91.5 L65.9,95.8 L63.2,100.2 L60.8,104.8 L58.6,109.4 L56.6,114.2 L54.9,119.2 L53.4,124.1 L52.2,129.2 L51.2,134.4 L50.5,139.5 L50.1,144.8 L50.0,150.0 L50.1,155.2 L50.5,160.5 L51.2,165.6 L52.2,170.8 L53.4,175.9 L54.9,180.8 L56.6,185.8 L58.6,190.6 L60.8,195.2 L63.2,199.8 L65.9,204.2 L68.7,208.5 L71.8,212.6 L75.0,216.5 L78.4,220.3 L82.0,223.9 L85.7,227.3 L89.6,230.5 L93.5,233.5 L97.6,236.3 L101.8,238.9 L106.1,241.4 L110.4,243.6 L114.8,245.6 L119.3,247.5 L123.8,249.1 L128.4,250.6 L133.0,251.9 L137.5,253.0 L142.2,253.9 L146.8,254.7 L151.4,255.3 L156.0,255.7 L160.5,255.9 L165.1,256.1 L169.6,256.0 L174.1,255.9 L178.6,255.5 L183.0,255.1 L187.4,254.5 L191.7,253.8 L196.0,253.0 L200.2,252.1 L204.4,251.1 L208.6,250.0 L212.7,248.8 L216.7,247.5 L220.7,246.1 L224.6,244.6 L228.5,243.1 L232.3,241.5 L236.1,239.8 L239.8,238.0 L243.4,236.2 L247.0,234.4 L250.6,232.4 L254.1,230.4 L257.5,228.4 L260.9,226.3 L264.3,224.2 L267.6,222.1 L270.9,219.9 L274.1,217.6 L277.3,215.4 L280.4,213.1 L283.5,210.8 L286.5,208.4 L289.6,206.0 L292.6,203.6 L295.5,201.2 L298.4,198.8 L301.3,196.3 L304.2,193.8 L307.0,191.3 L309.8,188.8 L312.6,186.3 L315.4,183.7 L318.1,181.2 L320.8,178.6 L323.6,176.0 L326.2,173.5 L328.9,170.9 L331.6,168.3 L334.2,165.7 L336.9,163.1 L339.5,160.5 L342.1,157.9 L344.8,155.2 L347.4,152.6 L350.0,150.0 L352.6,147.4 L355.2,144.8 L357.9,142.1 L360.5,139.5 L363.1,136.9 L365.8,134.3 L368.4,131.7 L371.1,129.1 L373.8,126.5 L376.4,124.0 L379.2,121.4 L381.9,118.8 L384.6,116.3 L387.4,113.7 L390.2,111.2 L393.0,108.7 L395.8,106.2 L398.7,103.7 L401.6,101.2 L404.5,98.8 L407.4,96.4 L410.4,94.0 L413.5,91.6 L416.5,89.2 L419.6,86.9 L422.7,84.6 L425.9,82.4 L429.1,80.1 L432.4,77.9 L435.7,75.8 L439.1,73.7 L442.5,71.6 L445.9,69.6 L449.4,67.6 L453.0,65.6 L456.6,63.8 L460.2,62.0 L463.9,60.2 L467.7,58.5 L471.5,56.9 L475.4,55.4 L479.3,53.9 L483.3,52.5 L487.3,51.2 L491.4,50.0 L495.6,48.9 L499.8,47.9 L504.0,47.0 L508.3,46.2 L512.6,45.5 L517.0,44.9 L521.4,44.5 L525.9,44.1 L530.4,44.0 L534.9,43.9 L539.5,44.1 L544.0,44.3 L548.6,44.7 L553.2,45.3 L557.8,46.1 L562.5,47.0 L567.0,48.1 L571.6,49.4 L576.2,50.9 L580.7,52.5 L585.2,54.4 L589.6,56.4 L593.9,58.6 L598.2,61.1 L602.4,63.7 L606.5,66.5 L610.4,69.5 L614.3,72.7 L618.0,76.1 L621.6,79.7 L625.0,83.5 L628.2,87.4 L631.3,91.5 L634.1,95.8 L636.8,100.2 L639.2,104.8 L641.4,109.4 L643.4,114.2 L645.1,119.2 L646.6,124.1 L647.8,129.2 L648.8,134.4 L649.5,139.5 L649.9,144.8 L650.0,150.0 Z" fill="none" stroke="url(#intro-verlauf)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="intro-mitte"><image href="img/plakette.svg" x="296" y="96" width="108" height="108"/></g>
+    </svg>
+    <div class="intro-name">Unlimited <em>You</em></div>
+    <div class="intro-sub">by Tanja Fenske</div>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
@@ -903,6 +932,13 @@
       items.forEach(function (el) { el.classList.add('in'); });
     }
   })();
+</script>
+<script>
+(function(){var i=document.getElementById("intro");if(!i)return;
+ try{sessionStorage.setItem("intro","1")}catch(e){}
+ function weg(){i.classList.add("weg");setTimeout(function(){i.remove()},600)}
+ i.addEventListener("click",weg);document.addEventListener("keydown",function k(){weg();document.removeEventListener("keydown",k)});
+ setTimeout(function(){i.remove()},4500);})();
 </script>
 </body>
 </html>
