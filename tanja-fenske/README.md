@@ -11,6 +11,7 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 | `danke.html`, `404.html` | Nach dem Formular / Fehlerseite |
 | `recht.css` | Gestaltung der Unterseiten |
 | `fonts/` | Fraunces + Inter, lokal eingebunden (OFL, kein Google Fonts) |
+| `img/tanja-portrait.webp` | Porträt von Tanja, groß im Einstieg |
 | `img/koerper-geist-seele.webp` | Markenbild „Körper · Geist · Seele“ mit Tanja, bei Über mich |
 | `img/plakette.svg`, `favicon.png`, `icon-180.png`, `og.jpg` | Ausschnitte des Logos für Kopfzeile, Browser-Tab, Handy-Startbildschirm, Link-Vorschau |
 

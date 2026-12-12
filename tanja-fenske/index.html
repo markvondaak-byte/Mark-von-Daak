@@ -94,7 +94,7 @@
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand img { width: 42px; height: 42px; flex: none; border-radius: 50%; box-shadow: 0 6px 14px -6px rgba(30,43,37,.5); }
   .brand-name { display: block; font-family: var(--serif); font-size: 1.22rem; line-height: 1; letter-spacing: -.01em; }
-  .brand-sub { display: block; font-size: .6rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
+  .brand-sub { display: block; white-space: nowrap; font-size: .6rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
   .menu { display: flex; align-items: center; gap: 30px; font-size: .93rem; }
   .menu a { text-decoration: none; color: var(--ink-soft); transition: color .2s; }
   .menu a:hover { color: var(--ink); }
@@ -115,10 +115,12 @@
   .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
   .hero-note svg { width: 16px; height: 16px; color: var(--geist); }
 
-  .logo-buehne { margin: 0 0 0 auto; max-width: 420px; position: relative; }
+  .logo-buehne { margin: 0 0 0 auto; max-width: 440px; position: relative; }
   .logo-buehne::before { content: ""; position: absolute; inset: 8% 8% 14%; border-radius: 50%; background: radial-gradient(circle, rgba(217,162,58,.45), transparent 65%); filter: blur(40px); animation: gluehen 7s ease-in-out infinite; }
   @keyframes gluehen { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-  .logo-buehne img { position: relative; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 50px 90px -40px rgba(30,43,37,.85); }
+  .portrait { position: relative; }
+  .portrait > img:first-child { display: block; width: 100%; height: auto; border-radius: 220px 220px var(--radius) var(--radius); box-shadow: 0 50px 90px -40px rgba(30,43,37,.85); }
+  .portrait-marke { position: absolute; left: -28px; bottom: 36px; width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper), 0 20px 40px -14px rgba(30,43,37,.7); }
   .logo-buehne figcaption { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
   .logo-buehne figcaption span { font-family: var(--serif); font-size: 1.05rem; padding: 6px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
   .logo-buehne figcaption span:nth-child(1) { color: var(--koerper); } .logo-buehne figcaption span:nth-child(2) { color: var(--geist); } .logo-buehne figcaption span:nth-child(3) { color: var(--seele); }
@@ -309,7 +311,7 @@
     .ablauf::before { display: none; }
     .about-photo { max-width: 440px; }
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1140px) {
     .menu { position: fixed; inset: 76px 0 auto 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 24px 24px; transform: translateY(-120%); transition: transform .35s ease; z-index: -1; }
     .menu.offen { transform: none; }
     .menu a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; color: var(--ink); }
@@ -317,6 +319,7 @@
     .burger { display: block; }
   }
   @media (max-width: 640px) {
+    .portrait-marke { left: -8px; width: 84px; height: 84px; }
     body { font-size: 16px; }
     .section { padding: 84px 0; }
     .hero { padding: 40px 0 80px; }
@@ -390,7 +393,10 @@
         </div>
       </div>
       <figure class="logo-buehne reveal">
-        <img src="img/plakette.svg" alt="Tresologie-Zeichen: drei goldene Spiralen auf Waldgrün" width="440" height="440">
+        <div class="portrait">
+          <img src="img/tanja-portrait.webp" alt="Porträt von Tanja Fenske, lächelnd" width="1122" height="1402" fetchpriority="high">
+          <img class="portrait-marke" src="img/plakette.svg" alt="Tresologie-Zeichen" width="120" height="120">
+        </div>
         <figcaption><span>Körper</span><span>Geist</span><span>Seele</span></figcaption>
       </figure>
     </div>
