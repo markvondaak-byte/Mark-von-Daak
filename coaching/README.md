@@ -18,7 +18,7 @@ verlinkt und nur über ihre Adresse (`/coaching/`) erreichbar.
 |---|---|
 | **Einrichtung** | Name, Ziel, Körperdaten, Aktivität, Trainingstage, Ort, Erfahrung. Daraus Kalorien- und Makroziele und ein fertiger Trainingsplan |
 | **Heute** | Nächstes Training mit Start-Knopf, Ringe für Kalorien, Eiweiß, Schritte und Schlaf, Wasser, Gewohnheiten mit Serien, Check-in-Erinnerung, Tipp des Tages |
-| **Training** | Plan (2–5 Tage, Studio oder Zuhause), Workout-Modus mit Satzprotokoll und RIR (Wiederholungen in Reserve: Ziel im Plan, Eintrag pro Satz, Rückmeldung und Tipp fürs nächste Mal), Vorwerten vom letzten Mal, **Steigerungsvorschlag** pro Übung (doppelte Progression mit RIR), **Aufwärmsätze**, **Deload-Wochen**, Pausentimer mit Vibration und Ton, Übung tauschen, Rekorde (geschätztes 1RM), Verlauf, Übungsbibliothek mit 161 Übungen in 10 Gruppen (inkl. Cardio und Mobilität), Gerät, Anleitung und Übungsvideo, Planeditor. Cardio läuft auf Zeit: eine Einheit in Minuten, ohne Sätze und Pausentimer |
+| **Training** | Plan (2–5 Tage, Studio oder Zuhause), Workout-Modus mit Satzprotokoll und RIR (Wiederholungen in Reserve: Ziel im Plan, Eintrag pro Satz, Rückmeldung und Tipp fürs nächste Mal), Vorwerten vom letzten Mal, **Steigerungsvorschlag** pro Übung (doppelte Progression mit RIR), **Aufwärmsätze**, **Deload-Wochen**, Pausentimer mit Vibration und Ton, Übung tauschen, Rekorde (geschätztes 1RM), Verlauf, Übungsbibliothek mit 187 Übungen in 12 Gruppen (inkl. Cardio, Mobilität, **Yoga** und **Hyrox**), **Übungsbilder** (Start- und Endposition), Gerät, Anleitung und Übungsvideo, Planeditor. Fertige Einheiten „Yoga-Flow“ und „Hyrox-Training“ lassen sich als Trainingstag hinzufügen (App und Cockpit). Cardio läuft auf Zeit: eine Einheit in Minuten, ohne Sätze und Pausentimer |
 | **Ernährung** | Tagebuch nach Mahlzeiten mit 280 Lebensmitteln und **Barcode-Scanner** (Open Food Facts), Rezeptportionen und Schnelleintrag, Makrobalken, Wasser, Tage blättern |
 | **Meal Prep** | 18 Rezepte mit Nährwerten je Portion, Haltbarkeit, Portionsrechner. Ausgewählte Rezepte ergeben eine zusammengerechnete, abhakbare **Einkaufsliste** zum Teilen |
 | **Check-in** | Täglich: Schritte, Schlaf (Uhrzeiten → Dauer, Erholung 1–5), Gewicht, Energie, Gewohnheiten. Wöchentlich: Fragebogen plus automatisch errechnete Wochenzahlen, als fertiger Text **per WhatsApp oder E-Mail an den Coach** — ohne hinterlegten Kontakt zum Teilen oder Kopieren |
@@ -45,6 +45,10 @@ daten/uebungen.json      Übungen: Gruppe, Gerät, Studio/Zuhause, Ausführung, 
 daten/lebensmittel.json  Nährwerte je 100 g und übliche Portion
 daten/rezepte.json       Meal-Prep-Rezepte, Zutaten mit Menge für den Portionsrechner
 ```
+
+**Übungsbilder:** `python3 coaching/build/uebungsbilder.py` (Anleitung im Skript). Eigene Fotos als
+`coaching/build/uebungsbilder/<übungs-id>.jpg` ablegen – sie haben Vorrang. Die übrigen Fotos stammen
+aus der gemeinfreien Free Exercise DB (Zuordnung in `build/uebungsbilder.json`).
 
 Die Trainingsplan-Vorlagen und der Ersatz von Studio-Übungen fürs Training
 zuhause stehen oben in `app.js` (`T`, `PLAN_VORLAGEN`, `ERSATZ_ZUHAUSE`). Die

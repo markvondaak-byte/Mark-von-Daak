@@ -1039,16 +1039,20 @@ async function bibliothekZeichnen(inhalt) {
     const s = eingabe('search', Cockpit.bibSuche, { platzhalter: `${Coach.liste.length} Übungen durchsuchen` });
     suche.append(s);
     inhalt.append(suche);
-    inhalt.append(auswahl([['', 'Alle Muskelgruppen'], ...Coach.gruppen.map((g) => [g, g])], Cockpit.bibGruppe, (v) => { Cockpit.bibGruppe = v; liste(); }));
+    inhalt.append(auswahl([['', 'Alle Bereiche'], ...Coach.gruppen.map((g) => [g, g])], Cockpit.bibGruppe, (v) => { Cockpit.bibGruppe = v; liste(); }));
     const box = el('div'); box.style.marginTop = '12px';
     inhalt.append(box);
     const liste = () => {
       box.replaceChildren();
       const q = Cockpit.bibSuche.toLowerCase();
-      const treffer = Coach.liste.filter((u) => (!Cockpit.bibGruppe || u.gruppe === Cockpit.bibGruppe) &&
+      const treffer = Coach.liste.filter((u) => (!Cockpit.bibGruppe || inGruppe(u, Cockpit.bibGruppe)) &&
         (!q || [u.name, u.gruppe, u.geraet].join(' ').toLowerCase().includes(q)));
       const k = karte(null);
-      treffer.slice(0, 120).forEach((u) => k.append(zeileKnopf(u.name, [u.gruppe, u.geraet, (u.orte || []).map((o) => o === 'studio' ? 'Studio' : 'Zuhause').join('/')].filter(Boolean).join(' · '), null, () => uebungDetail(u))));
+      treffer.slice(0, 200).forEach((u) => {
+        const z = zeileKnopf(u.name, [u.gruppe, u.geraet, (u.orte || []).map((o) => o === 'studio' ? 'Studio' : 'Zuhause').join('/')].filter(Boolean).join(' · '), null, () => uebungDetail(u));
+        z.prepend(uebungMini(u));
+        k.append(z);
+      });
       if (!treffer.length) k.append(el('p', 'leise', 'Keine Treffer.'));
       box.append(k);
     };
@@ -1085,6 +1089,7 @@ async function bibliothekZeichnen(inhalt) {
 function uebungDetail(u) {
   blattOeffnen(u.name, (inhalt) => {
     inhalt.append(el('p', 'leise', [u.gruppe, u.geraet, (u.orte || []).map((o) => o === 'studio' ? 'Studio' : 'Zuhause').join(' / ')].filter(Boolean).join(' · ')));
+    inhalt.append(uebungBilder(u));
     if (u.schritte && u.schritte.length) {
       const k = karte('Ausführung');
       u.schritte.forEach((t, i) => { const z = el('div', 'schritt'); z.append(el('div', 'schritt__nr', String(i + 1)), el('div', 'schritt__text', t)); k.append(z); });

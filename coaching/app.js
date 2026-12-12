@@ -939,6 +939,26 @@ function trainingPlan(ziel) {
     }, 'plus'));
   ziel.append(reihe);
 
+  // Fertige Einheiten als zusätzlichen Plantag übernehmen
+  const ke = karte('Yoga & Hyrox als neuer Trainingstag', 'training');
+  Object.entries(EINHEIT_VORLAGEN).forEach(([schluessel, [name, beschreibung]]) => {
+    const z = el('button', 'zeile');
+    z.type = 'button';
+    const ersteMitBild = EINHEIT_VORLAGEN[schluessel][2].map(([id]) => uebung(id)).find((u) => u && u.bilder);
+    z.append(ersteMitBild ? uebungMini(ersteMitBild) : el('div', 'zeile__ikon', name.slice(0, 2)));
+    const text = el('div', 'zeile__text');
+    text.append(el('div', 'zeile__titel', name), el('div', 'zeile__meta', beschreibung));
+    const pf = el('span', 'zeile__pfeil'); pf.innerHTML = ikon('plus');
+    z.append(text, pf);
+    z.onclick = () => {
+      const t = einheitAusVorlage(schluessel, (id) => App.uebungen.uebungen.find((x) => x.id === id), rirStandard());
+      if (d.plan.tage.some((x) => x.name === t.name) && !confirm(`„${name}“ ist schon in deinem Plan. Noch einmal hinzufügen?`)) return;
+      d.plan.tage.push(t); Speicher.sichern(); neuZeichnen(); toast(`${name} hinzugefügt`);
+    };
+    ke.append(z);
+  });
+  ziel.append(ke);
+
   const h = el('p', 'fusstext', 'Die Trainingstage sind an keinen Wochentag gebunden: Trainiere, wann es passt — die App merkt sich, welcher Tag als Nächstes dran ist. Zwischen zwei Einheiten für dieselben Muskeln mindestens einen Tag Pause.');
   ziel.append(h);
 }
@@ -1137,7 +1157,7 @@ function uebungsBibliothek(ziel, beiWahl, { ort, gruppe } = {}) {
     liste.replaceChildren();
     const q = e.value.trim().toLowerCase();
     const treffer = App.uebungen.uebungen.filter((u) =>
-      (aktGruppe === 'alle' || u.gruppe === aktGruppe) &&
+      (aktGruppe === 'alle' || inGruppe(u, aktGruppe)) &&
       (!ort || u.orte.includes(ort)) &&
       (!q || [u.name, u.gruppe, u.geraet || ''].some((t) => t.toLowerCase().includes(q))));
     if (!treffer.length) { liste.append(leerzustand('Nichts gefunden', 'Versuche einen anderen Suchbegriff.')); return; }
@@ -1145,7 +1165,7 @@ function uebungsBibliothek(ziel, beiWahl, { ort, gruppe } = {}) {
     treffer.forEach((u) => {
       const z = el('button', 'zeile');
       z.type = 'button';
-      z.append(el('div', 'zeile__ikon', u.gruppe.slice(0, 2)));
+      z.append(uebungMini(u));
       const text = el('div', 'zeile__text');
       text.append(el('div', 'zeile__titel', u.name),
                   el('div', 'zeile__meta', [u.gruppe, u.geraet, u.orte.map((o) => o === 'studio' ? 'Studio' : 'Zuhause').join(' & ')].filter(Boolean).join(' · ')));
@@ -1199,7 +1219,7 @@ function uebungBlatt(id) {
     marken.append(el('span', 'marke marke--akzent', u.gruppe));
     if (u.geraet) marken.append(el('span', 'marke', u.geraet));
     u.orte.forEach((o) => marken.append(el('span', 'marke', o === 'studio' ? 'Studio' : 'Zuhause')));
-    inhalt.append(marken, uebungVideo(u));
+    inhalt.append(marken, uebungBilder(u), uebungVideo(u));
     inhalt.append(abschnitt('Ausführung'));
     u.schritte.forEach((s, i) => {
       const z = el('div', 'schritt');
