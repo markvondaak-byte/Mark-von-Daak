@@ -590,3 +590,71 @@ function updateHinweisZeigen() {
   k.onclick = () => location.reload();
   document.body.append(k);
 }
+
+/* --- Übungsbilder ------------------------------------------------------- */
+// Fotos liegen unter bilder/uebungen/<id>-1.jpg (Start) und -2.jpg (Ende);
+// `bilder` in uebungen.json sagt, wie viele es gibt.
+function uebungsbildPfad(u, nr = 1) {
+  const basis = location.pathname.includes('/coach/') ? '../' : '';
+  return `${basis}bilder/uebungen/${u.id}-${nr}.jpg`;
+}
+
+/** Kleines Vorschaubild für Listen; ohne Bild das Kürzel der Gruppe. */
+function uebungMini(u, klasse = 'zeile__ikon') {
+  const box = el('div', `${klasse} uebung-mini`);
+  if (!u.bilder) { box.textContent = u.gruppe.slice(0, 2); box.classList.remove('uebung-mini'); return box; }
+  const img = el('img');
+  img.src = uebungsbildPfad(u, u.bilder > 1 ? 2 : 1);
+  img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+  img.onerror = () => { img.remove(); box.classList.remove('uebung-mini'); box.textContent = u.gruppe.slice(0, 2); };
+  box.append(img);
+  return box;
+}
+
+/** Große Bilder für die Übungsansicht: Start und Ende nebeneinander. */
+function uebungBilder(u) {
+  if (!u.bilder) return document.createTextNode('');
+  const box = el('div', `uebung-bilder uebung-bilder--${u.bilder}`);
+  for (let nr = 1; nr <= u.bilder; nr++) {
+    const fig = el('figure');
+    const img = el('img');
+    img.src = uebungsbildPfad(u, nr);
+    img.alt = `${u.name}${u.bilder > 1 ? (nr === 1 ? ' – Startposition' : ' – Endposition') : ''}`;
+    img.loading = 'lazy'; img.decoding = 'async';
+    img.onerror = () => fig.remove();
+    fig.append(img);
+    if (u.bilder > 1) fig.append(el('figcaption', null, nr === 1 ? 'Start' : 'Ende'));
+    box.append(fig);
+  }
+  return box;
+}
+
+/** Gehört eine Übung zu einer Gruppe? Manche stehen in zwei (z. B. Kindhaltung auch unter Yoga). */
+function inGruppe(u, gruppe) {
+  return u.gruppe === gruppe || (u.auch || []).includes(gruppe);
+}
+
+/* --- Fertige Einheiten: Yoga und Hyrox ---------------------------------- */
+// [Übung, Sätze, Wiederholungen/Sekunden/Minuten, Pause in Sekunden]
+const EINHEIT_VORLAGEN = {
+  yoga: ['Yoga-Flow', 'Rund 40 Minuten: Sonnengruß, Stehhaltungen, Dehnung und Entspannung', [
+    ['sonnengruss', 1, '5', 0], ['krieger-1', 2, '30', 15], ['krieger-2', 2, '30', 15],
+    ['dreieck', 2, '30', 15], ['baum', 2, '30', 15], ['herabschauender-hund', 2, '45', 15],
+    ['taube', 2, '45', 15], ['schulterbruecke', 2, '30', 15], ['liegende-drehung', 2, '45', 15],
+    ['entspannung', 1, '5', 0]]],
+  hyrox: ['Hyrox-Training', 'Alle acht Stationen in Wettkampf-Reihenfolge, dazu Laufen', [
+    ['hyrox-lauf', 1, '8', 0], ['skierg', 1, '4', 60], ['sled-push', 3, '30', 90],
+    ['sled-pull', 3, '30', 90], ['burpee-weitsprung', 3, '10', 90], ['rudergeraet', 1, '4', 60],
+    ['farmers-walk', 3, '45', 90], ['sandbag-lunges', 3, '20', 90], ['wall-balls', 3, '15', 90],
+    ['hyrox-lauf', 1, '8', 0]]]
+};
+
+/** Baut aus einer Vorlage einen Plantag. `finden(id)` liefert die Übung. */
+function einheitAusVorlage(schluessel, finden, rir = '2–3') {
+  const [name, , liste] = EINHEIT_VORLAGEN[schluessel];
+  const uebungen = liste.filter(([id]) => finden(id)).map(([id, saetze, wdh, pause]) => {
+    const u = finden(id);
+    return { uid: id, saetze, wdh, pause, notiz: '', ...(!u.ausdauer && !u.zeit ? { rir } : {}) };
+  });
+  return { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, uebungen };
+}

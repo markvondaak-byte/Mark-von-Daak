@@ -675,7 +675,7 @@ function uebungAuswahl(beiWahl) {
   sel.append(new Option('+ Übung hinzufügen …', ''));
   Coach.gruppen.forEach((g) => {
     const og = el('optgroup'); og.label = g;
-    Coach.liste.filter((u) => u.gruppe === g).forEach((u) => og.append(new Option(u.name, u.id)));
+    Coach.liste.filter((u) => inGruppe(u, g)).forEach((u) => og.append(new Option(u.name, u.id)));
     sel.append(og);
   });
   sel.onchange = () => { if (sel.value) beiWahl(sel.value); sel.value = ''; };
@@ -763,6 +763,15 @@ function antwortBlatt(eintrag) {
         });
         planBox.append(uebungAuswahl((id) => { tag.uebungen.push(planUebungNeu(id)); planZeichnen(); }));
       });
+      // Fertige Einheiten als neuen Plantag anhängen
+      const reihe = el('div', 'reihe'); reihe.style.marginTop = '12px';
+      Object.entries(EINHEIT_VORLAGEN).forEach(([schluessel, [name]]) => {
+        reihe.append(knopf(`+ ${name}`, 'knopf--zweit knopf--klein', () => {
+          plan.tage.push(einheitAusVorlage(schluessel, (id) => Coach.liste.find((x) => x.id === id)));
+          planZeichnen();
+        }));
+      });
+      planBox.append(reihe);
     };
     planZeichnen();
     kp.append(planBox);
