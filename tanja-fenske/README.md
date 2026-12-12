@@ -1,4 +1,8 @@
-# Website Tresologie – Tanja Fenske, Lifecoaching für Körper, Geist und Seele
+# Website „Unlimited You by Tanja Fenske“ – Lifecoaching für Körper, Geist und Seele
+
+Marke: **Unlimited You by Tanja Fenske**. Ansatz: **Tresologie** (drei Ebenen, liegende Acht).
+Logo-Dateien und Generator: `marke/logo_bauen.py` → `marke/unlimited-you-*.svg/png`.
+Vor dem Start: Markenrecherche „Unlimited You“ (DPMA/EUIPO, Klassen 41/44), Domain und Instagram-Name prüfen.
 
 Eigenständige, statische Website (reines HTML/CSS, kein Build nötig).
 Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
