@@ -222,6 +222,16 @@
   .wert span { font-size: .92rem; color: var(--ink-soft); }
 
   /* ---------- Wichtig ---------- */
+  .arbeitsweise { background: var(--sand); }
+  .arbeit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .arbeit { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px; }
+  .arbeit-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--forest); color: var(--gold); font-size: 1.6rem; line-height: 1; margin-bottom: 24px; }
+  .arbeit h3 { margin-bottom: 12px; }
+  .arbeit p { color: var(--ink-soft); font-size: .98rem; }
+  .resonanz { margin-top: 32px; background: var(--forest); color: var(--on-dark); border-radius: var(--radius); padding: 40px 44px; display: grid; grid-template-columns: auto 1fr; gap: 12px 40px; align-items: center; }
+  .resonanz-titel { font-size: .76rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); max-width: 14em; }
+  .resonanz-text { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.4; }
+  .resonanz-text em { color: var(--gold); }
   .wichtig { padding: 0 0 120px; }
   .wichtig-box { display: grid; grid-template-columns: auto 1fr; gap: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 38px 42px; }
   .wichtig-box .icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(94,127,116,.12); color: var(--geist); }
@@ -290,6 +300,8 @@
   @media (max-width: 1020px) {
     .hero-grid, .kennst-grid, .about-grid, .faq-grid, .kontakt-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
     .logo-buehne { max-width: 420px; margin: 0 auto; }
+    .arbeit-grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+    .resonanz { grid-template-columns: minmax(0, 1fr); padding: 32px 28px; }
     .saeulen, .preise { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
     .preis.featured { transform: none; }
     .themen-grid { grid-template-columns: 1fr 1fr; }
@@ -350,6 +362,7 @@
       <a href="#ablauf">Ablauf</a>
       <a href="#angebote">Angebote</a>
       <a href="#ueber-mich">Über mich</a>
+      <a href="#arbeitsweise">Arbeitsweise</a>
       <a href="#fragen">Fragen</a>
       <a class="btn btn-primary" href="#kontakt">Kennenlerngespräch</a>
     </nav>
@@ -583,7 +596,7 @@
         <h2>Hallo, ich bin Tanja.</h2>
         <p class="about-intro">Ich weiß, wie es ist, mit vielen eigenen Themen unterwegs zu sein. Und ich weiß, wie schön es ist, wenn sich etwas löst und man wieder bei sich ankommt.</p>
         <p>Mit 28 habe ich mich auf den Weg der Persönlichkeitsentwicklung gemacht. Ein Wendepunkt war ein sehr intensives Retreat: Dort habe ich erlebt, wie wundervoll es ist, wenn Menschen sich wirklich komplett öffnen. Danach war für mich klar: Ich möchte nicht nur für mich selbst etwas tun, sondern das, was ich erfahren habe, an andere Menschen weitergeben.</p>
-        <p>Dass mich das Begleiten von Menschen erfüllt, habe ich schon im Network Marketing gespürt. Gleichzeitig habe ich gemerkt: Ein Produktkonzept allein reicht nicht für jeden Menschen. Echte Veränderung braucht den Blick auf das Ganze – auf Körper, Geist und Seele. Deshalb mache ich meine Coaching-Ausbildung bei <strong>Greator in Köln</strong>, einer zertifizierten Ausbildungsstätte für Coaching und Lifecoaching – und bin gerade auf dem Weg zu meinem Zertifikat. In meinen Sitzungen arbeite ich unter anderem mit der <strong>liegenden Acht</strong>.</p>
+        <p>Dass mich das Begleiten von Menschen erfüllt, habe ich schon im Network Marketing gespürt. Gleichzeitig habe ich gemerkt: Ein Produktkonzept allein reicht nicht für jeden Menschen. Echte Veränderung braucht den Blick auf das Ganze – auf Körper, Geist und Seele. Deshalb mache ich meine Coaching-Ausbildung bei <strong>Greator in Köln</strong>, einer zertifizierten Ausbildungsstätte für Coaching und Lifecoaching – und bin gerade auf dem Weg zu meinem Zertifikat. In meinen Sitzungen arbeite ich mit der <strong>liegenden Acht</strong>, mit viel <strong>Intuition</strong> – und auch energetisch.</p>
         <p>Was mich antreibt? Dieser magische Moment, wenn jemand wieder ins Tun kommt und sein Leben selbst in die Hand nimmt. Menschen zurück in ihre <strong>Selbstwirksamkeit</strong> zu begleiten, berührt mich jedes Mal aufs Neue – und genau das inspiriert mich in jeder einzelnen Coaching-Sitzung.</p>
         <p>Bei mir darfst du so sein, wie du bist – mit allem, was dich gerade bewegt. Ich begegne dir offen, herzlich und ehrlich, mit Tiefe und auch mit einem Lachen. Coaching ersetzt keine Therapie; wenn ein anderes Angebot besser zu dir passt, sage ich dir das offen.</p>
         <p class="sign">– Tanja</p>
@@ -602,6 +615,38 @@
     </div>
   </section>
 
+  <!-- Arbeitsweise -->
+  <section class="section arbeitsweise" id="arbeitsweise">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">So arbeite ich</p>
+        <h2>Methode, Intuition – und <em>ein&nbsp;Raum</em>, in dem du ankommen darfst.</h2>
+        <p class="lead">Eine gute Methode gibt Halt. Was eine Sitzung aber wirklich trägt, ist das, was zwischen zwei Menschen entsteht. Darum verbinde ich beides.</p>
+      </div>
+      <div class="arbeit-grid">
+        <article class="arbeit reveal">
+          <span class="arbeit-icon">∞</span>
+          <h3>Die liegende Acht</h3>
+          <p>Eine Methode, die ich in meiner Ausbildung bei Greator lerne. Die Acht steht für dein Leben: links deine Vergangenheit, rechts deine Zukunft, in der Mitte das Jetzt. Gemeinsam schauen wir, wo ein Thema eigentlich seinen Ursprung hat. Was sich dort löst, macht den Weg frei für das, was du dir wünschst.</p>
+        </article>
+        <article class="arbeit reveal">
+          <span class="arbeit-icon"><svg width="24" height="24"><use href="#i-herz"/></svg></span>
+          <h3>Intuition &amp; gehaltener Raum</h3>
+          <p>Im Coaching ist Intuition für mich ganz, ganz wichtig. Ich spüre sehr genau, was du gerade brauchst – manchmal eine Frage, manchmal Stille. Und ich halte den Raum für dich: einen sicheren Ort, an dem du dich öffnen darfst, gerade auch dann, wenn alles noch neu für dich ist.</p>
+        </article>
+        <article class="arbeit reveal">
+          <span class="arbeit-icon">✦</span>
+          <h3>Energetische Arbeit</h3>
+          <p>Etwas, das in keiner Ausbildung steht, sondern das ich einfach mitbringe: Ich arbeite auch energetisch und nehme sehr fein wahr, was im Raum ist. Das ist ein Bonus, den ich zusätzlich in jede Sitzung einbringe.</p>
+        </article>
+      </div>
+      <div class="resonanz reveal">
+        <p class="resonanz-titel">Was ich nach meinen Sitzungen höre</p>
+        <p class="resonanz-text">Die Rückmeldungen auf meine Coachings sind sehr positiv. Besonders oft höre ich, dass meine <em>Stimme</em> als ruhig und wohltuend empfunden wird – und dass sie hilft, loszulassen und sich zu öffnen.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Wichtig -->
   <section class="wichtig">
     <div class="wrap">
@@ -610,6 +655,7 @@
         <div>
           <h3>Gut zu wissen</h3>
           <p>Coaching ist eine Begleitung für gesunde Menschen, die sich weiterentwickeln möchten. Es ersetzt keine ärztliche, psychotherapeutische oder psychiatrische Behandlung und stellt keine Diagnosen. Wenn ich merke, dass ein anderes Angebot besser zu dir passt, sage ich dir das offen.</p>
+          <p>Das gilt auch für meine energetische Arbeit: Sie ist keine Heilbehandlung, gibt kein Heilversprechen und ersetzt keine Untersuchung oder Behandlung durch Ärztinnen, Ärzte oder Psychotherapeuten. Ihre Wirkung ist wissenschaftlich nicht belegt.</p>
           <p>Bist du in einer akuten Krise? Dann wende dich bitte sofort an die <strong>Telefonseelsorge</strong> unter <a href="tel:08001110111">0800 111 0 111</a> oder <a href="tel:08001110222">0800 111 0 222</a> (kostenlos, rund um die Uhr) oder im Notfall an den Notruf <a href="tel:112">112</a>.</p>
         </div>
       </div>
@@ -648,6 +694,10 @@
         <details>
           <summary>Welche Ausbildung hast du?</summary>
           <div class="antwort">Ich mache meine Coaching-Ausbildung bei Greator in Köln, einer zertifizierten Ausbildungsstätte für Coaching und Lifecoaching, und bin gerade auf dem Weg zu meinem Zertifikat. Was ich dort lerne, fließt direkt in meine Arbeit ein. Dazu kommt meine eigene Erfahrung: Seit meinem 28. Lebensjahr beschäftige ich mich intensiv mit Persönlichkeitsentwicklung – ich kenne den Weg also auch von der anderen Seite.</div>
+        </details>
+        <details>
+          <summary>Was bedeutet „energetisch arbeiten“ bei dir?</summary>
+          <div class="antwort">Neben den Coaching-Methoden achte ich auf das, was zwischen den Worten passiert, und arbeite intuitiv und energetisch. Das ist nicht Teil meiner Ausbildung, sondern etwas, das ich zusätzlich mitbringe. Wichtig: Energiearbeit ist keine Heilbehandlung und ersetzt keine ärztliche oder psychotherapeutische Behandlung.</div>
         </details>
         <details>
           <summary>Was kostet das Coaching?</summary>
