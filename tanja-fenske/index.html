@@ -114,10 +114,10 @@
   .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
   .hero-note svg { width: 16px; height: 16px; color: var(--geist); }
 
-  .logo-buehne { margin: 0 0 0 auto; max-width: 500px; position: relative; }
+  .logo-buehne { margin: 0 0 0 auto; max-width: 560px; position: relative; }
   .logo-buehne::before { content: ""; position: absolute; inset: 8% 8% 14%; border-radius: 50%; background: radial-gradient(circle, rgba(217,162,58,.45), transparent 65%); filter: blur(40px); animation: gluehen 7s ease-in-out infinite; }
   @keyframes gluehen { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-  .logo-buehne img { position: relative; width: 100%; height: auto; border-radius: 50% 50% 28px 28px / 46% 46% 28px 28px; box-shadow: 0 40px 80px -40px rgba(30,43,37,.8); }
+  .logo-buehne img { position: relative; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 40px 80px -40px rgba(30,43,37,.8); }
   .logo-buehne figcaption { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
   .logo-buehne figcaption span { font-family: var(--serif); font-size: 1.05rem; padding: 6px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
   .logo-buehne .k { color: var(--koerper); } .logo-buehne .g { color: var(--geist); } .logo-buehne .s { color: var(--seele); }
@@ -140,6 +140,7 @@
   .kennst-schluss { margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.35; color: var(--forest); }
 
   /* ---------- Drei Säulen ---------- */
+  .ansatz-marke { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 28px; box-shadow: 0 0 0 1px rgba(217,162,58,.4), 0 16px 40px -12px rgba(217,162,58,.7); }
   .saeulen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .saeule { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 34px 36px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
   .saeule:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
@@ -380,8 +381,7 @@
         </div>
       </div>
       <figure class="logo-buehne reveal">
-        <img src="img/tresologie.webp" alt="Tresologie-Logo: drei goldene Spiralen auf einem Stein" width="763" height="731">
-        <figcaption><span class="k">Körper</span><span class="g">Geist</span><span class="s">Seele</span></figcaption>
+        <img src="img/koerper-geist-seele.webp" alt="Tanja Fenske mit Tresologie-Symbol und dem Schriftzug Körper · Geist · Seele" width="1305" height="1206">
       </figure>
     </div>
   </section>
@@ -412,6 +412,7 @@
   <section class="section" id="ansatz">
     <div class="wrap">
       <div class="section-head center reveal">
+        <img class="ansatz-marke" src="img/marke-gross.webp" alt="Tresologie-Symbol: die Triskele" width="120" height="120" loading="lazy">
         <p class="eyebrow">Mein Ansatz</p>
         <h2>Drei Ebenen. <em>Ein</em> Mensch.</h2>
         <p class="lead center"><strong style="color:var(--ink);font-weight:600">Tresologie</strong> kommt von „tres“ – drei. Das Zeichen dafür ist die Triskele: drei Spiralen, die aus einer gemeinsamen Mitte wachsen. Was im Kopf passiert, spürt der Körper. Was der Körper erlebt, prägt die Stimmung. Und was dir wirklich wichtig ist, gibt allem eine Richtung. Darum arbeite ich nicht an einem Symptom, sondern mit dir als Ganzem.</p>

@@ -11,7 +11,8 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 | `danke.html`, `404.html` | Nach dem Formular / Fehlerseite |
 | `recht.css` | Gestaltung der Unterseiten |
 | `fonts/` | Fraunces + Inter, lokal eingebunden (OFL, kein Google Fonts) |
-| `img/tresologie.webp` | Markenlogo Tresologie (Triskele auf Stein), groß im Einstieg |
+| `img/koerper-geist-seele.webp` | Markenbild „Körper · Geist · Seele“ mit Tanja, groß im Einstieg |
+| `img/tresologie.webp`, `img/marke-gross.webp` | Markenlogo Tresologie (Triskele), im Abschnitt Ansatz |
 | `img/marke.webp`, `favicon.png`, `icon-180.png`, `og.jpg` | Ausschnitte des Logos für Kopfzeile, Browser-Tab, Handy-Startbildschirm, Link-Vorschau |
 | `img/tanja-fenske.webp` | Foto von Tanja (Über mich) |
 
