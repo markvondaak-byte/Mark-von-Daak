@@ -1,4 +1,4 @@
-# Website Tanja Fenske – Lifecoaching für Körper, Geist und Seele
+# Website Tresologie – Tanja Fenske, Lifecoaching für Körper, Geist und Seele
 
 Eigenständige, statische Website (reines HTML/CSS, kein Build nötig).
 Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
@@ -11,7 +11,9 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 | `danke.html`, `404.html` | Nach dem Formular / Fehlerseite |
 | `recht.css` | Gestaltung der Unterseiten |
 | `fonts/` | Fraunces + Inter, lokal eingebunden (OFL, kein Google Fonts) |
-| `img/favicon.svg` | Bildmarke (drei Kreise: Körper, Geist, Seele) |
+| `img/tresologie.webp` | Markenlogo Tresologie (Triskele auf Stein), groß im Einstieg |
+| `img/marke.webp`, `favicon.png`, `icon-180.png`, `og.jpg` | Ausschnitte des Logos für Kopfzeile, Browser-Tab, Handy-Startbildschirm, Link-Vorschau |
+| `img/tanja-fenske.webp` | Foto von Tanja (Über mich) |
 
 ## Vor der Veröffentlichung ausfüllen
 
@@ -24,9 +26,12 @@ Suchen nach `[` bzw. `PLATZHALTER` zeigt alle Stellen:
   - Web3Forms-Schlüssel (`WEB3FORMS-SCHLUESSEL-VON-TANJA`) – kostenlos auf
     web3forms.com mit Tanjas E-Mail-Adresse anlegen; Anfragen landen dann
     direkt bei ihr
-  - Porträtfoto als `img/portrait.webp` (Hochformat 4:5, ca. 960 × 1200 px),
-    dann den Kommentar im Abschnitt „Über mich“ befolgen
   - „Über mich“: Absatz mit Werdegang und Ausbildungen
+- **Bildrechte:** Tanja muss die Rechte am Foto (Fotograf) und am Logo haben.
+  Falls das Logo mit einem KI-Bildgenerator erstellt wurde: prüfen, ob die
+  kommerzielle Nutzung im genutzten Tarif erlaubt ist.
+- **Ansatz:** Erklärung „Tresologie = tres, drei; Triskele“ ist ein Vorschlag –
+  von Tanja bestätigen oder durch ihre eigene Deutung ersetzen.
 - **Angebote:** Formate, Dauer und Leistungen sind Vorschläge – an Tanjas
   echtes Angebot anpassen. Preise stehen bewusst nicht auf der Seite.
 - **impressum.html / datenschutz.html:** Anschrift, Kontakt, USt-IdNr. oder
