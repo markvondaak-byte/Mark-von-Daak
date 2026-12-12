@@ -115,7 +115,7 @@
   .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
   .hero-note svg { width: 16px; height: 16px; color: var(--geist); }
 
-  .logo-buehne { margin: 0 0 0 auto; max-width: 560px; position: relative; }
+  .logo-buehne { margin: 0 0 0 auto; max-width: 440px; position: relative; }
   .logo-buehne::before { content: ""; position: absolute; inset: 8% 8% 14%; border-radius: 50%; background: radial-gradient(circle, rgba(217,162,58,.45), transparent 65%); filter: blur(40px); animation: gluehen 7s ease-in-out infinite; }
   @keyframes gluehen { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
   .logo-buehne img { position: relative; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 40px 80px -40px rgba(30,43,37,.8); }
@@ -203,9 +203,9 @@
   .zitat cite { display: block; margin-top: 30px; font-style: normal; font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
 
   /* ---------- Über mich ---------- */
-  .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: center; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
   .about-photo { position: relative; }
-  .about-photo img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: var(--radius); }
+  .about-photo img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 40px 80px -40px rgba(30,43,37,.8); }
   .about-photo::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--gold); border-radius: var(--radius); z-index: -1; }
   .about-copy p { color: var(--ink-soft); margin-top: 18px; font-size: 1.05rem; }
   .about-copy h2 { margin-bottom: 8px; }
@@ -370,7 +370,7 @@
         </div>
       </div>
       <figure class="logo-buehne reveal">
-        <img src="img/koerper-geist-seele.webp" alt="Tanja Fenske mit Tresologie-Symbol und dem Schriftzug Körper · Geist · Seele" width="1305" height="1206">
+        <img src="img/tanja-fenske.webp" alt="Tanja Fenske lacht mit ausgebreiteten Armen am Strand" width="1066" height="1600" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -569,7 +569,7 @@
   <section class="section" id="ueber-mich" style="padding-top:40px">
     <div class="wrap about-grid">
       <div class="about-photo reveal">
-        <img src="img/tanja-fenske.webp" alt="Tanja Fenske lacht mit ausgebreiteten Armen am Strand" width="1066" height="1600" loading="lazy">
+        <img src="img/koerper-geist-seele.webp" alt="Tanja Fenske mit Tresologie-Symbol und dem Schriftzug Körper · Geist · Seele" width="1305" height="1206" loading="lazy">
       </div>
       <div class="about-copy reveal">
         <p class="eyebrow">Über mich</p>
