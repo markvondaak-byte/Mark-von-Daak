@@ -24,7 +24,6 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 Suchen nach `[` bzw. `PLATZHALTER` zeigt alle Stellen:
 
 - **index.html**
-  - Ort (`[ORT]`, zweimal)
   - Web3Forms-Schlüssel (`WEB3FORMS-SCHLUESSEL-VON-TANJA`) – kostenlos auf
     web3forms.com mit Tanjas E-Mail-Adresse anlegen; Anfragen landen dann
     direkt bei ihr
