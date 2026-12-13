@@ -24,9 +24,6 @@ Unabhängig von den übrigen Seiten in diesem Repository und **nicht** Teil von
 Suchen nach `[` bzw. `PLATZHALTER` zeigt alle Stellen:
 
 - **index.html**
-  - Web3Forms-Schlüssel (`WEB3FORMS-SCHLUESSEL-VON-TANJA`) – kostenlos auf
-    web3forms.com mit Tanjas E-Mail-Adresse anlegen; Anfragen landen dann
-    direkt bei ihr
   - „Über mich“: Absatz mit Werdegang und Ausbildungen
 - **Bildrechte:** Tanja muss die Rechte am Foto (Fotograf) und am Markenbild
   „Körper · Geist · Seele“ haben (bei KI-Bildern: kommerzielle Nutzung im
@@ -60,3 +57,5 @@ http://localhost:8000.
   `X-Robots-Tag` in `netlify.toml`, `Disallow: /` in `robots.txt`.
 - Eigene Domain: Tanja registriert sie auf ihren Namen; dann in Netlify unter
   Domain management verbinden.
+
+- Kontaktformular: Web3Forms, Schlüssel auf tanjafenske@hotmail.de angelegt (steht in `index.html`, ist öffentlich unbedenklich).
