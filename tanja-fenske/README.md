@@ -46,3 +46,17 @@ Ordner einfach bei einem statischen Hoster hochladen, z. B. bei Netlify per
 Drag & Drop als **eigenes** Projekt (nicht das Projekt von markvondaak-coaching.de).
 Lokal ansehen: `python3 -m http.server` in diesem Ordner, dann
 http://localhost:8000.
+
+
+## Hosting (Netlify)
+
+- Projekt `unlimited-you-tanjafenske` im Netlify-Team `markvondaak-byte` (Konto von Mark),
+  Adresse <https://unlimited-you-tanjafenske.netlify.app>. Per Upload veröffentlicht,
+  nicht mit GitHub verbunden: nach Änderungen neu hochladen (nur die Website-Dateien,
+  ohne `marke/`, `out/`, `README.md`).
+- Besucher-Schutz (Team-Login) ist ausgeschaltet, die Seite ist öffentlich.
+- **Bis zum Start für Suchmaschinen gesperrt** – zum Start entfernen:
+  `<meta name="robots" content="noindex, nofollow">` in `index.html`,
+  `X-Robots-Tag` in `netlify.toml`, `Disallow: /` in `robots.txt`.
+- Eigene Domain: Tanja registriert sie auf ihren Namen; dann in Netlify unter
+  Domain management verbinden.

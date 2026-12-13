@@ -1,2 +1,4 @@
+# Bis zum offiziellen Start für Suchmaschinen gesperrt.
+# Zum Start ersetzen durch:  User-agent: *  /  Allow: /
 User-agent: *
-Allow: /
+Disallow: /
