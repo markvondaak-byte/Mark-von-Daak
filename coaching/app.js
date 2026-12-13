@@ -1894,25 +1894,76 @@ function lebensmittelSuche(ziel, fertig) {
       liste.append(abschnitt('Alle Lebensmittel'));
     }
     const alle = [...Object.values(D().gescannt), ...App.lebensmittel.lebensmittel];
-    const treffer = alle.filter((l) => !q || l.name.toLowerCase().includes(q) || l.kat.toLowerCase().includes(q));
-    if (!treffer.length) {
-      liste.append(leerzustand('Nicht in der Liste', 'Nutze „Schnell", um Kalorien und Makros direkt einzutragen — z. B. von der Verpackung.'));
-      return;
-    }
-    const k = karte(null);
-    treffer.forEach((l) => {
+    const treffer = q ? lebensmittelFinden(alle, q) : alle;
+    const zeile = (l, beiWahl) => {
       const r = el('button', 'zeile'); r.type = 'button';
       const t = el('div', 'zeile__text');
-      t.append(el('div', 'zeile__titel', l.name), el('div', 'zeile__meta', `${l.barcode ? 'Gescannt · ' : ''}100 g · E ${zahl(l.e, 1)} · KH ${zahl(l.kh, 1)} · F ${zahl(l.f, 1)}`));
+      t.append(el('div', 'zeile__titel', l.name), el('div', 'zeile__meta', `${l.barcode ? 'Open Food Facts · ' : ''}100 g · E ${zahl(l.e, 1)} · KH ${zahl(l.kh, 1)} · F ${zahl(l.f, 1)}`));
       r.append(t, el('div', 'zeile__rechts', `${zahl(l.kcal)} kcal`));
-      r.onclick = () => mengeWaehlen(l, fertig);
-      k.append(r);
-    });
-    liste.append(k);
+      r.onclick = () => (beiWahl || mengeWaehlen)(l, fertig);
+      return r;
+    };
+    if (!treffer.length) {
+      liste.append(leerzustand('Nicht in der Liste', 'Such unten online nach einem Markenprodukt, scanne den Barcode oder nutze „Schnell“, um Kalorien und Makros von der Verpackung einzutragen.'));
+    } else {
+      const k = karte(null);
+      treffer.slice(0, 150).forEach((l) => k.append(zeile(l)));
+      liste.append(k);
+      if (treffer.length > 150) liste.append(el('p', 'fusstext', `${treffer.length - 150} weitere Treffer — tipp weiter, um die Suche einzugrenzen.`));
+    }
+    // Online-Suche in Open Food Facts (Markenprodukte), nur auf Knopfdruck
+    if (q.length >= 3) {
+      const online = el('div');
+      const los = knopf(`„${e.value.trim()}“ online suchen`, 'knopf--zweit', async () => {
+        los.disabled = true;
+        online.replaceChildren(el('p', 'leise mitte', 'Suche in Open Food Facts …'));
+        try {
+          const funde = await produkteSuchen(e.value.trim());
+          online.replaceChildren();
+          if (!funde.length) {
+            online.append(el('p', 'leise mitte', 'Online nichts mit Nährwerten gefunden. Scanne den Barcode oder trag die Werte über „Schnell“ ein.'));
+            return;
+          }
+          online.append(abschnitt('Online gefunden (Open Food Facts)'));
+          const k = karte(null);
+          funde.forEach((l) => k.append(zeile(l, (wahl) => {
+            D().gescannt[wahl.barcode] = wahl;
+            Speicher.sichern();
+            mengeWaehlen(wahl, fertig);
+          })));
+          online.append(k, el('p', 'fusstext', 'Werte aus einer freien, von Nutzern gepflegten Datenbank — bitte mit der Verpackung abgleichen. Gewählte Produkte findest du danach auch offline in der Suche.'));
+        } catch (err) {
+          online.replaceChildren(el('p', 'leise mitte', navigator.onLine === false
+            ? 'Keine Internetverbindung — die Online-Suche braucht das Netz.'
+            : 'Online-Suche gerade nicht erreichbar. Bitte gleich noch einmal versuchen.'));
+        } finally { los.disabled = false; }
+      }, 'suche');
+      los.style.marginTop = '12px';
+      liste.append(los, online);
+    }
   };
   e.oninput = zeichnen;
   ziel.append(suche, scan, liste);
   zeichnen();
+}
+
+// Suche: Groß/klein, Umlaute (ae/ä, ss/ß) und Satzzeichen egal; jedes Wort
+// muss vorkommen. Treffer am Namensanfang stehen oben, dann am Wortanfang.
+function suchNorm(t) {
+  return t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9%]+/g, ' ').trim();
+}
+function lebensmittelFinden(alle, q) {
+  const woerter = suchNorm(q).split(' ').filter(Boolean);
+  if (!woerter.length) return alle;
+  const erstes = woerter[0];
+  return alle.map((l, i) => {
+    const n = suchNorm(l.name);
+    const voll = `${n} ${suchNorm(l.kat)}`;
+    if (!woerter.every((w) => voll.includes(w))) return null;
+    const rang = n.startsWith(erstes) ? 0 : (` ${n}`).includes(` ${erstes}`) ? 1 : n.includes(erstes) ? 2 : 3;
+    return { l, rang, i };
+  }).filter(Boolean).sort((a, b) => a.rang - b.rang || a.l.name.length - b.l.name.length || a.i - b.i).map((x) => x.l);
 }
 
 /* --- Barcode-Scanner ---------------------------------------------------- */
@@ -1966,6 +2017,40 @@ async function barcodeLeser() {
   };
 }
 
+function offLebensmittel(p, code) {
+  const n = p.nutriments;
+  const runden = (x) => Math.round((Number(x) || 0) * 10) / 10;
+  const marken = Array.isArray(p.brands) ? p.brands.join(',') : (p.brands || '');
+  const marke = marken.split(',')[0].trim().replace(/^[a-z]{2}:/, '').replace(/-/g, ' ')
+    .replace(/(^|\s)\S/g, (b) => b.toUpperCase());
+  const name = (p.product_name_de || p.product_name || `Produkt ${code}`).trim();
+  return {
+    name: marke && !name.toLowerCase().includes(marke.toLowerCase()) ? `${name} (${marke})` : name,
+    kat: 'Gescannt', barcode: code,
+    kcal: Math.round(Number(n['energy-kcal_100g'])), e: runden(n.proteins_100g),
+    kh: runden(n.carbohydrates_100g), f: runden(n.fat_100g),
+    portion: Math.round(Number(p.serving_quantity)) || 100
+  };
+}
+
+const OFF_SUCHE = 'https://search.openfoodfacts.org/search';
+async function produkteSuchen(text) {
+  const steuerung = new AbortController();
+  const frist = setTimeout(() => steuerung.abort(), 12000);
+  try {
+    const felder = 'code,product_name,product_name_de,brands,nutriments,serving_quantity';
+    const r = await fetch(`${OFF_SUCHE}?q=${encodeURIComponent(text)}&langs=de&page_size=25&fields=${felder}`, { signal: steuerung.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const gesehen = new Set();
+    return (j.hits || []).filter((p) => p.code && p.nutriments && p.nutriments['energy-kcal_100g'] != null &&
+        (p.product_name_de || p.product_name) && !gesehen.has(p.code) && gesehen.add(p.code))
+      .map((p) => D().gescannt[p.code] || offLebensmittel(p, p.code));
+  } finally {
+    clearTimeout(frist);
+  }
+}
+
 async function produktAbrufen(code) {
   if (D().gescannt[code]) return D().gescannt[code];
   const steuerung = new AbortController();
@@ -1978,16 +2063,7 @@ async function produktAbrufen(code) {
     const p = j && j.status === 1 && j.product;
     const n = p && p.nutriments;
     if (!n || n['energy-kcal_100g'] == null) return null;
-    const runden = (x) => Math.round((Number(x) || 0) * 10) / 10;
-    const marke = (p.brands || '').split(',')[0].trim();
-    const name = (p.product_name_de || p.product_name || `Produkt ${code}`).trim();
-    const l = {
-      name: marke && !name.toLowerCase().includes(marke.toLowerCase()) ? `${name} (${marke})` : name,
-      kat: 'Gescannt', barcode: code,
-      kcal: Math.round(Number(n['energy-kcal_100g'])), e: runden(n.proteins_100g),
-      kh: runden(n.carbohydrates_100g), f: runden(n.fat_100g),
-      portion: Math.round(Number(p.serving_quantity)) || 100
-    };
+    const l = offLebensmittel(p, code);
     D().gescannt[code] = l;
     Speicher.sichern();
     return l;
