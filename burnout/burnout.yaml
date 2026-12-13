@@ -1,0 +1,42 @@
+# Metadaten — Ich funktioniere nur noch.
+# Eigenständiger Titel, kein Band einer Reihe. Vorlage: narzisst/.
+# Wird von burnout/build/build_burnout.py, build_cover.py, build_epub.py und
+# build_video.py gelesen.
+
+titel: "Ich funktioniere nur noch"
+untertitel: "Burnout erkennen, verstehen und den Weg zurück finden"
+autor: "Mark von Daak"
+sprache: de
+version: "1.0"
+jahr: 2026
+
+slug: ich-funktioniere-nur-noch
+
+# Gleicher Satzspiegel wie „Der Narzisst in meinem Bett" — 6 × 9 Zoll.
+seitenformat:
+  breite_mm: 152.4      # 6 Zoll
+  hoehe_mm: 228.6       # 9 Zoll
+  rand_innen_mm: 20.0
+  rand_aussen_mm: 16.0
+  rand_oben_mm: 18.0
+  rand_unten_mm: 18.0
+
+# ISBN — vergibt KDP beim Anlegen (Taschenbuch und Hardcover je eine).
+# Eintragen und Innenteil neu bauen; leer bleibt die Zeile im Impressum weg.
+isbn:
+  taschenbuch: ""
+  hardcover: ""
+
+impressum:
+  name: "Mark von Daak"
+  strasse: "Rabenbergstraße 16"
+  ort: "38444 Wolfsburg"
+  land: "Deutschland"
+  email: "markvondaak@icloud.com"
+  ustid: "DE319920422"
+
+# Satz der Vorderseite. Drei Titelzeilen, die letzte in der Akzentfarbe.
+cover:
+  titelzeilen: ["Ich", "funktioniere", "nur noch"]
+  untertitelzeilen: ["Burnout erkennen, verstehen",
+                     "und den Weg zurück finden"]

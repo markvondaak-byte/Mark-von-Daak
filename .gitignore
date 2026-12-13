@@ -17,6 +17,7 @@ dist/
 *.tar.gz
 narzisst/out/
 dopamin/out/
+burnout/out/
 
 # Instagram-Vorlage: Arbeitskopien von Fotos, Schriften und Logo
 marke/instagram/_vorlage/*.jpg
