@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
-"""Baut die KDP-Umschläge (Taschenbuch und Hardcover) für „Der Narzisst in
-meinem Bett".
+"""Baut die KDP-Umschläge (Taschenbuch und Hardcover) für „Ich funktioniere
+nur noch".
 
     python3 burnout/build/build_cover.py
 
 Der Innenteil muss vorher gebaut sein — die Rückenbreite ergibt sich aus der
 Seitenzahl. Anschnitt, Rückenformel, Hardcover-Maße und Barcodefeld kommen aus
 buch/build/build_cover.py, die Bild- und Textwerkzeuge aus
-kopf/build/build_cover.py. Gesetzt wird wie dort direkt als Rasterbild bei
-300 dpi und als einzelnes Bild in ein PDF exakter Größe gelegt: keine
-Schriften, keine Transparenz, keine Ebenen.
+kopf/build/build_cover.py. Gesetzt wird direkt als Rasterbild bei 300 dpi und
+als einzelnes Bild in ein PDF exakter Größe gelegt: keine Schriften, keine
+Transparenz, keine Ebenen.
 
-Motiv: das Foto unter burnout/cover/titelbild.png — ein dunkles
-Schlafzimmer um 3:33 Uhr, eine Person allein unter der Decke. Ohne Foto
-zeichnet das Skript einen gesprungenen Spiegel mit Krone.
-
-Das Foto ist mit Higgsfield erzeugt; das Wasserzeichen unten rechts ist aus
-der Vorlage herausgeschnitten (der Streifen war fast schwarz, vom Motiv fehlt
-nichts). Die Vorlage hat 896 × 1110 px und wird beim Bauen hochgerechnet.
+Motiv: eine heruntergebrannte Kerze auf einem Messingteller mit kleiner
+Flamme — ausgebrannt, aber nicht erloschen. Gezeichnet mit Pillow. Liegt
+unter burnout/cover/titelbild.png ein Foto (etwa aus Higgsfield), trägt
+stattdessen das Foto die Vorderseite.
 """
 
 import importlib.util
@@ -56,28 +53,33 @@ zentriert, passend, umbrechen, ebene = (K.zentriert, K.passend, K.umbrechen,
                                         K.ebene)
 
 FARBE = {
-    "grund_oben": (30, 14, 32),
-    "grund_unten": (58, 24, 50),
-    "text": (247, 238, 232),
-    "text_leise": (214, 192, 204),
-    "akzent": (240, 168, 150),
-    "gold_hell": (246, 214, 150),
-    "gold": (212, 164, 88),
-    "gold_tief": (138, 92, 40),
-    "glas_oben": (92, 70, 104),
-    "glas_unten": (26, 18, 38),
-    "linie": (110, 66, 104),
+    "grund_oben": (18, 22, 36),
+    "grund_unten": (40, 26, 30),
+    "text": (247, 240, 230),
+    "text_leise": (204, 198, 206),
+    "akzent": (244, 152, 74),
+    "linie": (92, 74, 84),
+    "licht": (120, 64, 30),
+    "flamme": (250, 164, 60),
+    "flamme_kern": (255, 244, 214),
+    "messing_hell": (214, 172, 104),
+    "messing": (150, 108, 52),
+    "messing_tief": (74, 50, 26),
+    "wachs_hell": (246, 236, 216),
+    "wachs_tief": (150, 128, 110),
+    "wachs_oben": (226, 206, 176),
+    "wachs_mulde": (250, 222, 170),
 }
 
 HINWEIS = ("Kein medizinischer oder psychotherapeutischer Ratgeber und kein "
-           "Ersatz für Beratung oder Therapie. Bei Gewalt: Notruf 110 · "
-           "Hilfetelefon 116 016.")
+           "Ersatz für ärztliche Untersuchung oder Therapie. In der Krise: "
+           "Telefonseelsorge 0800 111 0 111 · Notruf 112.")
 
 # Deckungsgleich mit der Kurzbiografie in kdp-metadaten.md.
 AUTOR_KURZ = ("Mark von Daak lebt in Wolfsburg und schreibt Ratgeber über die "
               "Themen, an denen Menschen im Alltag scheitern. Er ist kein "
-              "Psychologe — dieses Buch übersetzt Forschung und "
-              "Beratungspraxis in klare Worte.")
+              "Arzt und kein Psychologe — dieses Buch übersetzt Forschung "
+              "und Praxis in klare Worte.")
 
 
 # Farben, wenn das Foto den Umschlag trägt: kühles Blaugrau statt Aubergine,
@@ -141,146 +143,146 @@ def abdunkeln(bild, x0, y0, b, h, grund):
 
 
 # --- Motiv -------------------------------------------------------------------
-def oval_maske(groesse, kasten):
-    m = Image.new("L", groesse, 0)
-    ImageDraw.Draw(m).ellipse(kasten, fill=255)
-    return m
+def quer_verlauf(groesse, links, rechts, hell, tief, licht_bei):
+    """Waagerechter Verlauf wie bei einem Zylinder: am hellsten bei
+    licht_bei (0 = links, 1 = rechts), zu den Rändern dunkler."""
+    breite = max(1, round(rechts - links))
+    zeile = Image.new("RGB", (breite, 1))
+    for x in range(breite):
+        t = x / breite
+        f = max(0.0, 1 - abs(t - licht_bei) * 1.35)
+        zeile.putpixel((x, 0), tuple(round(d + (w - d) * f)
+                                     for w, d in zip(hell, tief)))
+    bild = Image.new("RGB", groesse, tief)
+    bild.paste(zeile.resize((breite, groesse[1])), (round(links), 0))
+    return bild
 
 
-def riss(zeichnen, start, winkel, laenge, staerke, tiefe, zufall):
-    """Ein gezackter Sprung, der sich verzweigt — fest verteilt, damit jeder
-    Lauf dasselbe Bild ergibt."""
-    x, y = start
-    punkte = [(x, y)]
-    schritte = 7
-    for i in range(schritte):
-        abweichung = math.radians(((zufall * 37 + i * 53) % 41) - 20)
-        w = winkel + abweichung
-        s = laenge / schritte * (0.7 + ((zufall + i * 17) % 10) / 16)
-        x, y = x + s * math.cos(w), y + s * math.sin(w)
-        punkte.append((x, y))
-        if tiefe > 0 and i in (2, 4):
-            seite = 1 if (zufall + i) % 2 else -1
-            riss(zeichnen, (x, y), w + seite * math.radians(38),
-                 laenge * 0.42, max(1, staerke * 0.6), tiefe - 1,
-                 zufall * 3 + i)
-    zeichnen.line(punkte, fill=255, width=max(1, round(staerke)),
-                  joint="curve")
-
-
-def spiegel_zeichnen(breite):
-    """Ovaler Spiegel mit Goldrahmen, Krone und Sprung, als RGBA-Bild."""
+def kerze_zeichnen(breite):
+    """Heruntergebrannte Kerze auf einem Messingteller, mit kleiner Flamme —
+    ausgebrannt, aber noch nicht erloschen. Als RGBA-Bild."""
     b = breite * SS
-    rx, ry = b * 0.40, b * 0.50
-    rahmen = b * 0.055
-    h = round(2 * ry + rahmen * 2 + b * 0.26)
-    mx, my = b / 2, h - ry - rahmen - b * 0.02
+    h = round(b * 0.84)
     bild = ebene((round(b), h))
     groesse = bild.size
+    mx = b / 2
 
-    aussen = (mx - rx - rahmen, my - ry - rahmen, mx + rx + rahmen,
-              my + ry + rahmen)
-    innen = (mx - rx, my - ry, mx + rx, my + ry)
-
-    # Goldrahmen: Verlauf von links oben hell nach rechts unten tief
-    gold = verlauf(groesse[0], groesse[1], FARBE["gold_hell"],
-                   FARBE["gold_tief"]).rotate(-25, resample=Image.BICUBIC,
-                                              fillcolor=FARBE["gold_tief"],
-                                              expand=False)
-    ring = ImageChops.subtract(oval_maske(groesse, aussen),
-                               oval_maske(groesse, innen))
-    bild.paste(gold, (0, 0), ring)
-    # feine Kehlung im Rahmen
+    # Teller: flache Ellipse mit Rand, Messing im Verlauf
+    ty, tb, th = h * 0.84, b * 0.92, b * 0.15
+    teller = (mx - tb / 2, ty - th / 2, mx + tb / 2, ty + th / 2)
+    m = Image.new("L", groesse, 0)
+    ImageDraw.Draw(m).ellipse((teller[0], teller[1] + th * 0.22, teller[2],
+                               teller[3] + th * 0.22), fill=255)
+    bild.paste(FARBE["messing_tief"], (0, 0), m)
+    m = Image.new("L", groesse, 0)
+    ImageDraw.Draw(m).ellipse(teller, fill=255)
+    bild.paste(quer_verlauf(groesse, teller[0], teller[2],
+                            FARBE["messing_hell"], FARBE["messing"], 0.35),
+               (0, 0), m)
     z = ImageDraw.Draw(bild)
-    k = rahmen * 0.45
-    z.ellipse((aussen[0] + k, aussen[1] + k, aussen[2] - k, aussen[3] - k),
-              outline=FARBE["gold_tief"] + (255,), width=round(b * 0.004))
-    z.ellipse((aussen[0] + 3, aussen[1] + 3, aussen[2] - 3, aussen[3] - 3),
-              outline=FARBE["gold_hell"] + (255,), width=round(b * 0.003))
-    # Perlen auf dem Rahmen
-    for i in range(36):
-        w = 2 * math.pi * i / 36
-        px = mx + (rx + rahmen * 0.5) * math.cos(w)
-        py = my + (ry + rahmen * 0.5) * math.sin(w)
-        r = b * 0.0075
-        z.ellipse((px - r, py - r, px + r, py + r),
-                  fill=FARBE["gold_hell"] + (255,))
+    k = th * 0.16
+    z.ellipse((teller[0] + k * 2, teller[1] + k, teller[2] - k * 2,
+               teller[3] - k), outline=FARBE["messing_tief"] + (255,),
+              width=round(b * 0.004))
 
-    # Glas
-    glas = verlauf(groesse[0], groesse[1], FARBE["glas_oben"],
-                   FARBE["glas_unten"])
-    glasmaske = oval_maske(groesse, innen)
-    bild.paste(glas, (0, 0), glasmaske)
-    # schräger Glanz
-    glanz = Image.new("L", groesse, 0)
-    gz = ImageDraw.Draw(glanz)
-    for versatz, deckung, dicke in ((-0.18, 70, 0.10), (0.02, 40, 0.05)):
-        x0 = mx + rx * versatz
-        gz.polygon([(x0 - rx * 0.5, my + ry), (x0 - rx * 0.5 + rx * dicke,
-                                                my + ry),
-                    (x0 + rx * 0.6 + rx * dicke, my - ry),
-                    (x0 + rx * 0.6, my - ry)], fill=deckung)
-    glanz = ImageChops.multiply(glanz.filter(ImageFilter.GaussianBlur(b * 0.01)),
-                                glasmaske)
-    bild.paste(Image.new("RGB", groesse, (255, 236, 244)), (0, 0), glanz)
+    # Kerzenstumpf: kurzer Zylinder, links heller als rechts
+    kb, kh = b * 0.40, b * 0.22
+    unten = ty - th * 0.05
+    oben = unten - kh
+    links, rechts = mx - kb / 2, mx + kb / 2
+    deckel = kb * 0.22
+    # Wachspfütze auf dem Teller
+    z.ellipse((links - kb * 0.16, unten - deckel * 0.55, rechts + kb * 0.10,
+               unten + deckel * 0.75), fill=FARBE["wachs_oben"] + (255,))
+    z.ellipse((links - kb * 0.10, unten - deckel * 0.45, rechts + kb * 0.04,
+               unten + deckel * 0.55), fill=FARBE["wachs_hell"] + (255,))
+    wachs = quer_verlauf(groesse, links, rechts, FARBE["wachs_hell"],
+                         FARBE["wachs_tief"], 0.30)
+    m = Image.new("L", groesse, 0)
+    zm = ImageDraw.Draw(m)
+    zm.rectangle((links, oben, rechts, unten), fill=255)
+    zm.ellipse((links, unten - deckel / 2, rechts, unten + deckel / 2),
+               fill=255)
+    zm.ellipse((links, oben - deckel / 2, rechts, oben + deckel / 2), fill=255)
+    bild.paste(wachs, (0, 0), m)
+    # Wachstropfen, die über den Rand gelaufen sind: heller als die Wand,
+    # rechts eine feine Schattenkante, unten eine runde Perle
+    tropfen_ebene = ebene(groesse)
+    zt = ImageDraw.Draw(tropfen_ebene)
+    for x, laenge, dicke in ((-0.02, 0.62, 0.10), (0.20, 0.38, 0.07),
+                             (0.52, 0.80, 0.085), (0.83, 0.48, 0.09)):
+        x0 = links + kb * x
+        d = kb * dicke
+        y1 = oben + kh * laenge
+        zt.rounded_rectangle((x0 + d * 0.18, oben, x0 + d * 1.18, y1),
+                             radius=d / 2, fill=FARBE["wachs_tief"] + (150,))
+        zt.rounded_rectangle((x0, oben, x0 + d, y1), radius=d / 2,
+                             fill=FARBE["wachs_oben"] + (255,))
+        zt.ellipse((x0 - d * 0.12, y1 - d * 1.15, x0 + d * 1.12, y1 + d * 0.05),
+                   fill=FARBE["wachs_oben"] + (255,))
+        zt.rounded_rectangle((x0 + d * 0.22, oben, x0 + d * 0.45, y1 - d * 0.6),
+                             radius=d / 4, fill=FARBE["wachs_hell"] + (200,))
+    bild.alpha_composite(tropfen_ebene.filter(ImageFilter.GaussianBlur(b * 0.0015)))
+    # Oberseite: geschmolzene Mulde, etwas dunkler und glänzend
+    z.ellipse((links, oben - deckel / 2, rechts, oben + deckel / 2),
+              fill=FARBE["wachs_oben"] + (255,))
+    z.ellipse((links + kb * 0.12, oben - deckel * 0.32, rechts - kb * 0.12,
+               oben + deckel * 0.32), fill=FARBE["wachs_mulde"] + (255,))
+    # Docht, leicht gebogen
+    docht = [(mx, oben), (mx + b * 0.004, oben - b * 0.03),
+             (mx + b * 0.012, oben - b * 0.055)]
+    z.line(docht, fill=(24, 18, 16, 255), width=round(b * 0.009),
+           joint="curve")
 
-    # Sprung: helle Linie mit dunklem Schatten, nur innerhalb des Glases
-    sprung = Image.new("L", groesse, 0)
-    sz = ImageDraw.Draw(sprung)
-    zentrum = (mx + rx * 0.22, my - ry * 0.12)
-    for i, w in enumerate((200, 255, 330, 20, 95, 140)):
-        riss(sz, zentrum, math.radians(w), ry * (1.1 if i % 2 else 0.9),
-             b * 0.0035, 1, i + 3)
-    sprung = ImageChops.multiply(sprung, glasmaske)
-    schatten = ImageChops.offset(sprung, round(b * 0.003), round(b * 0.003))
-    bild.paste((8, 4, 14), (0, 0), schatten.point(lambda v: v * 0.8))
-    bild.paste((236, 226, 240), (0, 0), sprung)
-    # Aufschlagpunkt
-    r = b * 0.012
-    z.ellipse((zentrum[0] - r, zentrum[1] - r, zentrum[0] + r, zentrum[1] + r),
-              fill=(240, 232, 244, 255))
+    # Flamme: Tropfenform, außen Glut, innen fast weiß, unten ein Hauch Blau
+    fx, fy = mx + b * 0.012, oben - b * 0.05
+    fh, fw = b * 0.25, b * 0.085
 
-    # Krone auf dem Rahmen, leicht schräg
-    krone = ebene((round(b * 0.30), round(b * 0.22)))
-    kb, kh = krone.size
-    kz = ImageDraw.Draw(krone)
-    zacken = [(0.0, 1.0), (0.0, 0.45), (0.2, 0.72), (0.33, 0.12),
-              (0.5, 0.62), (0.67, 0.12), (0.8, 0.72), (1.0, 0.45),
-              (1.0, 1.0)]
-    kmaske = Image.new("L", krone.size, 0)
-    ImageDraw.Draw(kmaske).polygon([(x * kb, y * kh * 0.82 + kh * 0.05)
-                                    for x, y in zacken], fill=255)
-    krone.paste(verlauf(kb, kh, FARBE["gold_hell"], FARBE["gold_tief"]),
-                (0, 0), kmaske)
-    kz.rectangle((0, kh * 0.80, kb, kh * 0.87), fill=FARBE["gold_tief"] + (255,))
-    for x, y in ((0.0, 0.45), (0.33, 0.12), (0.67, 0.12), (1.0, 0.45)):
-        r = kb * 0.045
-        cx = min(max(x * kb, r), kb - r)
-        cy = y * kh * 0.82 + kh * 0.05
-        kz.ellipse((cx - r, cy - r, cx + r, cy + r),
-                   fill=FARBE["gold_hell"] + (255,))
-    for x in (0.25, 0.5, 0.75):
-        r = kb * 0.03
-        kz.ellipse((x * kb - r, kh * 0.835 - r, x * kb + r, kh * 0.835 + r),
-                   fill=FARBE["akzent"] + (255,))
-    krone = krone.rotate(12, expand=True, resample=Image.BICUBIC)
-    kx = round(mx - krone.width / 2 + b * 0.06)
-    ky = round(aussen[1] - krone.height * 0.78)
-    bild.alpha_composite(krone, (kx, max(0, ky)))
+    def tropfen(skal, versatz=0.0):
+        p = []
+        for i in range(60):
+            w = 2 * math.pi * i / 60
+            s = math.sin(w)
+            yy = -math.cos(w)               # -1 oben, +1 unten
+            breite_t = (1 - (1 - (yy + 1) / 2) ** 1.6) ** 0.5
+            p.append((fx + s * fw * skal * breite_t + versatz * (1 - yy) * fw,
+                      fy - fh * skal * (1 - yy) / 2 * 1.0 + fh * 0.04))
+        return p
 
-    return bild.resize((breite, round(h / SS)), Image.LANCZOS)
+    glut = ebene(groesse)
+    ImageDraw.Draw(glut).polygon(tropfen(1.0, 0.10), fill=FARBE["flamme"] + (255,))
+    glut = glut.filter(ImageFilter.GaussianBlur(b * 0.006))
+    bild.alpha_composite(glut)
+    kern = ebene(groesse)
+    ImageDraw.Draw(kern).polygon(tropfen(0.58, 0.06),
+                                 fill=FARBE["flamme_kern"] + (255,))
+    kern = kern.filter(ImageFilter.GaussianBlur(b * 0.008))
+    bild.alpha_composite(kern)
+    blau = ebene(groesse)
+    r = fw * 0.32
+    ImageDraw.Draw(blau).ellipse((fx - r, fy - r * 1.2, fx + r, fy + r * 0.2),
+                                 fill=(110, 140, 220, 90))
+    bild.alpha_composite(blau.filter(ImageFilter.GaussianBlur(b * 0.006)))
+
+    return bild.resize((breite, round(h / SS)), Image.LANCZOS), \
+        ((fx) / SS, (fy - fh * 0.45) / SS)
 
 
 def motiv(bild, x0, y0, b, h):
-    leuchten(bild, (x0 + b // 2, y0 + round(h * 0.25)), round(b * 0.46),
-             (112, 44, 92), 0.55)
-    sp = spiegel_zeichnen(round(b * 0.42))
-    sx = round(x0 + (b - sp.width) / 2)
-    sy = round(y0 + h * 0.035)
-    alpha = sp.split()[3].filter(ImageFilter.GaussianBlur(24))
-    bild.paste((6, 2, 10), (sx + 16, sy + 26), alpha.point(lambda v: v * 0.6))
-    bild.paste(sp, (sx, sy), sp)
-    return sy + sp.height
+    breite = round(b * 0.60)
+    kerze, flamme = kerze_zeichnen(breite)
+    sx = round(x0 + (b - kerze.width) / 2)
+    sy = round(y0 + h * 0.10)
+    fx, fy = sx + flamme[0], sy + flamme[1]
+    # warmes Licht um die Flamme, ins Bild gerechnet
+    leuchten(bild, (round(fx), round(fy)), round(b * 0.46), FARBE["licht"],
+             0.55)
+    leuchten(bild, (round(fx), round(fy)), round(b * 0.14), FARBE["flamme"],
+             0.35)
+    alpha = kerze.split()[3].filter(ImageFilter.GaussianBlur(20))
+    bild.paste((4, 4, 8), (sx + 10, sy + 30), alpha.point(lambda v: v * 0.5))
+    bild.paste(kerze, (sx, sy), kerze)
+    return sy + kerze.height
 
 
 # --- Seiten ------------------------------------------------------------------
@@ -320,7 +322,7 @@ def vorderseite(bild, x0, y0, b, h, cfg, foto=False, titel_y=None):
     ay = max(y0 + h * 0.915, unter_ende + 80)
     # KDP: Text mindestens 0,125 Zoll innerhalb der Trimmkante
     if ay + autor.size > y0 + h - mm(3.2) - 10:
-        raise SystemExit("Titelblock reicht zu tief — Spiegel verkleinern "
+        raise SystemExit("Titelblock reicht zu tief — Motiv verkleinern "
                          "oder Titelschrift (titel_max) reduzieren.")
     zentriert(z, cfg["autor"].upper(), mitte, ay, autor, FARBE["text"],
               sperrung=autor.size * 0.22)
@@ -496,7 +498,7 @@ def main():
               f", {masse['px'][0]} x {masse['px'][1]} px bei {DPI} dpi")
         print("Titelbild: " + (str(masse["titelbild"].relative_to(WURZEL))
                                if masse["titelbild"]
-                               else "keins, Spiegel gezeichnet"))
+                               else "keins, Kerze gezeichnet"))
         print(f"  → {ziel.relative_to(WURZEL)}  (zu KDP hochladen)")
         print(f"  → {vorschau_png.relative_to(WURZEL)}")
 
