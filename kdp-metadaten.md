@@ -586,6 +586,157 @@ Upload einmal gegenprüfen — sie stehen auf dem Stand bei Drucklegung.
 
 ---
 
+## Ich funktioniere nur noch
+
+Eigenständiger Titel, **kein Band einer Reihe** — kein Serienfeld ausfüllen.
+Drei Ausgaben: Taschenbuch, Hardcover und Kindle. Bei KDP sind das drei
+Formate desselben Titels; Beschreibung, Kategorien und Keywords sind für alle
+gleich. Keine Übungen, kein Arbeitsteil. Bauen:
+
+```bash
+python3 burnout/build/build_burnout.py   # Innenteil (Taschenbuch und Hardcover)
+python3 burnout/build/build_cover.py     # Umschläge für beide Bindearten
+python3 burnout/build/build_epub.py      # Kindle-EPUB und Kindle-Titelbild
+python3 burnout/build/build_video.py     # Werbevideo 9:16
+```
+
+| Feld | Wert |
+|---|---|
+| Titel | Ich funktioniere nur noch |
+| Untertitel | Burnout erkennen, verstehen und den Weg zurück finden |
+| Autor | Mark von Daak |
+| Sprache | Deutsch |
+| Altersfreigabe | keine jugendgefährdenden Inhalte |
+| Seiten | 80 |
+
+**Taschenbuch**
+
+| Feld | Wert |
+|---|---|
+| Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
+| Papier / Druckfarbe | weiß / Schwarzweiß |
+| Anschnitt | nein (Innenteil ohne randabfallende Elemente) |
+| Rückenbreite | 4,58 mm — **mit** Rückentext (ab 79 Seiten erlaubt) |
+| Umschlag gesamt | 12,430 × 9,250 Zoll (315,73 × 234,95 mm) |
+| Innenteil | `burnout/out/ich-funktioniere-nur-noch-druck.pdf` |
+| Umschlag | `burnout/out/cover-druck.pdf` |
+
+**Hardcover** — derselbe Innenteil; 6 × 9 Zoll steht in KDPs Hardcover-Liste.
+`build_burnout.py` bricht ab, wenn der Band unter 76 Seiten fällt.
+
+| Feld | Wert |
+|---|---|
+| Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
+| Papier / Druckfarbe | weiß / Schwarzweiß |
+| Rücken der Buchdecke | 13,57 mm — mit Rückentext |
+| Umschlag gesamt | **13,951 × 10,417 Zoll** (354,36 × 264,59 mm) |
+| Innenteil | `burnout/out/ich-funktioniere-nur-noch-druck.pdf` |
+| Umschlag | `burnout/out/cover-hardcover-druck.pdf` |
+
+**Kindle-E-Book**
+
+| Feld | Wert |
+|---|---|
+| Datei | `burnout/out/ich-funktioniere-nur-noch-kindle.epub` (fließender Text) |
+| Titelbild | `burnout/out/kindle-cover.jpg` (1600 × 2560 px) |
+| DRM | nach Wunsch; eine Rücknahme ist später nicht möglich |
+| Preis | für 70 % Tantieme bei Amazon.de zwischen 2,99 € und 9,99 € |
+
+**Werbevideo:** `burnout/out/werbevideo-9x16.mp4` — 1080 × 1920, 26 s, ohne
+Ton. Hook („Sieben Stunden geschlafen. Und trotzdem leer.“), „Viel zu tun“,
+vier Warnzeichen, Wendung („Du bist nicht schwach. Du warst zu lange
+stark.“), Inhalte, Buch mit „Jetzt erhältlich · Taschenbuch · Hardcover ·
+E-Book · bei Amazon“ und der Telefonseelsorge. Jede Aussage steht so oder
+sinngemäß im Buch (Vorwort, Kapitel 3, Klappentext, Schlusswort).
+
+**Impressum:** ausführlich, in 8 pt auf einer Seite — wie bei „Der Narzisst
+in meinem Bett“, ohne Transparenzhinweis und ohne DNB-Hinweis. Hinweis zur
+Rechtslage bezieht sich auf Krankschreibung, Krankengeld, Reha und
+Wiedereingliederung.
+
+**ISBN:** KDP vergibt beim Anlegen kostenlos je eine ISBN für Taschenbuch
+und Hardcover. Beide in `burnout/burnout.yaml` unter `isbn:` eintragen und
+Innenteil **und** Umschläge neu bauen. Das E-Book bekommt eine ASIN; dort
+bleibt die Zeile weg.
+
+**Pflichtexemplare:** Sobald eine ISBN vergeben ist, zwei Exemplare an die
+Deutsche Nationalbibliothek und eines an die GWLB Hannover — unabhängig
+davon, dass im Impressum kein DNB-Hinweis steht.
+
+**KI-Angabe:** Der Text wurde mit Claude erzeugt und anschließend bearbeitet —
+**„KI-erzeugter Text: ja“**. Der Umschlag ist **ohne** KI-Bild gezeichnet
+(Kerze, Pillow in `burnout/build/build_cover.py`) — **„KI-erzeugte Bilder:
+nein“**. Wird später ein Higgsfield-Foto als `burnout/cover/titelbild.png`
+eingesetzt, ändert sich das auf **ja**; dann auch prüfen, ob der
+Higgsfield-Tarif die kommerzielle Nutzung auf einem Buchumschlag erlaubt, und
+die Zeile „Umschlagmotiv“ im Impressum anpassen.
+
+**Über den Autor (KDP-Feld, für diesen Titel):**
+
+> Mark von Daak lebt in Wolfsburg und schreibt Ratgeber über die Themen, an
+> denen Menschen im Alltag scheitern — nicht aus Unwissen, sondern weil
+> zwischen Wissen und Handeln etwas im Weg steht. Er ist kein Arzt, kein
+> Psychologe und kein Psychotherapeut. Dieses Buch übersetzt, was Forschung
+> und Praxis über Erschöpfung und Burnout wissen, in klare Worte — und sagt,
+> wo ein Buch an seine Grenzen kommt.
+
+**Kategorien** — KDP erlaubt drei. Im Formular den Marktplatz **Amazon.de**
+wählen und nach den Begriffen suchen; die genauen Namen erscheinen je nach
+Oberfläche deutsch oder englisch.
+
+| Platz | Kategorie | Warum |
+|---|---|---|
+| 1 | Ratgeber › Lebenshilfe › Stressbewältigung (*Self-Help / Stress Management*) | Hauptkategorie: Hier stehen die meisten Burnout-Ratgeber, und hier suchen Betroffene. |
+| 2 | Psychologie › Psychische Gesundheit (*Psychology / Mental Health*) | Für Leser, die nach Erschöpfung, Depression und seelischer Gesundheit suchen. |
+| 3 | Business & Karriere › Arbeitsplatz (*Business & Economics / Workplace Culture*) | Nische für Berufstätige und Führungskräfte; dort weniger Konkurrenz. |
+
+Ersatz für Platz 3: Familie › Pflege von Angehörigen (*Family & Relationships /
+Eldercare*), falls die Zielgruppe pflegende Angehörige stärker angesprochen
+werden soll. Die Knoten-IDs sind bewusst nicht eingetragen — im Formular
+nachschlagen statt raten.
+
+**Keywords** — sieben Felder à 50 Zeichen, mit Skript geprüft: kein Wort aus
+Titel oder Untertitel (also auch nicht „Burnout“), kein Wort doppelt,
+längster Eintrag 48 Zeichen.
+
+```
+erschöpfung überforderung stress bewältigen job
+ausgebrannt müde antriebslos ratgeber psyche
+krankschreibung wiedereingliederung arbeit
+erschöpfungsdepression psychosomatik reha klinik
+nein sagen grenzen setzen perfektionismus
+abschalten lernen schlafstörungen innere ruhe
+pflegende angehörige eltern selbstfürsorge
+```
+
+Zum Tauschen, falls ein Begriff nach ein paar Wochen nichts bringt:
+`chronischer stress körper` · `work life balance` · `mental load mütter` ·
+`achtsamkeit gelassenheit alltag` · `führungskraft team überlastung` — vor
+dem Tauschen prüfen, dass kein Wort doppelt vorkommt.
+
+**Beschreibung:** `burnout/cover/amazon-beschreibung.md` — die HTML-Fassung
+dort direkt ins KDP-Feld kopieren (2.773 von 4.000 Zeichen inklusive HTML).
+Dort stehen auch eine Zusammenfassung mit 742 Zeichen und ein Einzeiler.
+
+**Vor dem Upload prüfen** (nicht online verifiziert):
+
+- Rufnummern in „Bitte zuerst lesen“, Kapitel 3, 15 und „Hilfe finden“ —
+  besonders Pflegetelefon des Bundes (030 20 17 91 31), Elterntelefon
+  (0800 111 0 550), Info-Telefon Depression (0800 33 44 533),
+  Servicetelefon der Rentenversicherung (0800 1000 4800).
+- Quellenangaben in `burnout/kapitel/61-quellen.md` (Jahrgänge, Seiten);
+  insbesondere Kurth 2012 für die Zahl „rund vier Prozent“ (DEGS1) und
+  Ochentel u. a. 2018.
+- Rechtliche Angaben (Krankengeld 78 Wochen, BEM ab sechs Wochen,
+  Kündigungsschutzklage drei Wochen, § 9 BUrlG) auf aktuellen Stand.
+
+**Was bei diesem Titel nicht hineingehört:** keine Diagnosen, kein „In 30
+Tagen raus aus dem Burnout“, keine Heilversprechen, keine Empfehlung von
+Nahrungsergänzungsmitteln (das Buch sagt ausdrücklich, dass sie ohne
+nachgewiesenen Mangel nicht helfen), keine fremden Marken.
+
+---
+
 ## KI-erzeugte Inhalte melden
 
 KDP fragt beim Anlegen eines Titels ab, ob Text, Bilder oder Übersetzungen

@@ -38,6 +38,8 @@ QUELLEN = [
     ("Umschlag", "buch/cover", "klappentext.md"),
     ("Umschlag", "workbook/cover", "klappentext.md"),
     ("Umschlag", "rezepte/cover", "klappentext.md"),
+    ("Burnout", "burnout/kapitel", "*.md"),
+    ("Burnout", "burnout/cover", "klappentext.md"),
 ]
 
 # Begriffe, die richtig sind, aber in keiner Wortliste stehen: Marken,
