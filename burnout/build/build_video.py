@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Baut das Werbevideo zu „Der Narzisst in meinem Bett" (9:16, 1080 × 1920, 26 s).
+"""Baut das Werbevideo zu „Ich funktioniere nur noch" (9:16, 1080 × 1920, 26 s).
 
     python3 burnout/build/build_video.py
 
 Vorher müssen Innenteil und Umschlag gebaut sein — das Buch-Mockup wird aus
-burnout/out/cover.png ausgeschnitten, das Hauptmotiv ist
-burnout/cover/titelbild.png (das Schlafzimmer um 3:33 Uhr).
+burnout/out/cover.png ausgeschnitten. Leitmotiv ist die gezeichnete Kerze vom
+Umschlag (burnout/build/build_cover.py), deren Flamme im Video flackert.
 
-Gesetzt wird wie bei „Kopf schlägt Kalorien" Bild für Bild mit Pillow und
-direkt an ffmpeg gereicht; Bewegung, Textsprites und Mockup kommen aus
+Gesetzt wird wie bei „Der Narzisst in meinem Bett" Bild für Bild mit Pillow
+und direkt an ffmpeg gereicht; Bewegung, Textsprites und Mockup kommen aus
 kopf/build/build_video.py. Kein KI-Video: Die Schrift soll scharf und
 fehlerfrei sein, und jede Aussage im Video steht so oder sinngemäß im Buch.
-Keine Diagnosen, keine Heilversprechen, keine Aussagen über reale Personen.
+Keine Diagnosen, keine Heilversprechen.
 
 Ablauf:
-  1. 0–4 s    Das Schlafzimmer, langsame Fahrt auf den Wecker: „3:33 Uhr.
-              Du liegst wach."
-  2. 4–8 s    „Und fragst dich wieder: Bin ich zu empfindlich?"
-  3. 8–13 s   Seine Sätze als Chatnachrichten, eine nach der anderen.
-  4. 13–16 s  „Du bist nicht verrückt. Du steckst in einem Muster."
+  1. 0–4 s    Dunkel, die Kerze, langsame Fahrt auf die Flamme:
+              „Sieben Stunden geschlafen. Und trotzdem leer."  (Vorwort)
+  2. 4–8 s    „Und wenn jemand fragt, wie es dir geht: ‚Viel zu tun.'" (Vorwort)
+  3. 8–13 s   Kennst du das? Vier Sätze aus den Warnzeichen (Kapitel 3).
+  4. 13–16 s  „Du bist nicht schwach. Du warst zu lange stark." (Klappentext,
+              Schlusswort)
   5. 16–20 s  Was das Buch zeigt, vier Punkte.
-  6. 20–26 s  Das Buch, Titel, „Jetzt erhältlich", Hilfetelefon.
+  6. 20–26 s  Das Buch, Titel, „Jetzt erhältlich", Telefonseelsorge.
 
 Das Video hat keine Tonspur. Musik aus der Bibliothek der jeweiligen
 Plattform (Instagram, TikTok, YouTube) ist dort lizenziert; eine eigene Datei
@@ -52,11 +53,11 @@ KV = _kopf_video()
 B, H, FPS = KV.B, KV.H, KV.FPS
 DAUER = 26.0
 
-TEXT = (247, 238, 232)
-LEISE = (196, 206, 218)
-AKZENT = (240, 168, 150)
-GRUND_OBEN = (14, 18, 24)
-GRUND_UNTEN = (6, 8, 12)
+TEXT = (247, 240, 230)
+LEISE = (204, 198, 206)
+AKZENT = (244, 152, 74)
+GRUND_OBEN = (14, 16, 26)
+GRUND_UNTEN = (26, 16, 18)
 
 # Das Mockup und die Stichpunkte aus kopf/build/build_video.py lesen diese
 # Modulwerte erst beim Aufruf — so greifen Umschlag und Farbe dieses Titels.
@@ -73,39 +74,42 @@ def textbild(zeilen, groesse, schnitt="Black", farbe=TEXT, **kw):
 
 
 # --- Bausteine ---------------------------------------------------------------
-def foto_laden():
-    """Titelfoto, groß genug für eine Fahrt auf den Wecker."""
-    foto = Image.open(BAND / "cover" / "titelbild.png").convert("RGB")
-    faktor = max(B / foto.width, H / foto.height) * 1.02
-    return foto.resize((round(foto.width * faktor), round(foto.height * faktor)),
-                       Image.LANCZOS), faktor
+def _umschlag():
+    pfad = BAND / "build" / "build_cover.py"
+    spec = importlib.util.spec_from_file_location("burnout_cover", pfad)
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul
 
 
-# Wo im Originalfoto (896 × 1110 px) der Wecker steht — Ziel der Kamerafahrt.
-WECKER = (292, 563)
+UC = _umschlag()
 
 
-def kamerafahrt(foto, faktor, t, start, dauer, zoom_bis=1.6):
-    """Ken-Burns-Fahrt: vom ganzen Bild langsam auf den Wecker zu."""
-    f = aus_kubisch(klemmen((t - start) / dauer)) * 0.85 \
-        + klemmen((t - start) / dauer) * 0.15
-    zoom = 1.0 + (zoom_bis - 1.0) * f
-    fb, fh = B / zoom, H / zoom
-    wx, wy = WECKER[0] * faktor, WECKER[1] * faktor
-    # Bildmitte wandert von der Fotomitte zum Wecker
-    mx = foto.width / 2 + (wx - foto.width / 2) * f
-    my = foto.height / 2 + (wy - foto.height / 2) * f * 0.7
-    x0 = min(max(mx - fb / 2, 0), foto.width - fb)
-    y0 = min(max(my - fh / 2, 0), foto.height - fh)
-    return foto.resize((B, H), Image.BILINEAR, box=(x0, y0, x0 + fb, y0 + fh))
+def kerzenszene():
+    """Großes Standbild: Kerze unten in der Mitte auf dunklem Grund, dazu die
+    Lage der Flamme. Groß genug für eine langsame Fahrt auf die Flamme."""
+    gross_b, gross_h = round(B * 1.6), round(H * 1.6)
+    bild = KV.verlauf(GRUND_OBEN, GRUND_UNTEN).resize((gross_b, gross_h))
+    kerze, flamme = UC.kerze_zeichnen(round(gross_b * 0.42))
+    x = (gross_b - kerze.width) // 2
+    y = round(gross_h * 0.56)
+    bild = bild.convert("RGBA")
+    bild.alpha_composite(kerze, (x, y))
+    return bild, (x + flamme[0], y + flamme[1])
 
 
-def unscharf_dunkel(foto):
-    """Ruhiger Hintergrund für die Textszenen: das Foto, weich und abgedunkelt."""
-    x0 = (foto.width - B) / 2
-    bild = foto.crop((round(x0), 0, round(x0) + B, H))
-    bild = bild.filter(ImageFilter.GaussianBlur(26))
-    return Image.blend(bild, Image.new("RGB", (B, H), GRUND_UNTEN), 0.55)
+def lichtmaske(groesse, mitte, radius):
+    m = Image.new("L", groesse, 0)
+    x, y = mitte
+    ImageDraw.Draw(m).ellipse((x - radius, y - radius, x + radius, y + radius),
+                              fill=255)
+    return m.filter(ImageFilter.GaussianBlur(radius * 0.45))
+
+
+def flackern(t):
+    """Ruhiges, unregelmäßiges Flackern zwischen etwa 0,75 und 1,0."""
+    return 0.87 + 0.07 * math.sin(t * 7.3) + 0.04 * math.sin(t * 17.9 + 1.3) \
+        + 0.02 * math.sin(t * 31.7)
 
 
 def vignette():
@@ -118,9 +122,8 @@ def vignette():
     return schwarz
 
 
-def filmkorn(anzahl=6, staerke=16):
-    """Ein paar Rauschbilder, die sich abwechseln — wirkt wie Filmkorn."""
-    zufall = random.Random(333)
+def filmkorn(anzahl=6, staerke=14):
+    zufall = random.Random(112)
     bilder = []
     for _ in range(anzahl):
         klein = Image.new("L", (B // 2, H // 2))
@@ -130,35 +133,38 @@ def filmkorn(anzahl=6, staerke=16):
     return bilder
 
 
-def nachricht(text, groesse=58):
-    """Chatblase von links, wie eine eingehende Nachricht."""
+def gedanke(text, groesse=56):
+    """Satz in einer dunklen, abgerundeten Karte — wie ein Gedanke."""
     f = schrift("Medium", groesse)
     messen = ImageDraw.Draw(Image.new("L", (1, 1)))
     breite = messen.textlength(text, font=f)
-    pad_x, pad_y = 44, 30
+    pad_x, pad_y = 46, 30
     b, h = round(breite + 2 * pad_x), round(groesse * 1.25 + 2 * pad_y)
     bild = Image.new("RGBA", (b + 40, h + 50), (0, 0, 0, 0))
     schatten = Image.new("L", bild.size, 0)
     ImageDraw.Draw(schatten).rounded_rectangle((14, 22, b + 14, h + 22),
                                                radius=h / 2.4, fill=150)
-    bild.paste((0, 0, 0, 255), (0, 0), schatten.filter(ImageFilter.GaussianBlur(16)))
+    bild.paste((0, 0, 0, 255), (0, 0),
+               schatten.filter(ImageFilter.GaussianBlur(16)))
     z = ImageDraw.Draw(bild)
-    z.rounded_rectangle((0, 0, b, h), radius=h / 2.4, fill=(44, 50, 60, 255))
-    z.polygon([(18, h - 26), (0, h + 10), (52, h - 6)], fill=(44, 50, 60, 255))
-    z.text((pad_x, pad_y - groesse * 0.06), text, font=f, fill=(238, 240, 244))
+    z.rounded_rectangle((0, 0, b, h), radius=h / 2.4, fill=(48, 40, 44, 255))
+    z.rounded_rectangle((0, 0, 12, h), radius=6, fill=AKZENT + (255,))
+    z.text((pad_x, pad_y - groesse * 0.06), text, font=f, fill=(240, 236, 232))
     return bild
-
-
-def lesebestaetigung(groesse=30):
-    return textbild(["gelesen 03:33"], groesse, "Medium", (130, 140, 154),
-                    breite=420)
 
 
 # --- Video -------------------------------------------------------------------
 class Video:
     def __init__(self):
-        self.foto, self.faktor = foto_laden()
-        self.hintergrund = unscharf_dunkel(self.foto).convert("RGBA")
+        self.szene, self.flamme = kerzenszene()
+        g = self.szene.size
+        self.licht_gross = lichtmaske(g, self.flamme, round(g[0] * 0.36))
+        self.licht_klein = lichtmaske(g, self.flamme, round(g[0] * 0.11))
+        self.ruhig = self.szene.resize((B, H), Image.LANCZOS).filter(
+            ImageFilter.GaussianBlur(24))
+        self.ruhig = Image.blend(self.ruhig.convert("RGB"),
+                                 Image.new("RGB", (B, H), GRUND_UNTEN),
+                                 0.45).convert("RGBA")
         self.verlauf = KV.verlauf(GRUND_OBEN, GRUND_UNTEN).convert("RGBA")
         self.vignette = vignette()
         self.korn = filmkorn()
@@ -168,35 +174,32 @@ class Video:
             Image.LANCZOS)
 
         # Szene 1 — Hook
-        self.s1a = textbild(["3:33 Uhr."], 170, farbe=AKZENT)
-        self.s1b = textbild(["Du liegst wach."], 104)
-        # Szene 2 — die Frage
-        self.s2a = textbild(["Und fragst dich wieder:"], 70, "SemiBold",
-                            LEISE)
-        self.s2b = textbild(["Bin ich", "zu empfindlich?"], 128, farbe=TEXT)
-        # Szene 3 — seine Sätze
-        self.s3kopf = textbild(["WAS ER SAGT"], 44, "SemiBold", AKZENT,
+        self.s1a = textbild(["Sieben Stunden", "geschlafen."], 118)
+        self.s1b = textbild(["Und trotzdem leer."], 104, farbe=AKZENT)
+        # Szene 2 — die Antwort, die alle kennen
+        self.s2a = textbild(["Und wenn jemand fragt,", "wie es dir geht:"], 70,
+                            "SemiBold", LEISE)
+        self.s2b = textbild(["„Viel zu tun.“"], 140, farbe=TEXT)
+        # Szene 3 — Warnzeichen
+        self.s3kopf = textbild(["KENNST DU DAS?"], 44, "SemiBold", AKZENT,
                                sperrung=9)
-        self.s3 = [nachricht(z) for z in (
-            "Das habe ich nie gesagt.",
-            "Du bildest dir das ein.",
-            "Du bist einfach zu sensibel.",
-            "Ohne mich schaffst du das nicht.")]
-        self.s3gelesen = lesebestaetigung()
+        self.s3 = [gedanke(z) for z in (
+            "Das Wochenende reicht nicht mehr.",
+            "Ich kann nicht abschalten.",
+            "Nichts macht mehr Freude.",
+            "Ich erkenne mich nicht wieder.")]
         # Szene 4 — Wendung
-        self.s4a = textbild(["Du bist nicht", "verrückt."], 132)
-        self.s4b = textbild(["Du steckst in", "einem Muster."], 132,
-                            farbe=AKZENT)
+        self.s4a = textbild(["Du bist nicht", "schwach."], 132)
+        self.s4b = textbild(["Du warst zu", "lange stark."], 132, farbe=AKZENT)
         # Szene 5 — Inhalte
         self.s5kopf = textbild(["WAS DIESES BUCH DIR ZEIGT"], 42, "SemiBold",
                                AKZENT, sperrung=6)
         self.s5 = [KV.punktzeile(z, 54) for z in (
-            "Manipulation früh erkennen",
-            "Verstehen, warum du bleibst",
-            "Gehen — sicher und mit Plan",
-            "Dir selbst wieder vertrauen")]
+            "Burnout früh erkennen",
+            "Verstehen, was dich erschöpft",
+            "Die Notbremse ziehen",
+            "Den Weg zurück finden")]
         # Szene 6 — Abschluss
-        self.s6titel = textbild(["Der Narzisst", "in meinem Bett"], 92)
         self.s6a = textbild(["JETZT ERHÄLTLICH"], 48, "SemiBold", AKZENT,
                             sperrung=9)
         self.s6b = textbild(["Taschenbuch · Hardcover · E-Book"], 52,
@@ -205,30 +208,49 @@ class Video:
         self.s6d = textbild(["MARK VON DAAK"], 42, "SemiBold", TEXT,
                             sperrung=10)
         self.s6hilfe = textbild(
-            ["Bei Gewalt: Notruf 110 · Hilfetelefon 116 016"], 30,
-            "Medium", (150, 160, 174))
+            ["In der Krise: Telefonseelsorge 0800 111 0 111"], 30,
+            "Medium", (160, 156, 164))
+
+    def kerzenbild(self, t, start, dauer, zoom_bis=1.30):
+        """Ausschnitt der Kerzenszene mit flackerndem Licht, Fahrt auf die
+        Flamme."""
+        f = klemmen((t - start) / dauer)
+        f = aus_kubisch(f) * 0.8 + f * 0.2
+        szene = self.szene.copy()
+        stark = flackern(t)
+        szene.paste(UC.FARBE["licht"], (0, 0),
+                    self.licht_gross.point(lambda v: round(v * 0.55 * stark)))
+        szene.paste(UC.FARBE["flamme"], (0, 0),
+                    self.licht_klein.point(lambda v: round(v * 0.40 * stark)))
+        gb, gh = szene.size
+        zoom = 1.0 + (zoom_bis - 1.0) * f
+        fh = gh / 1.6 / zoom
+        fb = fh * B / H
+        mx = gb / 2 + (self.flamme[0] - gb / 2) * f
+        my = gh * 0.47 + (self.flamme[1] - gh * 0.47) * f * 0.5
+        x0 = min(max(mx - fb / 2, 0), gb - fb)
+        y0 = min(max(my - fh / 2, 0), gh - fh)
+        return szene.resize((B, H), Image.BILINEAR,
+                            box=(x0, y0, x0 + fb, y0 + fh))
 
     def bild(self, t):
-        # Grund: in Szene 1 und 2 das Foto in Fahrt, danach unscharf
         bild = self.verlauf.copy()
-        d_foto = fenster(t, 0.0, 8.4, ein=0.01, aus=0.9)
-        if d_foto > 0:
-            fahrt = kamerafahrt(self.foto, self.faktor, t, 0.0, 8.4)
-            einsetzen(bild, fahrt.convert("RGBA"), 0, 0, d_foto)
-            # unten und oben abdunkeln, damit die Schrift steht
-            einsetzen(bild, self.vignette, 0, 0, d_foto)
+        d_kerze = fenster(t, 0.0, 8.4, ein=0.01, aus=0.9)
+        if d_kerze > 0:
+            einsetzen(bild, self.kerzenbild(t, 0.0, 8.4), 0, 0, d_kerze)
+            einsetzen(bild, self.vignette, 0, 0, d_kerze)
         d_grund = fenster(t, 7.6, 20.4, ein=0.9, aus=0.8)
-        einsetzen(bild, self.hintergrund, 0, 0, d_grund)
+        einsetzen(bild, self.ruhig, 0, 0, d_grund)
 
-        # Szene 1
-        einblenden(bild, self.s1a, 1180, t, 0.5, 4.0, hub=40)
-        einblenden(bild, self.s1b, 1400, t, 1.5, 4.0)
+        # Szene 1 — Text oben, die Kerze steht unten
+        einblenden(bild, self.s1a, 300, t, 0.5, 4.0, hub=40)
+        einblenden(bild, self.s1b, 610, t, 1.6, 4.0)
 
         # Szene 2
-        einblenden(bild, self.s2a, 1150, t, 4.3, 8.0, hub=30)
-        einblenden(bild, self.s2b, 1270, t, 5.1, 8.0, hub=70)
+        einblenden(bild, self.s2a, 300, t, 4.3, 8.0, hub=30)
+        einblenden(bild, self.s2b, 520, t, 5.1, 8.0, hub=70)
 
-        # Szene 3: Nachrichten ploppen nacheinander auf
+        # Szene 3: Gedanken erscheinen nacheinander
         einblenden(bild, self.s3kopf, 560, t, 8.4, 13.0, hub=30)
         ankunft = [8.8, 9.7, 10.6, 11.5]
         for i, (sprite, a) in enumerate(zip(self.s3, ankunft)):
@@ -241,10 +263,7 @@ class Video:
                                max(1, round(sprite.height * skal))),
                               Image.BILINEAR)
             y = 700 + i * 220 + (1 - pop) * 40
-            einsetzen(bild, s, 90, y, d)
-        d = fenster(t, 12.0, 13.0, ein=0.3, aus=0.4)
-        einsetzen(bild, self.s3gelesen, B - self.s3gelesen.width - 80,
-                  700 + 3 * 220 + 165, d)
+            einsetzen(bild, s, (B - s.width) / 2, y, d)
 
         # Szene 4
         einblenden(bild, self.s4a, 700, t, 13.2, 16.2)
@@ -258,7 +277,7 @@ class Video:
                 schub = (1 - aus_kubisch((t - 16.8 - i * 0.6) / 0.6)) * -70
                 einsetzen(bild, sprite, schub - 10, 830 + i * 130, d)
 
-        # Szene 6: Buch schwebt ein, Titel und Kauf-Hinweis
+        # Szene 6: Buch schwebt ein, Kauf-Hinweis
         d6 = fenster(t, 20.3, DAUER + 1, ein=0.7)
         if d6 > 0:
             auf = aus_kubisch((t - 20.3) / 1.0)
@@ -272,10 +291,9 @@ class Video:
         einblenden(bild, self.s6d, 1560, t, 22.6, DAUER + 1, hub=30)
         einblenden(bild, self.s6hilfe, 1760, t, 23.2, DAUER + 1, hub=20)
 
-        # Filmkorn und Abblende
         ergebnis = bild.convert("RGB")
         korn = self.korn[int(t * 12) % len(self.korn)]
-        ergebnis = Image.blend(ergebnis, korn, 0.035)
+        ergebnis = Image.blend(ergebnis, korn, 0.03)
         if t > DAUER - 0.6:
             ergebnis = Image.blend(ergebnis, Image.new("RGB", (B, H)),
                                    klemmen((t - (DAUER - 0.6)) / 0.6))
@@ -286,11 +304,10 @@ class Video:
 
 
 def main():
-    for pflicht in (AUS / "cover.png", BAND / "cover" / "titelbild.png"):
-        if not pflicht.exists():
-            raise SystemExit(f"{pflicht.relative_to(WURZEL)} fehlt — erst "
-                             "build_burnout.py und build_cover.py laufen "
-                             "lassen.")
+    pflicht = AUS / "cover.png"
+    if not pflicht.exists():
+        raise SystemExit(f"{pflicht.relative_to(WURZEL)} fehlt — erst "
+                         "build_burnout.py und build_cover.py laufen lassen.")
     ziel = AUS / "werbevideo-9x16.mp4"
     video = Video()
     befehl = ["ffmpeg", "-y", "-loglevel", "error",
