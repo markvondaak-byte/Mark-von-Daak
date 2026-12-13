@@ -58,4 +58,4 @@ http://localhost:8000.
 - Eigene Domain: Tanja registriert sie auf ihren Namen; dann in Netlify unter
   Domain management verbinden.
 
-- Kontaktformular: Web3Forms, Schlüssel auf tanjafenske@hotmail.de angelegt (steht in `index.html`, ist öffentlich unbedenklich).
+- Kontaktformular: Web3Forms, Schlüssel `4f7aa407-…` auf tanjafenske@hotmail.de (getestet, Mails kommen an). Von Servern aus (z. B. Cloud-Tests) blockt Web3Forms – nur im echten Browser testen.
