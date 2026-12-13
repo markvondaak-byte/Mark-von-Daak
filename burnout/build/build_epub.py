@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Baut die Kindle-Ausgabe von „Der Narzisst in meinem Bett" als EPUB 3.
+"""Baut die Kindle-Ausgabe von „Ich funktioniere nur noch" als EPUB 3.
 
     python3 burnout/build/build_epub.py
 
-Fließender Text wie bei „Kopf schlägt Kalorien": gebaut direkt aus
+Fließender Text wie bei „Der Narzisst in meinem Bett": gebaut direkt aus
 burnout/kapitel/*.md, ohne Seitenzahlen und Kopfzeilen — die Navigation
 übernimmt der Reader. Die Bausteine kommen aus buch/build/build_epub.py.
 Eigen sind:
 
 - **Kennung:** eine eigene UUID, damit Amazon den Titel nicht mit einem
   anderen verwechselt.
-- **Farben:** Aubergine und Rosé statt des Grüns der Reihe. Auf
+- **Farben:** Glutbraun und Kerzenorange statt des Grüns der Reihe. Auf
   Graustufendisplays bleiben alle Töne unterscheidbar.
 
 Dazu das Kindle-Titelbild: 1600 × 2560 Pixel (Seitenverhältnis 1,6, Amazons
@@ -37,12 +37,12 @@ from build_burnout import isbn_einsetzen  # noqa: E402
 KINDLE_PX = (1600, 2560)
 
 # Fest vergeben und über Auflagen hinweg stabil halten.
-reihe.KENNUNG = "urn:uuid:8fef748e-11c8-44e7-9d3e-a82a24a9162d"
+reihe.KENNUNG = "urn:uuid:04b3f1e8-1386-4426-9323-635656cb98ce"
 
 reihe.STIL_FLIESSEND = (reihe.STIL_FLIESSEND
-                        .replace("#2F7A3E", "#4A1F45")
-                        .replace("#6FA85E", "#B5656B")
-                        .replace("#EEF4EA", "#F5EEF3"))
+                        .replace("#2F7A3E", "#6B3410")
+                        .replace("#6FA85E", "#D9822B")
+                        .replace("#EEF4EA", "#FBF1E6"))
 
 
 def umschlag_modul():
