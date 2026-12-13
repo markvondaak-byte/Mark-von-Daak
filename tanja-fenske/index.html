@@ -910,17 +910,16 @@
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       knopf.disabled = true; status.textContent = '';
-      var daten = {};
-      new FormData(form).forEach(function (wert, schluessel) { daten[schluessel] = wert; });
-      fetch(form.action, { method: 'POST', body: JSON.stringify(daten), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
-        .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+      // FormData ohne eigenen Content-Type: einfache Anfrage ohne CORS-Vorabprüfung
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { success: r.ok, message: 'HTTP ' + r.status }; }); })
         .then(function (d) {
           if (d && d.success) { window.location.href = 'danke.html'; return; }
-          throw new Error('fehlgeschlagen');
+          throw new Error((d && d.message) || 'unbekannter Fehler');
         })
-        .catch(function () {
+        .catch(function (fehler) {
           knopf.disabled = false;
-          status.textContent = 'Das hat leider nicht geklappt. Bitte versuche es noch einmal oder schreib mir direkt per E-Mail oder WhatsApp.';
+          status.textContent = 'Das hat leider nicht geklappt. Bitte versuche es noch einmal oder schreib mir direkt per E-Mail oder WhatsApp. (Hinweis: ' + fehler.message + ')';
         });
     });
 
