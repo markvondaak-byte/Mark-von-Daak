@@ -59,3 +59,5 @@ http://localhost:8000.
   Domain management verbinden.
 
 - Kontaktformular: Web3Forms, Schlüssel `4f7aa407-…` auf tanjafenske@hotmail.de (getestet, Mails kommen an). Von Servern aus (z. B. Cloud-Tests) blockt Web3Forms – nur im echten Browser testen.
+
+- Umsatzsteuer: Tanja ist derzeit Kleinunternehmerin (§ 19 UStG). Bekommt sie eine USt-IdNr. (DE + 9 Ziffern, vom BZSt), den Abschnitt „Umsatzsteuer“ im Impressum ersetzen.
