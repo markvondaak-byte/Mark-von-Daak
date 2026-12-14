@@ -83,7 +83,7 @@ def _umschlag():
 
 
 UC = _umschlag()
-# Große Zeilen in der Titelschrift des Umschlags (DM Serif Display), der Rest
+# Große Zeilen in der Titelschrift des Umschlags (Montserrat ExtraBold), der Rest
 # in Inter — textbild() und punktzeile() lesen KV.schrift beim Aufruf.
 KV.schrift = UC.schrift
 schrift = UC.schrift

@@ -52,14 +52,12 @@ K = _kopf_umschlag()
 DPI, PX_JE_MM, PT_JE_MM, SS = K.DPI, K.PX_JE_MM, K.PT_JE_MM, K.SS
 mm, verlauf, leuchten = K.mm, K.verlauf, K.leuchten
 
-# Schriften: Titel in DM Serif Display, Untertitel in Lora (beide SIL Open
-# Font License, Dateien und Lizenzen unter burnout/build/schriften/), alles
-# andere in Inter wie bei den übrigen Titeln. Die Schnitte „Titel" und
-# „Untertitel" werden auch in kopf/build/build_cover.py eingehängt, damit
-# passend() den Titel in der richtigen Schrift ausmisst.
+# Schriften: Titel in Montserrat ExtraBold, Untertitel in Montserrat Medium
+# (SIL Open Font License, Dateien in schriften/).
+# Alle übrigen Schnitte bleiben Inter.
 SCHRIFTEN = Path(__file__).resolve().parent / "schriften"
-EIGENE = {"Titel": ("DMSerifDisplay-Regular.ttf", 1.0),
-          "Untertitel": ("Lora-Regular.ttf", 1.1)}
+EIGENE = {"Titel": ("Montserrat-ExtraBold.ttf", 1.0),
+          "Untertitel": ("Montserrat-Medium.ttf", 0.95)}
 _inter = K.schrift
 
 
@@ -413,7 +411,9 @@ def vorderseite(bild, x0, y0, b, h, cfg, foto=False, titel_y=None):
         y += font.size * 1.04
     zentriert(z, zeilen[-1], mitte, y - font.size * 0.02, letzte,
               FARBE["akzent"])
-    y += letzte.size * 1.30
+    # Linie nach dem tatsächlichen Schriftbild setzen, nicht nach der
+    # Schriftgröße — sonst klebt sie je nach Schrift an der letzten Zeile.
+    y += letzte.getbbox(zeilen[-1])[3] + letzte.size * 0.34
 
     z.rounded_rectangle((mitte - b * 0.07, y, mitte + b * 0.07, y + 9),
                         radius=4, fill=FARBE["akzent"])

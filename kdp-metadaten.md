@@ -666,7 +666,7 @@ davon, dass im Impressum kein DNB-Hinweis steht.
 
 **KI-Angabe:** Der Text wurde mit Claude erzeugt und anschließend bearbeitet —
 **„KI-erzeugter Text: ja“**. Der Umschlag ist **ohne** KI-Bild gezeichnet
-(Zündschnur, Pillow in `burnout/build/build_cover.py`; Titelschrift DM Serif Display, Untertitel Lora, beide SIL Open Font License, Dateien in `burnout/build/schriften/`) — **„KI-erzeugte Bilder:
+(Zündschnur, Pillow in `burnout/build/build_cover.py`; Titelschrift Montserrat ExtraBold, Untertitel Montserrat Medium, beide SIL Open Font License, Dateien in `burnout/build/schriften/`) — **„KI-erzeugte Bilder:
 nein“**. Wird später ein Higgsfield-Foto als `burnout/cover/titelbild.png`
 eingesetzt, ändert sich das auf **ja**; dann auch prüfen, ob der
 Higgsfield-Tarif die kommerzielle Nutzung auf einem Buchumschlag erlaubt, und
