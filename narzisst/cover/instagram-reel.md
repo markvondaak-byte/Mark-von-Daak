@@ -48,9 +48,8 @@ Kein Ersatz für Beratung oder Therapie. Bei Gewalt oder akuter Gefahr: Notruf 1
 
 ## Hinweise
 
-- **Link in der Bio:** Der Bücher-Linktree (https://markvondaak-byte.github.io)
-  zeigt das Buch erst, wenn der Amazon-Link eingetragen ist. Bis dahin auf
-  die Amazon-Seite des Buchs verlinken oder den Link im Linktree nachtragen.
+- **Link in der Bio:** Bücher-Linktree https://markvondaak-byte.github.io —
+  das Buch steht dort ganz oben (Amazon: https://www.amazon.de/dp/B0HPV529N9).
 - Keine Diagnosen über reale Personen, keine Heilversprechen — der Text
   beschreibt Muster und verweist auf Hilfe, wie das Buch selbst.
 - 14 Hashtags; Instagram erlaubt 30, empfiehlt aber wenige, passende.
