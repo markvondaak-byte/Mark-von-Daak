@@ -154,6 +154,37 @@ def lesebestaetigung(groesse=30):
                     breite=420)
 
 
+# --- KI-Kennzeichnung --------------------------------------------------------
+# Das Schlafzimmerfoto ist mit Higgsfield KI-generiert. Deshalb trägt das
+# Video über die ganze Laufzeit sichtbar „KI-generiert“ und den Hinweis in
+# den Metadaten — wie der Trailer zu „Die Dopamin-Lüge“. Oben links,
+# unterhalb der Kopfzeile von Instagram und weg von den Knöpfen rechts.
+KI_TEXT = "KI-generiert"
+KI_METADATEN = ("KI-generierter Inhalt: Bildmotiv mit KI erzeugt, Video "
+                "programmatisch gesetzt. Werbevideo zu „Der Narzisst in "
+                "meinem Bett“ von Mark von Daak.")
+
+
+def ki_kennzeichen():
+    f = schrift("SemiBold", 30)
+    breite = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(KI_TEXT, font=f)
+    stern = 30
+    b, h = round(breite + stern + 64), 58
+    bild = Image.new("RGBA", (b, h), (0, 0, 0, 0))
+    z = ImageDraw.Draw(bild)
+    z.rounded_rectangle((0, 0, b - 1, h - 1), radius=h / 2,
+                        fill=(8, 10, 14, 190), outline=(255, 255, 255, 90),
+                        width=2)
+    mx, my, r = 24 + stern / 2, h / 2, stern / 2
+    z.polygon([(mx, my - r), (mx + r * 0.28, my - r * 0.28), (mx + r, my),
+               (mx + r * 0.28, my + r * 0.28), (mx, my + r),
+               (mx - r * 0.28, my + r * 0.28), (mx - r, my),
+               (mx - r * 0.28, my - r * 0.28)], fill=AKZENT + (255,))
+    z.text((24 + stern + 12, h / 2), KI_TEXT, font=f, fill=TEXT + (255,),
+           anchor="lm")
+    return bild
+
+
 # --- Video -------------------------------------------------------------------
 class Video:
     def __init__(self):
@@ -207,6 +238,7 @@ class Video:
         self.s6hilfe = textbild(
             ["Bei Gewalt: Notruf 110 · Hilfetelefon 116 016"], 30,
             "Medium", (150, 160, 174))
+        self.ki = ki_kennzeichen()
 
     def bild(self, t):
         # Grund: in Szene 1 und 2 das Foto in Fahrt, danach unscharf
@@ -282,6 +314,8 @@ class Video:
         if t < 0.4:
             ergebnis = Image.blend(Image.new("RGB", (B, H)), ergebnis,
                                    klemmen(t / 0.4))
+        # Zuletzt, damit die Kennzeichnung auch in Ein- und Abblende steht
+        ergebnis.paste(self.ki, (56, 210), self.ki)
         return ergebnis
 
 
@@ -297,7 +331,11 @@ def main():
               "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{B}x{H}",
               "-r", str(FPS), "-i", "-",
               "-c:v", "libx264", "-preset", "slow", "-crf", "18",
-              "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+              "-pix_fmt", "yuv420p",
+              "-metadata", "title=Der Narzisst in meinem Bett — Werbevideo",
+              "-metadata", f"comment={KI_METADATEN}",
+              "-metadata", f"description={KI_METADATEN}",
+              "-movflags", "+faststart+use_metadata_tags",
               str(ziel)]
     prozess = subprocess.Popen(befehl, stdin=subprocess.PIPE)
     anzahl = round(DAUER * FPS)
