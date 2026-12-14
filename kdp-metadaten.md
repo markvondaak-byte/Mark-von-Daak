@@ -643,7 +643,8 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 | Preis | für 70 % Tantieme bei Amazon.de zwischen 2,99 € und 9,99 € |
 
 **Werbevideo:** `burnout/out/werbevideo-9x16.mp4` — 1080 × 1920, 26 s, ohne
-Ton. Hook („Sieben Stunden geschlafen. Und trotzdem leer.“), „Viel zu tun“,
+Ton. Hook mit einer gezeichneten, abbrennenden Zündschnur („Sieben Stunden
+geschlafen. Und trotzdem leer.“), „Viel zu tun“,
 vier Warnzeichen, Wendung („Du bist nicht schwach. Du warst zu lange
 stark.“), Inhalte, Buch mit „Jetzt erhältlich · Taschenbuch · Hardcover ·
 E-Book · bei Amazon“ und der Telefonseelsorge. Jede Aussage steht so oder
