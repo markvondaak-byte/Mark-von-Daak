@@ -1,6 +1,6 @@
 ---
 typ: kapitel
-nummer: 15
+nummer: 19
 titel: Für Angehörige, Freunde und Kollegen
 kopfzeile: Für Angehörige
 ---

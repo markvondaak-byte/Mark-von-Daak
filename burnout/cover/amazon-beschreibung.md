@@ -5,11 +5,11 @@ grenze: 4000 Zeichen inklusive Auszeichnung
 
 # Amazon-Beschreibung — Ich funktioniere nur noch
 
-Geprüft gegen `burnout/kapitel/`: 16 Kapitel in drei Teilen (Erkennen,
+Geprüft gegen `burnout/kapitel/`: 20 Kapitel in drei Teilen (Erkennen,
 Verstehen, Zurückfinden), dazu „Drei Geschichten“, ein Kapitel für
 Angehörige, Freunde und Kollegen, häufige Fragen und eine Übersicht der
-Anlaufstellen. Jedes Kapitel endet mit „Kurz gefasst“. Keine Übungen, kein
-Arbeitsteil. 80 Seiten, Taschenbuch und Hardcover 15,24 × 22,86 cm, dazu
+Anlaufstellen und „Drei Wege zurück“. Jedes Kapitel endet mit „Kurz gefasst“. Keine Übungen, kein
+Arbeitsteil. 100 Seiten, Taschenbuch und Hardcover 15,24 × 22,86 cm, dazu
 Kindle.
 
 Zielgruppe: Berufstätige, pflegende Angehörige und Eltern, die seit Monaten
@@ -75,15 +75,17 @@ Wenn du dich darin wiedererkennst: **Du bist nicht faul und nicht zu schwach.** 
 
 - Die Notbremse ziehen: Arzttermin, Krankschreibung, die ersten Tage
 - Schlaf, Bewegung, Essen — ohne neues Leistungsprojekt
-- Abschalten lernen, Grübeln unterbrechen, Nein sagen
+- Abschalten lernen, Grübeln unterbrechen, freundlicher mit dir selbst sein, Nein sagen
+- Schwierige Gespräche mit Chefin, Partner und Kindern
 - Therapie, Klinik, Reha und die stufenweise Rückkehr in den Job
+- Herausfinden, was dir wirklich wichtig ist
 
 **Das macht dieses Buch besonders**
 
 - **Klar statt Fachchinesisch:** verständlich, warmherzig, auf den Punkt
 - **Ehrlich:** keine Diagnosen, keine Patentrezepte, keine leeren Versprechen
 - **Entlastend:** keine Übungen, keine Hausaufgaben — jedes Kapitel endet mit „Kurz gefasst“
-- **Für alle:** mit drei Geschichten aus dem Leben, einem Kapitel für Angehörige und Kollegen, häufigen Fragen und den wichtigsten Anlaufstellen in Deutschland, Österreich und der Schweiz
+- **Für alle:** mit drei Geschichten aus dem Leben und wie es weiterging, einem Kapitel für Angehörige und Kollegen, häufigen Fragen und den wichtigsten Anlaufstellen in Deutschland, Österreich und der Schweiz
 
 **Du warst lange stark. Jetzt darfst du dich um dich selbst kümmern.**
 
@@ -95,7 +97,7 @@ Wenn du dich darin wiedererkennst: **Du bist nicht faul und nicht zu schwach.** 
 
 Direkt in das Beschreibungsfeld kopieren (Quelltext-Ansicht oder einfach
 einfügen). KDP erlaubt nur wenige HTML-Elemente; hier stehen ausschließlich
-`h4`, `h5`, `p`, `b`, `i`, `ul` und `li`. Länge: 2773 von 4.000
+`h4`, `h5`, `p`, `b`, `i`, `ul` und `li`. Länge: 2949 von 4.000
 Zeichen inklusive HTML.
 
 ```html
@@ -120,15 +122,17 @@ Zeichen inklusive HTML.
 <ul>
 <li>Die Notbremse ziehen: Arzttermin, Krankschreibung, die ersten Tage</li>
 <li>Schlaf, Bewegung, Essen &mdash; ohne neues Leistungsprojekt</li>
-<li>Abschalten lernen, Gr&uuml;beln unterbrechen, Nein sagen</li>
+<li>Abschalten lernen, Gr&uuml;beln unterbrechen, freundlicher mit dir selbst sein, Nein sagen</li>
+<li>Schwierige Gespr&auml;che mit Chefin, Partner und Kindern</li>
 <li>Therapie, Klinik, Reha und die stufenweise R&uuml;ckkehr in den Job</li>
+<li>Herausfinden, was dir wirklich wichtig ist</li>
 </ul>
 <h5>Das macht dieses Buch besonders</h5>
 <ul>
 <li><b>Klar statt Fachchinesisch:</b> verst&auml;ndlich, warmherzig, auf den Punkt</li>
 <li><b>Ehrlich:</b> keine Diagnosen, keine Patentrezepte, keine leeren Versprechen</li>
 <li><b>Entlastend:</b> keine &Uuml;bungen, keine Hausaufgaben &mdash; jedes Kapitel endet mit &bdquo;Kurz gefasst&ldquo;</li>
-<li><b>F&uuml;r alle:</b> mit drei Geschichten aus dem Leben, einem Kapitel f&uuml;r Angeh&ouml;rige und Kollegen, h&auml;ufigen Fragen und den wichtigsten Anlaufstellen in Deutschland, &Ouml;sterreich und der Schweiz</li>
+<li><b>F&uuml;r alle:</b> mit drei Geschichten aus dem Leben und wie es weiterging, einem Kapitel f&uuml;r Angeh&ouml;rige und Kollegen, h&auml;ufigen Fragen und den wichtigsten Anlaufstellen in Deutschland, &Ouml;sterreich und der Schweiz</li>
 </ul>
 <p><b>Du warst lange stark. Jetzt darfst du dich um dich selbst k&uuml;mmern.</b></p>
 <p><i>Dieses Buch ist kein medizinischer oder psychotherapeutischer Ratgeber und stellt keine Diagnosen. In einer akuten Krise w&auml;hle den Notruf 112; die Telefonseelsorge ist rund um die Uhr unter 0800 111 0 111 erreichbar.</i></p>

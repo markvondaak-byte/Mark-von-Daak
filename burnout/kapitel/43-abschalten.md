@@ -1,6 +1,6 @@
 ---
 typ: kapitel
-nummer: 11
+nummer: 12
 titel: Abschalten lernen
 kopfzeile: Abschalten lernen
 ---

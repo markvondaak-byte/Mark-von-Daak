@@ -1,6 +1,6 @@
 ---
 typ: kapitel
-nummer: 10
+nummer: 11
 titel: Schlaf, Bewegung, Essen — die Grundlagen
 kopfzeile: Schlaf, Bewegung, Essen
 ---

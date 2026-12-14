@@ -607,7 +607,7 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 | Autor | Mark von Daak |
 | Sprache | Deutsch |
 | Altersfreigabe | keine jugendgefährdenden Inhalte |
-| Seiten | 80 |
+| Seiten | 100 |
 
 **Taschenbuch**
 
@@ -616,8 +616,8 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 | Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
 | Papier / Druckfarbe | weiß / Schwarzweiß |
 | Anschnitt | nein (Innenteil ohne randabfallende Elemente) |
-| Rückenbreite | 4,58 mm — **mit** Rückentext (ab 79 Seiten erlaubt) |
-| Umschlag gesamt | 12,430 × 9,250 Zoll (315,73 × 234,95 mm) |
+| Rückenbreite | 5,72 mm — **mit** Rückentext (ab 79 Seiten erlaubt) |
+| Umschlag gesamt | 12,475 × 9,250 Zoll (316,87 × 234,95 mm) |
 | Innenteil | `burnout/out/ich-funktioniere-nur-noch-druck.pdf` |
 | Umschlag | `burnout/out/cover-druck.pdf` |
 
@@ -628,8 +628,8 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 |---|---|
 | Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
 | Papier / Druckfarbe | weiß / Schwarzweiß |
-| Rücken der Buchdecke | 13,57 mm — mit Rückentext |
-| Umschlag gesamt | **13,951 × 10,417 Zoll** (354,36 × 264,59 mm) |
+| Rücken der Buchdecke | 14,71 mm — mit Rückentext |
+| Umschlag gesamt | **13,996 × 10,417 Zoll** (355,50 × 264,59 mm) |
 | Innenteil | `burnout/out/ich-funktioniere-nur-noch-druck.pdf` |
 | Umschlag | `burnout/out/cover-hardcover-druck.pdf` |
 
@@ -665,7 +665,7 @@ davon, dass im Impressum kein DNB-Hinweis steht.
 
 **KI-Angabe:** Der Text wurde mit Claude erzeugt und anschließend bearbeitet —
 **„KI-erzeugter Text: ja“**. Der Umschlag ist **ohne** KI-Bild gezeichnet
-(Kerze, Pillow in `burnout/build/build_cover.py`) — **„KI-erzeugte Bilder:
+(Kerze, Pillow in `burnout/build/build_cover.py`; Titelschrift DM Serif Display, Untertitel Lora, beide SIL Open Font License, Dateien in `burnout/build/schriften/`) — **„KI-erzeugte Bilder:
 nein“**. Wird später ein Higgsfield-Foto als `burnout/cover/titelbild.png`
 eingesetzt, ändert sich das auf **ja**; dann auch prüfen, ob der
 Higgsfield-Tarif die kommerzielle Nutzung auf einem Buchumschlag erlaubt, und

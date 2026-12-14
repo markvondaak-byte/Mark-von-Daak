@@ -1,6 +1,6 @@
 ---
 typ: kapitel
-nummer: 13
+nummer: 16
 titel: Hilfe annehmen — Therapie, Klinik, Reha
 kopfzeile: Hilfe annehmen
 ---

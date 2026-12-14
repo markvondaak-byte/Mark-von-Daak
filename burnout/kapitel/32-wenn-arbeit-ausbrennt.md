@@ -82,7 +82,7 @@ abgeschaltet — auch wenn er physisch auf dem Sofa sitzt.
 
 Studien zur sogenannten erweiterten Erreichbarkeit zeigen, dass ständige
 Verfügbarkeit mit mehr Erschöpfung und schlechterem Schlaf verbunden ist.
-Kapitel 11 beschreibt, warum das innere Abschalten so wichtig ist und wie es
+Kapitel 12 beschreibt, warum das innere Abschalten so wichtig ist und wie es
 gelingen kann.
 
 ## Berufe mit erhöhtem Risiko

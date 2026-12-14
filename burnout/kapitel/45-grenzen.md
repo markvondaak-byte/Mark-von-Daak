@@ -1,6 +1,6 @@
 ---
 typ: kapitel
-nummer: 12
+nummer: 14
 titel: Grenzen setzen und Nein sagen
 kopfzeile: Grenzen setzen
 ---

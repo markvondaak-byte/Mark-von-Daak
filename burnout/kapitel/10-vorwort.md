@@ -47,18 +47,22 @@ brauchst.
   Depression und anderen Ursachen von Erschöpfung unterscheidet.
 - **Teil II — Verstehen** erklärt, was Dauerstress im Körper anrichtet, welche
   Arbeitsbedingungen ausbrennen, welche inneren Antreiber dich dabei
-  festhalten und warum auch Pflegende, Eltern und Ehrenamtliche betroffen sind.
+  festhalten, warum auch Pflegende, Eltern und Ehrenamtliche betroffen sind
+  und welche Rolle Geschlecht und Lebensphase spielen.
 - **Teil III — Zurückfinden** zeigt, wie du die Notbremse ziehst, was Schlaf,
-  Bewegung und Pausen bewirken können, wie du abschalten und Nein sagen
-  lernst, welche Hilfe es gibt und wie die Rückkehr gelingt. Er schließt mit
-  einem Kapitel für Angehörige und Kollegen und mit häufigen Fragen.
+  Bewegung und Pausen bewirken können, wie du abschalten, freundlicher mit
+  dir selbst umgehen und Nein sagen lernst, wie schwierige Gespräche
+  gelingen, welche Hilfe es gibt, wie die Rückkehr gelingt und wie du
+  herausfindest, was dir wirklich wichtig ist. Er schließt mit einem Kapitel
+  für Angehörige und Kollegen, mit häufigen Fragen und damit, wie es Sabine,
+  Daniel und Petra weiter ergangen ist.
 
 ## So liest du dieses Buch
 
 - Lies in kleinen Portionen. Wer ausgebrannt ist, kann sich oft schlecht
   konzentrieren. Ein Kapitel am Tag ist genug, ein halbes auch.
 - Die Kapitel bauen aufeinander auf, lassen sich aber auch einzeln lesen.
-  Wenn du gerade nicht mehr kannst, beginne mit Kapitel 9, „Die Notbremse
+  Wenn du gerade nicht mehr kannst, beginne mit Kapitel 10, „Die Notbremse
   ziehen“.
 - Jedes Kapitel endet mit einem Kasten **„Kurz gefasst“**. Dort steht das
   Wichtigste in wenigen Sätzen — zum Wiederfinden, wenn der Kopf voll ist.

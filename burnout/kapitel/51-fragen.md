@@ -1,6 +1,6 @@
 ---
 typ: kapitel
-nummer: 16
+nummer: 20
 titel: Häufige Fragen
 kopfzeile: Häufige Fragen
 ---
@@ -51,7 +51,7 @@ gilt in Deutschland eine Frist von drei Wochen.
 ## Soll ich meinen Job kündigen?
 
 Diese Frage stellen sich viele, oft schon in der akuten Erschöpfung. Wie in
-Kapitel 9 beschrieben, ist das selten der richtige Moment für schwer
+Kapitel 10 beschrieben, ist das selten der richtige Moment für schwer
 umkehrbare Entscheidungen. Eine Kündigung kann außerdem Folgen beim
 Arbeitslosengeld haben. Wenn die Arbeit dauerhaft krank macht, kann ein
 Wechsel richtig sein — am besten gut vorbereitet und mit etwas Kraft im
@@ -91,7 +91,7 @@ hält.
 ## Kann ich ein zweites Burnout bekommen?
 
 Ja, das Risiko eines Rückfalls besteht, besonders wenn sich an den
-Umständen nichts ändert. Deshalb sind die Veränderungen aus Kapitel 14 und
+Umständen nichts ändert. Deshalb sind die Veränderungen aus Kapitel 17 und
 das Wissen um die eigenen Frühwarnzeichen so wichtig. Wer sie ernst nimmt,
 kann früh gegensteuern.
 
@@ -107,9 +107,49 @@ Einnahme mit deiner Ärztin, besonders wenn du andere Medikamente nimmst.
 
 Du kannst niemanden zwingen, Hilfe anzunehmen. Du kannst aber deine Sorge
 ausdrücken, konkrete Unterstützung anbieten und deine eigenen Grenzen
-wahren. Kapitel 15 gibt dafür Hinweise. Wenn du dir ernsthaft Sorgen um sein
+wahren. Kapitel 19 gibt dafür Hinweise. Wenn du dir ernsthaft Sorgen um sein
 Leben machst, hol Hilfe — auch gegen seinen Willen. Und such dir selbst
 Unterstützung, etwa bei einer Beratungsstelle.
+
+## Ist Burnout eine Modediagnose?
+
+Das Wort ist in Mode, das Problem nicht. Schon in den 1970er-Jahren wurde
+die Erschöpfung von Menschen in helfenden Berufen beschrieben, und seither
+haben Tausende Studien das Phänomen untersucht. Die Weltgesundheitsorganisation
+führt Burnout heute als Phänomen im Zusammenhang mit der Arbeit. Dass viele
+darüber sprechen, heißt nicht, dass es weniger ernst ist — sondern eher, dass
+das Schweigen kleiner wird.
+
+## Wie erkläre ich meinen Kindern, was los ist?
+
+Ehrlich und dem Alter angemessen. Kinder merken, dass etwas nicht stimmt, und
+füllen Lücken sonst mit eigenen, oft schlimmeren Erklärungen. Ein Satz wie
+„Ich bin sehr erschöpft und brauche Ruhe, damit es mir wieder besser geht“
+reicht oft. Wichtig ist die Botschaft, dass sie keine Schuld tragen und
+dass sich Erwachsene um das Problem kümmern. Mehr dazu steht in Kapitel 15.
+
+## Kann ich während der Krankschreibung Sport machen?
+
+Ja, wenn es der Genesung dient und deine Ärztin nichts dagegen hat. Ein
+Spaziergang, Radfahren oder Schwimmen fördern meist die Erholung. Wichtig
+ist, dass du dich nicht überforderst und den Sport nicht zur nächsten
+Leistungsaufgabe machst. Im Zweifel sprich mit deiner Ärztin darüber.
+
+## Hilft es, alles hinzuwerfen und auszuwandern?
+
+Der Wunsch, alles hinter sich zu lassen, ist bei Erschöpfung verständlich.
+Doch die inneren Antreiber reisen mit. Wer in einer neuen Umgebung genauso
+viel von sich verlangt wie vorher, landet leicht wieder am selben Punkt.
+Große Lebensentscheidungen gelingen meist besser, wenn erst wieder Kraft da
+ist und du weißt, wohin du willst — nicht nur, wovon du wegwillst.
+
+## Was ist, wenn ich mich in der Therapie nicht verstanden fühle?
+
+Die Beziehung zur Therapeutin oder zum Therapeuten ist einer der wichtigsten
+Faktoren für den Erfolg. In Deutschland sind die ersten Sitzungen als
+Probesitzungen gedacht, damit du prüfen kannst, ob es passt. Sprich offen an,
+was dich stört. Wenn es dann immer noch nicht passt, ist ein Wechsel
+erlaubt und kein Zeichen von Versagen.
 
 ## Ist es irgendwann zu spät?
 

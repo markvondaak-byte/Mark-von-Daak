@@ -77,12 +77,21 @@ nach dem Kapitel ihrer ersten Erwähnung.
 - Roskam, I. u. a. (2021): Parental burnout around the globe: A 42-country
   study. *Affective Science* 2 (1), 58–79.
 
-**Kapitel 9 — Die Notbremse ziehen**
+**Kapitel 9 — Frauen, Männer, Lebensphasen**
+
+- Purvanova, R. K. und Muros, J. P. (2010): Gender differences in burnout:
+  A meta-analysis. *Journal of Vocational Behavior* 77 (2), 168–185.
+- Daminger, A. (2019): The cognitive dimension of household labor.
+  *American Sociological Review* 84 (4), 609–633.
+- Addis, M. E. und Mahalik, J. R. (2003): Men, masculinity, and the
+  contexts of help seeking. *American Psychologist* 58 (1), 5–14.
+
+**Kapitel 10 — Die Notbremse ziehen**
 
 - Entgeltfortzahlungsgesetz (EntgFG), § 3; Sozialgesetzbuch Fünftes Buch
   (SGB V), §§ 44 und 48 (Krankengeld).
 
-**Kapitel 10 — Schlaf, Bewegung, Essen**
+**Kapitel 11 — Schlaf, Bewegung, Essen**
 
 - Söderström, M. u. a. (2012): Insufficient sleep predicts clinical burnout.
   *Journal of Occupational Health Psychology* 17 (2), 175–183.
@@ -93,7 +102,7 @@ nach dem Kapitel ihrer ersten Erwähnung.
   experiences reduce stress in the context of daily life based on salivary
   biomarkers. *Frontiers in Psychology* 10, 722.
 
-**Kapitel 11 — Abschalten lernen**
+**Kapitel 12 — Abschalten lernen**
 
 - Sonnentag, S. und Fritz, C. (2007): The Recovery Experience
   Questionnaire. *Journal of Occupational Health Psychology* 12 (3),
@@ -105,18 +114,29 @@ nach dem Kapitel ihrer ersten Erwähnung.
   individuals: A meta-analysis. *Journal of Psychosomatic Research* 78 (6),
   519–528.
 
-**Kapitel 12 — Grenzen setzen und Nein sagen**
+**Kapitel 13 — Freundlich mit dir selbst sein**
+
+- Neff, K. D. (2003): Self-compassion: An alternative conceptualization of
+  a healthy attitude toward oneself. *Self and Identity* 2 (2), 85–101.
+- Zessin, U., Dickhäuser, O. und Garbade, S. (2015): The relationship
+  between self-compassion and well-being: A meta-analysis. *Applied
+  Psychology: Health and Well-Being* 7 (3), 340–364.
+- Breines, J. G. und Chen, S. (2012): Self-compassion increases
+  self-improvement motivation. *Personality and Social Psychology
+  Bulletin* 38 (9), 1133–1143.
+
+**Kapitel 14 — Grenzen setzen und Nein sagen**
 
 - Arbeitszeitgesetz (ArbZG), §§ 3 und 5; Arbeitsschutzgesetz (ArbSchG), § 5
   (Gefährdungsbeurteilung einschließlich psychischer Belastungen).
 
-**Kapitel 13 — Hilfe annehmen**
+**Kapitel 16 — Hilfe annehmen**
 
 - Ahola, K. u. a. (2017): Interventions to alleviate burnout symptoms and to
   support return to work among employees with burnout: Systematic review
   and meta-analysis. *Burnout Research* 4, 1–11.
 
-**Kapitel 14 — Zurück in den Alltag**
+**Kapitel 17 — Zurück in den Alltag**
 
 - Jonsdottir, I. H. u. a. (2013): Cognitive impairment in patients with
   stress-related exhaustion. *Stress* 16 (2), 181–190.
@@ -124,6 +144,17 @@ nach dem Kapitel ihrer ersten Erwähnung.
   Wiedereingliederung); Sozialgesetzbuch Neuntes Buch (SGB IX), § 167
   Absatz 2 (betriebliches Eingliederungsmanagement).
 
-**Kapitel 16 — Häufige Fragen**
+**Kapitel 18 — Was dir wirklich wichtig ist**
+
+- Wrzesniewski, A. und Dutton, J. E. (2001): Crafting a job: Revisioning
+  employees as active crafters of their work. *Academy of Management
+  Review* 26 (2), 179–201.
+- Tims, M., Bakker, A. B. und Derks, D. (2013): The impact of job crafting
+  on job demands, job resources, and well-being. *Journal of Occupational
+  Health Psychology* 18 (2), 230–240.
+- Teilzeit- und Befristungsgesetz (TzBfG), §§ 8 und 9a (Teilzeit und
+  Brückenteilzeit).
+
+**Kapitel 20 — Häufige Fragen**
 
 - Bundesurlaubsgesetz (BUrlG), § 9; Kündigungsschutzgesetz (KSchG), § 4.
