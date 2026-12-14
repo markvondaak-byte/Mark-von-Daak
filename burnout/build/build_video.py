@@ -69,7 +69,7 @@ schrift, fenster, aus_kubisch = KV.schrift, KV.fenster, KV.aus_kubisch
 klemmen, einsetzen, einblenden = KV.klemmen, KV.einsetzen, KV.einblenden
 
 
-def textbild(zeilen, groesse, schnitt="Black", farbe=TEXT, **kw):
+def textbild(zeilen, groesse, schnitt="Titel", farbe=TEXT, **kw):
     return KV.textbild(zeilen, groesse, schnitt, farbe, **kw)
 
 
@@ -83,6 +83,10 @@ def _umschlag():
 
 
 UC = _umschlag()
+# Große Zeilen in der Titelschrift des Umschlags (DM Serif Display), der Rest
+# in Inter — textbild() und punktzeile() lesen KV.schrift beim Aufruf.
+KV.schrift = UC.schrift
+schrift = UC.schrift
 
 
 def kerzenszene():

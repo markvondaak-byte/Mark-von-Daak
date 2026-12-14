@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 WURZEL = Path(__file__).resolve().parents[2]
 BAND = WURZEL / "burnout"
@@ -48,7 +48,28 @@ def _kopf_umschlag():
 
 K = _kopf_umschlag()
 DPI, PX_JE_MM, PT_JE_MM, SS = K.DPI, K.PX_JE_MM, K.PT_JE_MM, K.SS
-mm, schrift, verlauf, leuchten = K.mm, K.schrift, K.verlauf, K.leuchten
+mm, verlauf, leuchten = K.mm, K.verlauf, K.leuchten
+
+# Schriften: Titel in DM Serif Display, Untertitel in Lora (beide SIL Open
+# Font License, Dateien und Lizenzen unter burnout/build/schriften/), alles
+# andere in Inter wie bei den übrigen Titeln. Die Schnitte „Titel" und
+# „Untertitel" werden auch in kopf/build/build_cover.py eingehängt, damit
+# passend() den Titel in der richtigen Schrift ausmisst.
+SCHRIFTEN = Path(__file__).resolve().parent / "schriften"
+EIGENE = {"Titel": ("DMSerifDisplay-Regular.ttf", 1.0),
+          "Untertitel": ("Lora-Regular.ttf", 1.1)}
+_inter = K.schrift
+
+
+def schrift(schnitt, groesse):
+    if schnitt in EIGENE:
+        datei, faktor = EIGENE[schnitt]
+        return ImageFont.truetype(str(SCHRIFTEN / datei),
+                                  round(groesse * faktor))
+    return _inter(schnitt, groesse)
+
+
+K.schrift = schrift
 zentriert, passend, umbrechen, ebene = (K.zentriert, K.passend, K.umbrechen,
                                         K.ebene)
 
@@ -300,8 +321,8 @@ def vorderseite(bild, x0, y0, b, h, cfg, foto=False, titel_y=None):
     rand = b * 0.10
 
     zeilen = lage.get("titelzeilen") or [cfg["titel"]]
-    font = passend(z, zeilen[:-1] or zeilen, "Black", titel_max, b - 2 * rand)
-    letzte = schrift("Black", font.size * 1.22)
+    font = passend(z, zeilen[:-1] or zeilen, "Titel", titel_max, b - 2 * rand)
+    letzte = schrift("Titel", font.size * 1.22)
     for zeile in zeilen[:-1]:
         zentriert(z, zeile, mitte, y, font, FARBE["text"])
         y += font.size * 1.04
@@ -311,7 +332,7 @@ def vorderseite(bild, x0, y0, b, h, cfg, foto=False, titel_y=None):
 
     z.rounded_rectangle((mitte - b * 0.07, y, mitte + b * 0.07, y + 9),
                         radius=4, fill=FARBE["akzent"])
-    unter = schrift("Medium", b * 0.034)
+    unter = schrift("Untertitel", b * 0.034)
     untertitel = lage.get("untertitelzeilen") or [cfg["untertitel"]]
     for i, zeile in enumerate(untertitel):
         zentriert(z, zeile, mitte, y + 52 + i * unter.size * 1.32, unter,
@@ -343,7 +364,7 @@ def rueckseite(bild, x0, y0, b, h, feld, kopf_meta, absaetze, punkte):
                fill=FARBE["text_leise"])
 
     y = y0 + rand * 1.1
-    kopfzeile = schrift("ExtraBold", 74)
+    kopfzeile = schrift("Titel", 80)
     saetze = [s.strip() for s in kopf_meta.get("schlagzeile", "")
               .replace("? ", "?|").replace(". ", ".|").split("|") if s.strip()]
     for satz in saetze:
@@ -435,7 +456,7 @@ def cover_bauen(cfg, seiten, ziel_pdf, ziel_png, *, hardcover=False):
     if mit_ruecken_text:
         streifen = ebene((trim_h, ruecken))
         zs = ImageDraw.Draw(streifen)
-        f = schrift("SemiBold", min(ruecken * 0.38, mm(5)))
+        f = schrift("Titel", min(ruecken * 0.42, mm(5.5)))
         oberkante, _, _, unterkante = zs.textbbox((0, 0), cfg["titel"], font=f)
         zentriert(zs, f"{cfg['titel']}  ·  {cfg['autor']}", trim_h / 2,
                   (ruecken - (unterkante - oberkante)) / 2 - oberkante, f,
