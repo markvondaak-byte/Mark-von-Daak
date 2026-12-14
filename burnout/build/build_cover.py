@@ -11,8 +11,9 @@ kopf/build/build_cover.py. Gesetzt wird direkt als Rasterbild bei 300 dpi und
 als einzelnes Bild in ein PDF exakter Größe gelegt: keine Schriften, keine
 Transparenz, keine Ebenen.
 
-Motiv: eine heruntergebrannte Kerze auf einem Messingteller mit kleiner
-Flamme — ausgebrannt, aber nicht erloschen. Gezeichnet mit Pillow. Liegt
+Motiv: eine fast abgebrannte Zündschnur — lange verkohlt, nur noch ein
+kurzes Stück übrig, an der Spitze der Funke. Gezeichnet mit Pillow; dieselbe
+Zeichnung brennt im Werbevideo (build_video.py) ab. Liegt
 unter burnout/cover/titelbild.png ein Foto (etwa aus Higgsfield), trägt
 stattdessen das Foto die Vorderseite.
 """
@@ -20,6 +21,7 @@ stattdessen das Foto die Vorderseite.
 import importlib.util
 import io
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -81,15 +83,6 @@ FARBE = {
     "akzent": (244, 152, 74),
     "linie": (92, 74, 84),
     "licht": (120, 64, 30),
-    "flamme": (250, 164, 60),
-    "flamme_kern": (255, 244, 214),
-    "messing_hell": (214, 172, 104),
-    "messing": (150, 108, 52),
-    "messing_tief": (74, 50, 26),
-    "wachs_hell": (246, 236, 216),
-    "wachs_tief": (150, 128, 110),
-    "wachs_oben": (226, 206, 176),
-    "wachs_mulde": (250, 222, 170),
 }
 
 HINWEIS = ("Kein medizinischer oder psychotherapeutischer Ratgeber und kein "
@@ -164,146 +157,238 @@ def abdunkeln(bild, x0, y0, b, h, grund):
 
 
 # --- Motiv -------------------------------------------------------------------
-def quer_verlauf(groesse, links, rechts, hell, tief, licht_bei):
-    """Waagerechter Verlauf wie bei einem Zylinder: am hellsten bei
-    licht_bei (0 = links, 1 = rechts), zu den Rändern dunkler."""
-    breite = max(1, round(rechts - links))
-    zeile = Image.new("RGB", (breite, 1))
-    for x in range(breite):
-        t = x / breite
-        f = max(0.0, 1 - abs(t - licht_bei) * 1.35)
-        zeile.putpixel((x, 0), tuple(round(d + (w - d) * f)
-                                     for w, d in zip(hell, tief)))
-    bild = Image.new("RGB", groesse, tief)
-    bild.paste(zeile.resize((breite, groesse[1])), (round(links), 0))
-    return bild
+SCHNUR_FRISCH = (196, 158, 104)
+SCHNUR_RILLE = (128, 94, 58)
+SCHNUR_LICHT = (226, 196, 146)
+SCHNUR_KOHLE = (34, 28, 28)
+SCHNUR_ASCHE = (96, 90, 88)
+FUNKE_GLUT = (255, 186, 92)
+FUNKE_KERN = (255, 244, 214)
+
+# Verläufe der Schnur, als Anteil von Breite und Höhe der Fläche, auf die sie
+# gezeichnet wird (der erste Punkt ist das angezündete Ende).
+# Video 1080 × 1920: unten im Bild, die Texte stehen darüber.
+SCHNUR_VIDEO = [(1010 / 1080, 1040 / 1920), (900 / 1080, 1110 / 1920),
+                (770 / 1080, 1220 / 1920), (790 / 1080, 1370 / 1920),
+                (640 / 1080, 1480 / 1920), (430 / 1080, 1450 / 1920),
+                (260 / 1080, 1520 / 1920), (230 / 1080, 1680 / 1920),
+                (360 / 1080, 1790 / 1920), (520 / 1080, 1830 / 1920)]
+# Umschlag: im oberen Teil der Vorderseite, von rechts oben hereinkommend.
+SCHNUR_UMSCHLAG = [(1.08, 0.10), (0.86, 0.16), (0.66, 0.30), (0.70, 0.52),
+                   (0.52, 0.66), (0.30, 0.58), (0.20, 0.74), (0.34, 0.90),
+                   (0.56, 0.94)]
 
 
-def kerze_zeichnen(breite):
-    """Heruntergebrannte Kerze auf einem Messingteller, mit kleiner Flamme —
-    ausgebrannt, aber noch nicht erloschen. Als RGBA-Bild."""
-    b = breite * SS
-    h = round(b * 0.84)
-    bild = ebene((round(b), h))
-    groesse = bild.size
-    mx = b / 2
+def _catmull_rom(punkte, schritte=60):
+    p = [punkte[0]] + punkte + [punkte[-1]]
+    weg = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for s in range(schritte):
+            u = s / schritte
+            weg.append(tuple(
+                0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * u
+                       + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u * u
+                       + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * u ** 3)
+                for k in (0, 1)))
+    weg.append(punkte[-1])
+    return weg
 
-    # Teller: flache Ellipse mit Rand, Messing im Verlauf
-    ty, tb, th = h * 0.84, b * 0.92, b * 0.15
-    teller = (mx - tb / 2, ty - th / 2, mx + tb / 2, ty + th / 2)
-    m = Image.new("L", groesse, 0)
-    ImageDraw.Draw(m).ellipse((teller[0], teller[1] + th * 0.22, teller[2],
-                               teller[3] + th * 0.22), fill=255)
-    bild.paste(FARBE["messing_tief"], (0, 0), m)
-    m = Image.new("L", groesse, 0)
-    ImageDraw.Draw(m).ellipse(teller, fill=255)
-    bild.paste(quer_verlauf(groesse, teller[0], teller[2],
-                            FARBE["messing_hell"], FARBE["messing"], 0.35),
-               (0, 0), m)
-    z = ImageDraw.Draw(bild)
-    k = th * 0.16
-    z.ellipse((teller[0] + k * 2, teller[1] + k, teller[2] - k * 2,
-               teller[3] - k), outline=FARBE["messing_tief"] + (255,),
-              width=round(b * 0.004))
 
-    # Kerzenstumpf: kurzer Zylinder, links heller als rechts
-    kb, kh = b * 0.40, b * 0.22
-    unten = ty - th * 0.05
-    oben = unten - kh
-    links, rechts = mx - kb / 2, mx + kb / 2
-    deckel = kb * 0.22
-    # Wachspfütze auf dem Teller
-    z.ellipse((links - kb * 0.16, unten - deckel * 0.55, rechts + kb * 0.10,
-               unten + deckel * 0.75), fill=FARBE["wachs_oben"] + (255,))
-    z.ellipse((links - kb * 0.10, unten - deckel * 0.45, rechts + kb * 0.04,
-               unten + deckel * 0.55), fill=FARBE["wachs_hell"] + (255,))
-    wachs = quer_verlauf(groesse, links, rechts, FARBE["wachs_hell"],
-                         FARBE["wachs_tief"], 0.30)
-    m = Image.new("L", groesse, 0)
-    zm = ImageDraw.Draw(m)
-    zm.rectangle((links, oben, rechts, unten), fill=255)
-    zm.ellipse((links, unten - deckel / 2, rechts, unten + deckel / 2),
-               fill=255)
-    zm.ellipse((links, oben - deckel / 2, rechts, oben + deckel / 2), fill=255)
-    bild.paste(wachs, (0, 0), m)
-    # Wachstropfen, die über den Rand gelaufen sind: heller als die Wand,
-    # rechts eine feine Schattenkante, unten eine runde Perle
-    tropfen_ebene = ebene(groesse)
-    zt = ImageDraw.Draw(tropfen_ebene)
-    for x, laenge, dicke in ((-0.02, 0.62, 0.10), (0.20, 0.38, 0.07),
-                             (0.52, 0.80, 0.085), (0.83, 0.48, 0.09)):
-        x0 = links + kb * x
-        d = kb * dicke
-        y1 = oben + kh * laenge
-        zt.rounded_rectangle((x0 + d * 0.18, oben, x0 + d * 1.18, y1),
-                             radius=d / 2, fill=FARBE["wachs_tief"] + (150,))
-        zt.rounded_rectangle((x0, oben, x0 + d, y1), radius=d / 2,
-                             fill=FARBE["wachs_oben"] + (255,))
-        zt.ellipse((x0 - d * 0.12, y1 - d * 1.15, x0 + d * 1.12, y1 + d * 0.05),
-                   fill=FARBE["wachs_oben"] + (255,))
-        zt.rounded_rectangle((x0 + d * 0.22, oben, x0 + d * 0.45, y1 - d * 0.6),
-                             radius=d / 4, fill=FARBE["wachs_hell"] + (200,))
-    bild.alpha_composite(tropfen_ebene.filter(ImageFilter.GaussianBlur(b * 0.0015)))
-    # Oberseite: geschmolzene Mulde, etwas dunkler und glänzend
-    z.ellipse((links, oben - deckel / 2, rechts, oben + deckel / 2),
-              fill=FARBE["wachs_oben"] + (255,))
-    z.ellipse((links + kb * 0.12, oben - deckel * 0.32, rechts - kb * 0.12,
-               oben + deckel * 0.32), fill=FARBE["wachs_mulde"] + (255,))
-    # Docht, leicht gebogen
-    docht = [(mx, oben), (mx + b * 0.004, oben - b * 0.03),
-             (mx + b * 0.012, oben - b * 0.055)]
-    z.line(docht, fill=(24, 18, 16, 255), width=round(b * 0.009),
-           joint="curve")
+class Zuendschnur:
+    """Eine gezeichnete Zündschnur, die von oben nach unten abbrennt: vorn
+    die frische, gedrehte Schnur, dahinter verkohlt und zu Asche zerfallen,
+    an der Spitze der Funke mit Glut, Funkenflug und etwas Rauch."""
 
-    # Flamme: Tropfenform, außen Glut, innen fast weiß, unten ein Hauch Blau
-    fx, fy = mx + b * 0.012, oben - b * 0.05
-    fh, fw = b * 0.25, b * 0.085
+    def __init__(self, breite, hoehe, punkte, start=0.04, ende=0.86,
+                 dauer=8.4, hof=0.75):
+        B, H = breite, hoehe
+        self.groesse = (B, H)
+        k = self.k = breite / 1080          # Maßstab gegenüber dem Video
+        self.start, self.ende, self.dauer = start, ende, dauer
+        self.weg = _catmull_rom([(x * B, y * H) for x, y in punkte],
+                                schritte=round(60 * max(1, k)))
+        laengen = [0.0]
+        for (x0, y0), (x1, y1) in zip(self.weg, self.weg[1:]):
+            laengen.append(laengen[-1] + math.hypot(x1 - x0, y1 - y0))
+        self.gesamt = laengen[-1]
+        self.anteil = [l / self.gesamt for l in laengen]
 
-    def tropfen(skal, versatz=0.0):
-        p = []
-        for i in range(60):
-            w = 2 * math.pi * i / 60
-            s = math.sin(w)
-            yy = -math.cos(w)               # -1 oben, +1 unten
-            breite_t = (1 - (1 - (yy + 1) / 2) ** 1.6) ** 0.5
-            p.append((fx + s * fw * skal * breite_t + versatz * (1 - yy) * fw,
-                      fy - fh * skal * (1 - yy) / 2 * 1.0 + fh * 0.04))
-        return p
+        r = 15 * k
+        frisch = Image.new("RGBA", (B, H), (0, 0, 0, 0))
+        kohle = Image.new("RGBA", (B, H), (0, 0, 0, 0))
+        param = Image.new("L", (B, H), 0)
+        schatten = Image.new("L", (B, H), 0)
+        zf, zk = ImageDraw.Draw(frisch), ImageDraw.Draw(kohle)
+        zp, zs = ImageDraw.Draw(param), ImageDraw.Draw(schatten)
+        for (x, y), a in zip(self.weg, self.anteil):
+            zs.ellipse((x - r + 10 * k, y - r + 16 * k, x + r + 10 * k,
+                        y + r + 16 * k),
+                       fill=200)
+            zf.ellipse((x - r, y - r, x + r, y + r), fill=SCHNUR_FRISCH)
+            zk.ellipse((x - r * 0.86, y - r * 0.86, x + r * 0.86,
+                        y + r * 0.86), fill=SCHNUR_KOHLE)
+            zp.ellipse((x - r - 2, y - r - 2, x + r + 2, y + r + 2),
+                       fill=max(1, round(a * 254)))
+        # gedrehte Rillen und Glanzkante entlang der Schnur
+        zufall = random.Random(7)
+        abstand, gelaufen = 13.0 * k, 0.0
+        for (x0, y0), (x1, y1) in zip(self.weg, self.weg[1:]):
+            seg = math.hypot(x1 - x0, y1 - y0)
+            if seg == 0:
+                continue
+            tx, ty = (x1 - x0) / seg, (y1 - y0) / seg
+            nx, ny = -ty, tx
+            zf.line((x0 - nx * r * 0.45, y0 - ny * r * 0.45,
+                     x1 - nx * r * 0.45, y1 - ny * r * 0.45),
+                    fill=SCHNUR_LICHT, width=max(1, round(3 * k)))
+            gelaufen += seg
+            while gelaufen >= abstand:
+                gelaufen -= abstand
+                f = 1 - gelaufen / seg
+                mx, my = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+                # schräge Rille: um ca. 35° gegen die Querrichtung gedreht
+                dx = nx * 0.82 + tx * 0.57
+                dy = ny * 0.82 + ty * 0.57
+                zf.line((mx - dx * r * 0.95, my - dy * r * 0.95,
+                         mx + dx * r * 0.95, my + dy * r * 0.95),
+                        fill=SCHNUR_RILLE, width=max(1, round(4 * k)))
+                # Asche: helle Krümel auf der verkohlten Schnur
+                for _ in range(2):
+                    ax = mx + zufall.uniform(-r * 0.6, r * 0.6)
+                    ay = my + zufall.uniform(-r * 0.6, r * 0.6)
+                    g = zufall.uniform(1.0, 2.4) * k
+                    zk.ellipse((ax - g, ay - g, ax + g, ay + g),
+                               fill=SCHNUR_ASCHE)
+        self.frisch, self.kohle, self.param = frisch, kohle, param
+        self.schatten = schatten.filter(ImageFilter.GaussianBlur(12 * k))
 
-    glut = ebene(groesse)
-    ImageDraw.Draw(glut).polygon(tropfen(1.0, 0.10), fill=FARBE["flamme"] + (255,))
-    glut = glut.filter(ImageFilter.GaussianBlur(b * 0.006))
-    bild.alpha_composite(glut)
-    kern = ebene(groesse)
-    ImageDraw.Draw(kern).polygon(tropfen(0.58, 0.06),
-                                 fill=FARBE["flamme_kern"] + (255,))
-    kern = kern.filter(ImageFilter.GaussianBlur(b * 0.008))
-    bild.alpha_composite(kern)
-    blau = ebene(groesse)
-    r = fw * 0.32
-    ImageDraw.Draw(blau).ellipse((fx - r, fy - r * 1.2, fx + r, fy + r * 0.2),
-                                 fill=(110, 140, 220, 90))
-    bild.alpha_composite(blau.filter(ImageFilter.GaussianBlur(b * 0.006)))
+        self.glut = self._leuchten(round(620 * k), FUNKE_GLUT, 0.85)
+        self.hof = self._leuchten(round(1900 * k), (130, 70, 32), hof)
+        self.kern = self._leuchten(round(130 * k), FUNKE_KERN, 1.0)
+        self.rauch = self._leuchten(round(220 * k), (150, 146, 150), 0.30)
 
-    return bild.resize((breite, round(h / SS)), Image.LANCZOS), \
-        ((fx) / SS, (fy - fh * 0.45) / SS)
+        # Funkenflug: feste Liste, damit jedes Bild gleich ausfällt
+        zufall = random.Random(2024)
+        self.funken = []
+        t0 = 0.0
+        while t0 < 9.0:
+            t0 += zufall.uniform(0.008, 0.03)
+            w = zufall.uniform(0, 2 * math.pi)
+            v = zufall.uniform(180, 520) * k
+            self.funken.append((t0, math.cos(w) * v, math.sin(w) * v - 220 * k,
+                                zufall.uniform(0.25, 0.6),
+                                zufall.uniform(2.0, 4.5) * k))
+        self.rauchwolken = [(i * 0.22, zufall.uniform(-30, 30) * k,
+                             zufall.uniform(0.9, 1.4)) for i in range(45)]
+
+    @staticmethod
+    def _leuchten(durchmesser, farbe, staerke):
+        m = Image.new("L", (durchmesser, durchmesser), 0)
+        d = durchmesser
+        ImageDraw.Draw(m).ellipse((d * 0.34, d * 0.34, d * 0.66, d * 0.66),
+                                  fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(d * 0.095))
+        bild = Image.new("RGBA", (d, d), farbe + (0,))
+        bild.putalpha(m.point(lambda v: round(v * staerke)))
+        return bild
+
+    def anteil_bei(self, t):
+        f = min(max(t / self.dauer, 0.0), 1.0)
+        f = f * 0.75 + (1 - (1 - f) ** 3) * 0.25
+        return self.start + (self.ende - self.start) * f
+
+    def punkt(self, a):
+        for i in range(1, len(self.anteil)):
+            if self.anteil[i] >= a:
+                a0, a1 = self.anteil[i - 1], self.anteil[i]
+                f = 0 if a1 == a0 else (a - a0) / (a1 - a0)
+                (x0, y0), (x1, y1) = self.weg[i - 1], self.weg[i]
+                return x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+        return self.weg[-1]
+
+    def bild(self, t, grund):
+        """Zeichnet die Szene zum Zeitpunkt t auf eine Kopie von grund."""
+        B, H, k = *self.groesse, self.k
+        bild = grund.copy()
+        a = self.anteil_bei(t)
+        fx, fy = self.punkt(a)
+        flackern_ = 0.85 + 0.09 * math.sin(t * 23.0) + 0.06 * math.sin(t * 41.3)
+        hof = self.hof.copy()
+        hof.putalpha(hof.getchannel("A").point(lambda v: round(v * flackern_)))
+        bild.alpha_composite(hof, (round(fx - hof.width / 2),
+                                   round(fy - hof.height / 2)))
+        bild.paste((0, 0, 0), (0, 0), self.schatten)
+
+        schwelle = round(a * 254)
+        verbrannt = self.param.point(lambda v: 255 if 0 < v <= schwelle else 0)
+        schnur = self.frisch.copy()
+        schnur.paste(self.kohle, (0, 0),
+                     Image.composite(self.kohle.getchannel("A"),
+                                     Image.new("L", (B, H), 0), verbrannt))
+        # verbranntes Stück ohne frische Ränder
+        rand = Image.composite(Image.new("L", (B, H), 0),
+                               self.frisch.getchannel("A"), verbrannt)
+        alpha = Image.composite(self.kohle.getchannel("A"), rand, verbrannt)
+        schnur.putalpha(alpha)
+        bild.alpha_composite(schnur)
+
+        # Rauch steigt vom Weg des Funkens auf
+        for start, versatz, groesse in self.rauchwolken:
+            alter = t - start
+            if alter < 0 or alter > 2.4:
+                continue
+            ra = self.anteil_bei(start)
+            rx, ry = self.punkt(ra)
+            s = round(self.rauch.width * groesse * (0.5 + alter * 0.6))
+            wolke = self.rauch.resize((s, s))
+            staerke = math.sin(math.pi * alter / 2.4) * 0.9
+            wolke.putalpha(wolke.getchannel("A").point(
+                lambda v: round(v * staerke)))
+            bild.alpha_composite(wolke, (round(rx + versatz + alter * 40 * k - s / 2),
+                                         round(ry - alter * 260 * k - s / 2)))
+
+        glut = self.glut
+        bild.alpha_composite(glut, (round(fx - glut.width / 2),
+                                    round(fy - glut.height / 2)))
+        z = ImageDraw.Draw(bild)
+        for t0, vx, vy, leben, dicke in self.funken:
+            alter = t - t0
+            if alter < 0 or alter > leben or t0 > self.dauer:
+                continue
+            sx, sy = self.punkt(self.anteil_bei(t0))
+            x = sx + vx * alter
+            y = sy + vy * alter + 900 * k * alter * alter
+            hx = x - vx * 0.05
+            hy = y - (vy + 1800 * k * alter) * 0.05
+            rest = 1 - alter / leben
+            farbe = (255, round(170 + 80 * rest), round(80 + 150 * rest),
+                     round(255 * rest))
+            z.line((hx, hy, x, y), fill=farbe, width=round(dicke))
+        kern = self.kern
+        bild.alpha_composite(kern, (round(fx - kern.width / 2),
+                                    round(fy - kern.height / 2)))
+        return bild
 
 
 def motiv(bild, x0, y0, b, h):
-    breite = round(b * 0.60)
-    kerze, flamme = kerze_zeichnen(breite)
-    sx = round(x0 + (b - kerze.width) / 2)
-    sy = round(y0 + h * 0.10)
-    fx, fy = sx + flamme[0], sy + flamme[1]
-    # warmes Licht um die Flamme, ins Bild gerechnet
-    leuchten(bild, (round(fx), round(fy)), round(b * 0.46), FARBE["licht"],
-             0.55)
-    leuchten(bild, (round(fx), round(fy)), round(b * 0.14), FARBE["flamme"],
-             0.35)
-    alpha = kerze.split()[3].filter(ImageFilter.GaussianBlur(20))
-    bild.paste((4, 4, 8), (sx + 10, sy + 30), alpha.point(lambda v: v * 0.5))
-    bild.paste(kerze, (sx, sy), kerze)
-    return sy + kerze.height
+    """Die fast abgebrannte Zündschnur im oberen Teil der Vorderseite —
+    lange verkohlt, nur noch ein kurzes Stück übrig, an der Spitze der
+    Funke. Gezeichnet auf den doppelt vergrößerten Hintergrund der ganzen
+    Vorderseite und wieder verkleinert: glatte Kanten, und das Licht des
+    Funkens läuft ohne Kante in den Grund aus."""
+    SS = 2
+    box = (round(x0), round(y0), round(x0 + b), round(y0 + h))
+    grund = bild.crop(box).convert("RGBA")
+    gb, gh = grund.width * SS, grund.height * SS
+    oben, hoehe = 0.045, 0.42
+    punkte = [(x, oben + y * hoehe) for x, y in SCHNUR_UMSCHLAG]
+    schnur = Zuendschnur(gb, gh, punkte, start=0.715, ende=0.73, dauer=1.0,
+                         hof=0.55)
+    gross = schnur.bild(0.98, grund.resize((gb, gh), Image.BICUBIC))
+    bild.paste(gross.resize(grund.size, Image.LANCZOS).convert("RGB"),
+               box[:2])
+    return y0 + h * (oben + hoehe)
 
 
 # --- Seiten ------------------------------------------------------------------
@@ -328,7 +413,7 @@ def vorderseite(bild, x0, y0, b, h, cfg, foto=False, titel_y=None):
         y += font.size * 1.04
     zentriert(z, zeilen[-1], mitte, y - font.size * 0.02, letzte,
               FARBE["akzent"])
-    y += letzte.size * 1.18
+    y += letzte.size * 1.30
 
     z.rounded_rectangle((mitte - b * 0.07, y, mitte + b * 0.07, y + 9),
                         radius=4, fill=FARBE["akzent"])
@@ -519,7 +604,7 @@ def main():
               f", {masse['px'][0]} x {masse['px'][1]} px bei {DPI} dpi")
         print("Titelbild: " + (str(masse["titelbild"].relative_to(WURZEL))
                                if masse["titelbild"]
-                               else "keins, Kerze gezeichnet"))
+                               else "keins, Zündschnur gezeichnet"))
         print(f"  → {ziel.relative_to(WURZEL)}  (zu KDP hochladen)")
         print(f"  → {vorschau_png.relative_to(WURZEL)}")
 

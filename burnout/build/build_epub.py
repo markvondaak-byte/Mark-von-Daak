@@ -10,7 +10,7 @@ Eigen sind:
 
 - **Kennung:** eine eigene UUID, damit Amazon den Titel nicht mit einem
   anderen verwechselt.
-- **Farben:** Glutbraun und Kerzenorange statt des Grüns der Reihe. Auf
+- **Farben:** Glutbraun und Funkenorange statt des Grüns der Reihe. Auf
   Graustufendisplays bleiben alle Töne unterscheidbar.
 
 Dazu das Kindle-Titelbild: 1600 × 2560 Pixel (Seitenverhältnis 1,6, Amazons
