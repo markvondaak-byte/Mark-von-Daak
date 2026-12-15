@@ -1,0 +1,42 @@
+# Reel: Prozis-Unboxing komplett = Teil 1 (IMG_1786) + Teil 2 (IMG_1787), 15.12.2026.
+# Zusammengeführt aus 2026-12-15-prozis-unboxing.yaml und -whey-scoop.yaml.
+# Aus Teil 1 entfallen „gespannt … Feedback“ und das Daumen-hoch-Ende, weil
+# Teil 2 mit „Geschmackstest folgt“ endet (sonst doppelt, nur eine Endkarte).
+# Teil 2 beginnt bei 22.2 s.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-15-prozis-komplett.mp4
+look: kalt
+textart: wucht
+ton_original: true
+ton_original_lautstaerke: 1.0
+ton_normalisieren: true
+
+clips:
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 1.0, bis: 5.8}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 12.3, bis: 16.7}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 18.9, bis: 23.2}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 39.8, bis: 45.1}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 45.2, bis: 48.6}
+  # --- Teil 2 ---
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 4.0, bis: 8.1}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 9.2, bis: 11.1}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 11.5, bis: 16.4}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 16.9, bis: 20.4}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 24.3, bis: 26.0}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 26.7, bis: 29.3}
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 29.6, bis: 34.6}
+
+texte:
+  - {text: "Erste Bestellung|*bei Prozis*", von: 0.4, bis: 4.8, y: 0.4}
+  - {text: "Citrullin-Malat|*fürs Training*", von: 5.4, bis: 9.2, y: 0.4}
+  - {text: "Zwei Sorten:|*Grünapfel*|*Wassermelone*", von: 9.6, bis: 13.5, y: 0.38}
+  - {text: "Dazu|*500 g Whey*", von: 14.2, bis: 18.8, y: 0.4}
+  - {text: "Chocolate|*Hazelnut*", von: 19.4, bis: 22.2, y: 0.4}
+  - {text: "Erster Eindruck:|*riecht lecker*", von: 22.5, bis: 26.3, y: 0.4}
+  - {text: "Und:|*Scoop dabei!*", von: 26.4, bis: 28.2, y: 0.4}
+  - {text: "Viele sparen|*den Löffel*", von: 28.5, bis: 33.1, y: 0.4}
+  - {text: "Hier:|*passender Scoop*", von: 33.3, bis: 36.6, y: 0.4}
+  - {text: "Geschmackstest|*folgt.*", von: 37.0, bis: 42.4, y: 0.4}
+
+endkarte: 3.5
+musik: null
