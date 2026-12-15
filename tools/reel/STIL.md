@@ -150,3 +150,17 @@ Hinweise:
   Paare „Jedes Gerät.|*Ein Ziel.*“, `y: 0.30` unter dem Wasserzeichen),
   Schwarzblende in der Mitte, Endkarte 4,5 s mit Logo.
 - Satz-Texte (`textart: satz`) können mit `y:` verschoben werden.
+
+## Gesprochene Clips / Unboxing (IMG_1786, 15.12.2026)
+
+- Frontkamera-Aufnahmen sind gespiegelt (Schrift auf Packungen verkehrt):
+  im Kontaktbogen prüfen und je Clip `spiegeln: true` setzen.
+- Lange Sprechclips: verschriften, Kernsätze als Jump-Cuts aus derselben
+  Datei (`von:`/`bis:` an Satzgrenzen aus den Wortzeiten), Ziel 25–30 s.
+  Ausgelassen werden Füllsätze, Wiederholungen, Unverständliches und
+  Wirkaussagen zu Supplements.
+- Ton: `ton_original: true`, `ton_original_lautstaerke: 1.0`,
+  `ton_normalisieren: true` (loudnorm −15 LUFS); an jedem Schnitt kurze
+  Blende gegen Knacken (automatisch).
+- Texte als Wucht-Paare mit den Stichworten des Gesagten, `y: 0.40` (unter
+  dem Gesicht, über dem Produkt). Markennamen wie auf der Packung schreiben.

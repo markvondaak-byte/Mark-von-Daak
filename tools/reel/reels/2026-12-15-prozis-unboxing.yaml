@@ -1,0 +1,35 @@
+# Reel: Unboxing der ersten Prozis-Bestellung (IMG_1786, 68 s, 15.12.2026).
+# Variante WUCHT (Montage mit Stimme): O-Ton, Jump-Cuts auf die Kernsätze,
+# große Versalien. Rohdatei ist ein Upload von Mark (nicht im Repository).
+# Gesichtet: Frontkamera -> gespiegelt (Schrift verkehrt) -> spiegeln: true.
+# Verschriftet (Whisper hört „Prosys“, auf der Packung steht PROZIS).
+# Weggelassen: Begrüßung-Wiederholung „einmal, einmal“ (9–12 s), „Pump“-Satz
+# (Wirkaussage), Geschmacks-Spekulation (23–32 s), „coole Dosen“, Satz zum
+# Rice Pudding (unverständlich), Wiederholungen am Ende.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-15-prozis-unboxing.mp4
+look: kalt
+textart: wucht
+ton_original: true
+ton_original_lautstaerke: 1.0
+ton_normalisieren: true
+
+clips:
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 1.0, bis: 5.8}     # „…bei Prozis bestellt“
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 12.3, bis: 16.7}   # Citrullin-Malat fürs Training
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 18.9, bis: 23.2}   # zwei Sorten
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 39.8, bis: 45.1}   # halbes Kilo Whey
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 45.2, bis: 48.6}   # Chocolate Hazelnut
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 52.9, bis: 56.7}   # gespannt + Feedback
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/1ab09c85-IMG_1786.mp4, spiegeln: true, von: 64.4, bis: 67.9}   # Daumen hoch, „bis dahin“ (Endkarte)
+
+texte:
+  - {text: "Erste Bestellung|*bei Prozis*", von: 0.4, bis: 4.8, y: 0.40}
+  - {text: "Citrullin-Malat|*fürs Training*", von: 5.4, bis: 9.2, y: 0.40}
+  - {text: "Zwei Sorten:|*Grünapfel*|*Wassermelone*", von: 9.6, bis: 13.5, y: 0.38}
+  - {text: "Dazu|*500 g Whey*", von: 14.2, bis: 18.8, y: 0.40}
+  - {text: "Chocolate|*Hazelnut*", von: 19.4, bis: 22.2, y: 0.40}
+  - {text: "Wie schmeckt's?|*Feedback folgt.*", von: 22.6, bis: 26.0, y: 0.40}
+
+endkarte: 3.5
+musik: null                   # O-Ton reicht; leise Musik ggf. in der App darunter

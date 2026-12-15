@@ -439,6 +439,8 @@ def clip_frames(clip, look):
         filt = filt.replace(f"crop={B}:{H},", f"crop={B}:{H},cas=0.55,")
     if look_filter(look):
         filt = look_filter(look) + "," + filt
+    if clip.get("spiegeln"):                         # Frontkamera: Schrift wieder lesbar
+        filt = "hflip," + filt
     if hoch:                                         # vorher: ruhig + rauscharm
         trf = _stabil_daten(pfad, von, None if bis is None else float(bis) - von)
         filt = (f"vidstabtransform=input={trf}:smoothing=24:optzoom=1:interpol=bicubic,"
@@ -762,11 +764,17 @@ def _tonspur(cfg, clips, gesamt, end_start):
             bis = c.get("bis")
             eingaenge += ["-ss", str(von)] + (["-t", str(float(bis) - von)] if bis else []) + \
                          ["-i", str(p)]
-            quellen.append(f"[{idx}:a]")
+            d = clip_dauer(c)
+            # kurze Blenden an jedem Schnitt, damit nichts knackt
+            teile.append(f"[{idx}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,"
+                         f"afade=t=out:st={max(d - 0.04, 0):.3f}:d=0.04[a{idx}]")
+            quellen.append(f"[a{idx}]")
             idx += 1
         if quellen:
-            teile.append("".join(quellen) + f"concat=n={len(quellen)}:v=0:a=1,"
-                         f"volume={cfg.get('ton_original_lautstaerke', 0.35)}[o]")
+            norm = ",loudnorm=I=-15:TP=-1.5:LRA=11" if cfg.get("ton_normalisieren") else ""
+            teile.append("".join(quellen) + f"concat=n={len(quellen)}:v=0:a=1{norm},"
+                         f"volume={cfg.get('ton_original_lautstaerke', 0.35)},"
+                         f"apad=whole_dur={gesamt:.3f}[o]")
     namen = [n for n, ok in (("[m]", musik), ("[o]", cfg.get("ton_original"))) if ok]
     if len(namen) == 2:
         teile.append("[m][o]amix=inputs=2:normalize=0[ton]")
