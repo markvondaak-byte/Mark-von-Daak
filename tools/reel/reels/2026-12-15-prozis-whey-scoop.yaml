@@ -1,0 +1,31 @@
+# Reel: Prozis Whey öffnen, Teil 2 zum Unboxing (IMG_1787, 34,6 s, 15.12.2026).
+# Variante WUCHT mit O-Ton wie 2026-12-15-prozis-unboxing.yaml.
+# Frontkamera -> spiegeln: true. Verschriftet.
+# Weggelassen: „Dann mache ich euch nochmal gleich den Test“ (0–4 s, schwacher
+# Einstieg), „Sehr lustig auf jeden Fall, muss ich sagen“ (21–24 s), Pausen.
+handle: "@markvondaak.coaching"
+ausgabe: tools/reel/out/2026-12-15-prozis-whey-scoop.mp4
+look: kalt
+textart: wucht
+ton_original: true
+ton_original_lautstaerke: 1.0
+ton_normalisieren: true
+
+clips:
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 4.0, bis: 8.1}     # aufgemacht, riecht lecker (Riechen bei 6 s)
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 9.2, bis: 11.1}    # „das Coole ist, ein Scoop ist dabei“
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 11.5, bis: 16.4}   # viele sparen den Löffel
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 16.9, bis: 20.4}   # passender Scoop
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 24.3, bis: 26.0}   # „ich bin gespannt,“
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 26.7, bis: 29.3}   # „was der Geschmackstest sagt“
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/22273329-IMG_1787.mp4, spiegeln: true, von: 29.6, bis: 34.6}   # „…auf dem Laufenden halten“ (Endkarte)
+
+texte:
+  - {text: "Erster Eindruck:|*riecht lecker*", von: 0.3, bis: 4.1, y: 0.40}
+  - {text: "Und:|*Scoop dabei!*", von: 4.2, bis: 6.0, y: 0.40}
+  - {text: "Viele sparen|*den Löffel*", von: 6.3, bis: 10.9, y: 0.40}
+  - {text: "Hier:|*passender Scoop*", von: 11.1, bis: 14.4, y: 0.40}
+  - {text: "Geschmackstest|*folgt.*", von: 14.8, bis: 20.2, y: 0.40}
+
+endkarte: 3.5
+musik: null
