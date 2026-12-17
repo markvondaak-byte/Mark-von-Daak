@@ -1,10 +1,10 @@
 # Reel: große Prozis-Lieferung auspacken (IMG_1807 Teil 1 + 2, je ~99 s, 17.12.2026).
-# Variante WUCHT mit O-Ton, schnelle Jump-Cuts, Produkte durchnummeriert.
+# Variante WUCHT mit O-Ton, ganze Sätze, Schnitte nur in Sprechpausen (silencedetect −38 dB), Produkte durchnummeriert.
 # Rohdateien sind Uploads von Mark (nicht im Repository), nur 512 x 910 px
 # -> bildqualitaet: hoch. Frontkamera -> spiegeln: true. Verschriftet.
 # Weggelassen: Fettburner (48–66 s Teil 1: „keine verbotenen Stoffe“,
 # „super Dosierung“ = Wirk-/Diätversprechen), Gymshark-Vergleich (fremde
-# Marke), Wiederholungen, Pausen, „krasse Packung“, Rinder-/Dessert-Ideen.
+# Marke), Wiederholungen, „Oha“, Überleitungen, Pausen, „krasse Packung“, Rinder-/Dessert-Ideen.
 # Inhaltsstoffe des Boosters wie von Mark vorgelesen (nicht geprüft).
 handle: "@markvondaak.coaching"
 ausgabe: tools/reel/out/2026-12-17-prozis-lieferung.mp4
@@ -16,40 +16,33 @@ ton_original_lautstaerke: 1.0
 ton_normalisieren: true
 
 clips:
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 0.2, bis: 4.45}   # So, jetzt machen wir eine neue Lieferung von Prozis auf
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 5.7, bis: 7.3}   # mal schauen, was hier drin ist
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 12.1, bis: 13.3}   # Jetzt wird erst mal aufgemacht
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 15.7, bis: 16.5}   # Zack
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 33.6, bis: 34.5}   # Oha
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 35.3, bis: 36.6}   # Also als erstes
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 39.0, bis: 40.0}   # EAAs
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 43.6, bis: 45.2}   # In Geschmacksrichtung Orange
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 66.9, bis: 68.9}   # Dann habe ich hier noch Hydration
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 76.0, bis: 78.9}   # Einfach als Elektrolyte während des Trainings
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 80.8, bis: 82.2}   # Lemon Lime Flavor
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 86.6, bis: 87.3}   # Egg White
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 87.8, bis: 88.8}   # Also reines Eiweiß
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 90.0, bis: 91.2}   # Also ohne Eigelb
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 94.3, bis: 95.0}   # Ein Liter
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 5.3, bis: 7.3}   # der Power Booster
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 15.1, bis: 21.5}   # Kreatin, Arginin, Beta-Alanin, Koffein 175 mg, 3 g Citrullin
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 34.3, bis: 36.4}   # ein T-Shirt, das gab es auch nochmal gratis dabei
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 37.6, bis: 38.9}   # in Oversize
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 52.9, bis: 56.1}   # Zero-Soßen mitbestellt, einmal Curry
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 57.2, bis: 60.4}   # einmal Zero-Soße Teriyaki
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 74.2, bis: 76.4}   # Apple and Cinnamon
-  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 87.6, bis: 92.0}   # bin ich mega mega gespannt, ja das war's soweit (Endkarte)
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 0.14, bis: 7.9}   # So, jetzt machen wir eine neue Lieferung von Prozis auf und mal schauen, was hier drin ist
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 12.07, bis: 13.74}   # Jetzt wird erst mal aufgemacht
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 35.26, bis: 37.96}   # Also als erstes haben wir hier
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 40.15, bis: 41.31}   # EAAs (Dose im Bild)
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 43.48, bis: 45.68}   # In Geschmacksrichtung Orange
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 66.82, bis: 69.5}   # Dann habe ich hier noch Hydration
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 75.96, bis: 79.13}   # Einfach als Elektrolyte während des Trainings
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 79.24, bis: 82.48}   # Richtig lecker in Lemon Lime Flavor
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/4d6f6c7f-IMG_1807_Teil1_30MB.mp4, spiegeln: true, von: 86.56, bis: 91.94}   # Egg White. Also reines Eiweiß, also ohne Eigelb
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 2.52, bis: 7.9}   # mega verpackt in so einer krassen Packung, der Power Booster
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 15.04, bis: 21.7}   # hat Kreatin drin, Arginin, Beta-Alanin, Koffein 175 mg und 3 g Citrullin
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 34.17, bis: 40.3}   # ein T-Shirt, gab es gratis dabei, dazu in Oversize
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 52.93, bis: 56.64}   # Zero-Soßen habe ich noch mitbestellt, einmal Curry
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 57.06, bis: 60.98}   # und einmal Zero-Soße Teriyaki
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 72.32, bis: 77.8}   # für das Süße ein bisschen Apple and Cinnamon
+  - {datei: /root/.claude/uploads/8870e036-f006-58b4-a12e-369a3cf32f73/d78fa833-IMG_1807_Teil2_30MB.mp4, spiegeln: true, von: 87.55, bis: 92.2}   # bin ich mega mega gespannt, ja das war's soweit (Endkarte)
 
 texte:
-  - {text: "Neue Lieferung|*von Prozis*", von: 0.15, bis: 4.25, y: 0.64}
-  - {text: "Was ist|*drin?*", von: 4.4, bis: 8.75, y: 0.64}
-  - {text: "01 · EAAs|*Orange*", von: 8.9, bis: 12.65, y: 0.64}
-  - {text: "02 · Hydration|*Elektrolyte*|Lemon Lime", von: 12.8, bis: 18.95, y: 0.64}
-  - {text: "03 · Egg Whites|*reines Eiweiß*|ohne Eigelb", von: 19.1, bis: 22.55, y: 0.64}
-  - {text: "04 · Booster|*Kreatin · Citrullin*|175 mg Koffein", von: 22.7, bis: 30.95, y: 0.64}
-  - {text: "05 · T-Shirt|*gratis dabei*", von: 31.1, bis: 34.35, y: 0.64}
-  - {text: "06 · Zero-Soßen|*Curry · Teriyaki*|Apple Cinnamon", von: 34.5, bis: 42.95, y: 0.64}
-  - {text: "Ich bin|*mega gespannt*", von: 43.1, bis: 44.55, y: 0.64}
+  - {text: "Neue Lieferung|*von Prozis*", von: 0.15, bis: 4.3, y: 0.64}
+  - {text: "Was ist|*drin?*", von: 4.45, bis: 9.43, y: 0.64}
+  - {text: "01 · EAAs|*Orange*", von: 9.58, bis: 15.49, y: 0.64}
+  - {text: "02 · Hydration|*Elektrolyte*|Lemon Lime", von: 15.64, bis: 24.58, y: 0.64}
+  - {text: "03 · Egg Whites|*reines Eiweiß*|ohne Eigelb", von: 24.73, bis: 29.96, y: 0.64}
+  - {text: "04 · Booster|*Kreatin · Citrullin*|175 mg Koffein", von: 30.11, bis: 42.0, y: 0.64}
+  - {text: "05 · T-Shirt|*gratis dabei*", von: 42.15, bis: 48.13, y: 0.64}
+  - {text: "06 · Zero-Soßen|*Curry · Teriyaki*|Apple Cinnamon", von: 48.28, bis: 61.24, y: 0.64}
+  - {text: "Ich bin|*mega gespannt*", von: 61.39, bis: 62.89, y: 0.64}
 
 endkarte: 3.0
 musik: null                   # O-Ton trägt; Musik in der App ganz leise darunter
