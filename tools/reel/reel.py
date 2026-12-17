@@ -458,6 +458,8 @@ def clip_frames(clip, look):
                 break
             yield Image.frombytes("RGB", (B, H), daten)
     finally:
+        if proc.poll() is None:                      # vorzeitig beendet: still abbrechen
+            proc.terminate()
         proc.stdout.close()
         proc.wait()
 
@@ -692,8 +694,25 @@ def bauen(cfg, vorschau=False):
         return rahmen.convert("RGB")
 
     def alle_frames():
-        for clip in clips:
-            yield from clip_frames(clip, look)
+        # Bildzahl je Clip exakt an die Zeitachse binden (kumuliert gerundet):
+        # sonst summieren sich bei vielen kurzen Schnitten Extra-Bilder, das
+        # Bild läuft dem Ton davon und der Encoder bricht ab.
+        bisher, ende = 0, 0.0
+        for clip, d in zip(clips, dauern):
+            ende += d
+            soll = round(ende * FPS) - bisher
+            letztes = None
+            for k, f in enumerate(clip_frames(clip, look)):
+                if k >= soll:
+                    break
+                letztes = f
+                yield f
+            else:
+                k = (k + 1) if letztes is not None else 0
+                while k < soll and letztes is not None:  # zu wenig Bilder: letztes halten
+                    yield letztes
+                    k += 1
+            bisher += soll
 
     if vorschau:
         zeiten = [t["von"] + (1.2 if textart == "wucht" else 0.6) for t in texte] + \

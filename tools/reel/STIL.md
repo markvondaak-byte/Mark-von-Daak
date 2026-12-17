@@ -164,3 +164,9 @@ Hinweise:
   Blende gegen Knacken (automatisch).
 - Texte als Wucht-Paare mit den Stichworten des Gesagten, `y: 0.40` (unter
   dem Gesicht, über dem Produkt). Markennamen wie auf der Packung schreiben.
+- Großes Unboxing (IMG_1807, 17.12.2026): Hook „Neue Lieferung|*von Prozis*“
+  → „Was ist|*drin?*“ mit schnellen Schnitten beim Öffnen („Zack“, „Oha“) →
+  Produkte durchnummeriert „01 · Produkt|*Stichwort*|Detail“ (`y: 0.64`,
+  Produkte in der Hand bleiben frei) → „Ich bin|*mega gespannt*“ → Endkarte
+  3 s. Viele Jump-Cuts aus zwei Dateien; Bildzahl je Clip wird im Skript
+  exakt auf die Zeitachse gerundet (sonst läuft das Bild dem Ton davon).
