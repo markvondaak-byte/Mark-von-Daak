@@ -1,9 +1,9 @@
 ---
-verwendung: Produktbeschreibung bei Amazon KDP, Ich funktioniere nur noch
+verwendung: Produktbeschreibung bei Amazon KDP, Kurz vor dem Ausbrennen
 grenze: 4000 Zeichen inklusive Auszeichnung
 ---
 
-# Amazon-Beschreibung — Ich funktioniere nur noch
+# Amazon-Beschreibung — Kurz vor dem Ausbrennen
 
 Geprüft gegen `burnout/kapitel/`: 20 Kapitel in drei Teilen (Erkennen,
 Verstehen, Zurückfinden), dazu „Drei Geschichten“, ein Kapitel für
@@ -30,7 +30,7 @@ erfundene Rezensionen oder Zitate.
 Für Felder, in denen nur wenige Sätze Platz haben: A+-Inhalte, Autorenprofil,
 Pressetext, Social-Media-Beitrag. 742 Zeichen.
 
-> „Ich funktioniere nur noch“ ist ein einfühlsamer und klar aufgebauter
+> „Kurz vor dem Ausbrennen“ ist ein einfühlsamer und klar aufgebauter
 > Ratgeber für alle, die sich seit Monaten erschöpft, leer und gereizt
 > fühlen und trotzdem weitermachen. Mark von Daak erklärt verständlich,
 > was ein Burnout ist und was nicht, wie es sich schleichend entwickelt, was
@@ -53,7 +53,7 @@ Pressetext, Social-Media-Beitrag. 742 Zeichen.
 
 **Du hältst alles am Laufen. Aber wer hält dich?**
 
-Der Wecker klingelt, und das Erste, was du spürst, ist Schwere. Du hast sieben Stunden geschlafen und bist trotzdem nicht erholt. Du erledigst alles, irgendwie. Abends sitzt du leer auf dem Sofa und weißt nicht mehr, wann dir zuletzt etwas Freude gemacht hat. Wenn jemand fragt, wie es dir geht, sagst du: „Viel zu tun.“ Die Wahrheit sagst du nur zu dir selbst: **Ich funktioniere nur noch.**
+Der Wecker klingelt, und das Erste, was du spürst, ist Schwere. Du hast sieben Stunden geschlafen und bist trotzdem nicht erholt. Du erledigst alles, irgendwie. Abends sitzt du leer auf dem Sofa und weißt nicht mehr, wann dir zuletzt etwas Freude gemacht hat. Wenn jemand fragt, wie es dir geht, sagst du: „Viel zu tun.“ Die Wahrheit sagst du nur zu dir selbst: **Kurz vor dem Ausbrennen.**
 
 Wenn du dich darin wiedererkennst: **Du bist nicht faul und nicht zu schwach.** Du bist zu lange über deine Grenzen gegangen — und es gibt einen Weg zurück.
 
@@ -102,7 +102,7 @@ Zeichen inklusive HTML.
 
 ```html
 <h4>Du h&auml;ltst alles am Laufen. Aber wer h&auml;lt dich?</h4>
-<p>Der Wecker klingelt, und das Erste, was du sp&uuml;rst, ist Schwere. Du hast sieben Stunden geschlafen und bist trotzdem nicht erholt. Du erledigst alles, irgendwie. Abends sitzt du leer auf dem Sofa und wei&szlig;t nicht mehr, wann dir zuletzt etwas Freude gemacht hat. Wenn jemand fragt, wie es dir geht, sagst du: &bdquo;Viel zu tun.&ldquo; Die Wahrheit sagst du nur zu dir selbst: <b>Ich funktioniere nur noch.</b></p>
+<p>Der Wecker klingelt, und das Erste, was du sp&uuml;rst, ist Schwere. Du hast sieben Stunden geschlafen und bist trotzdem nicht erholt. Du erledigst alles, irgendwie. Abends sitzt du leer auf dem Sofa und wei&szlig;t nicht mehr, wann dir zuletzt etwas Freude gemacht hat. Wenn jemand fragt, wie es dir geht, sagst du: &bdquo;Viel zu tun.&ldquo; Die Wahrheit sagst du nur zu dir selbst: <b>Kurz vor dem Ausbrennen.</b></p>
 <p>Wenn du dich darin wiedererkennst: <b>Du bist nicht faul und nicht zu schwach.</b> Du bist zu lange &uuml;ber deine Grenzen gegangen &mdash; und es gibt einen Weg zur&uuml;ck.</p>
 <h5>Erkennen &mdash; was mit dir passiert</h5>
 <ul>

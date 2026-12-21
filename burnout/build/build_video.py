@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut das Werbevideo zu „Ich funktioniere nur noch" (9:16, 1080 × 1920, 26 s).
+"""Baut das Werbevideo zu „Kurz vor dem Ausbrennen" (9:16, 1080 × 1920, 26 s).
 
     python3 burnout/build/build_video.py
 

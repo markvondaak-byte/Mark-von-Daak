@@ -4,8 +4,8 @@ titel: Impressum
 kopfzeile: Impressum
 ---
 
-**Ich funktioniere nur noch**\
-Burnout erkennen, verstehen und den Weg zurück finden
+**Kurz vor dem Ausbrennen**\
+Burnout erkennen, die Notbremse ziehen und den Weg zurück finden
 
 1\. Auflage 2026\
 © 2026 Mark von Daak. Alle Rechte vorbehalten.

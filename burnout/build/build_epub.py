@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die Kindle-Ausgabe von „Ich funktioniere nur noch" als EPUB 3.
+"""Baut die Kindle-Ausgabe von „Kurz vor dem Ausbrennen" als EPUB 3.
 
     python3 burnout/build/build_epub.py
 

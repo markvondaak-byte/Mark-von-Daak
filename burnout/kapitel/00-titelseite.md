@@ -11,9 +11,9 @@ kopfzeile: Titelseite
 
 {{LEERZEILE}}
 
-# Ich funktioniere nur noch
+# Kurz vor dem Ausbrennen
 
-## Burnout erkennen, verstehen und den Weg zurück finden
+## Burnout erkennen, die Notbremse ziehen und den Weg zurück finden
 
 {{LEERZEILE}}
 

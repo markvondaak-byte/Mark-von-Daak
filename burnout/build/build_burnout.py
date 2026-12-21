@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut den Innenteil von „Ich funktioniere nur noch" aus burnout/kapitel/*.md.
+"""Baut den Innenteil von „Kurz vor dem Ausbrennen" aus burnout/kapitel/*.md.
 
     python3 burnout/build/build_burnout.py
 
@@ -32,7 +32,7 @@ ISBN_MARKER = "{{ISBN}}"
 # Schriftgrad des Impressums. Es soll auf eine Seite passen; 8 pt ist in
 # Verlagsbüchern für das Impressum üblich und im Druck gut lesbar.
 IMPRESSUM_PT = 8.0
-IMPRESSUM_ANFANG = "Ich funktioniere nur noch\n"
+IMPRESSUM_ANFANG = "Kurz vor dem Ausbrennen\n"
 IMPRESSUM_ENDE = "Markenhinweis"
 
 

@@ -1,16 +1,16 @@
-# Metadaten — Ich funktioniere nur noch.
+# Metadaten — Kurz vor dem Ausbrennen.
 # Eigenständiger Titel, kein Band einer Reihe. Vorlage: narzisst/.
 # Wird von burnout/build/build_burnout.py, build_cover.py, build_epub.py und
 # build_video.py gelesen.
 
-titel: "Ich funktioniere nur noch"
-untertitel: "Burnout erkennen, verstehen und den Weg zurück finden"
+titel: "Kurz vor dem Ausbrennen"
+untertitel: "Burnout erkennen, die Notbremse ziehen und den Weg zurück finden"
 autor: "Mark von Daak"
 sprache: de
 version: "1.0"
 jahr: 2026
 
-slug: ich-funktioniere-nur-noch
+slug: kurz-vor-dem-ausbrennen
 
 # Gleicher Satzspiegel wie „Der Narzisst in meinem Bett" — 6 × 9 Zoll.
 seitenformat:
@@ -35,8 +35,8 @@ impressum:
   email: "markvondaak@icloud.com"
   ustid: "DE319920422"
 
-# Satz der Vorderseite. Drei Titelzeilen, die letzte in der Akzentfarbe.
+# Satz der Vorderseite. Zwei Titelzeilen, die letzte in der Akzentfarbe.
 cover:
-  titelzeilen: ["Ich", "funktioniere", "nur noch"]
-  untertitelzeilen: ["Burnout erkennen, verstehen",
+  titelzeilen: ["Kurz vor dem", "Ausbrennen"]
+  untertitelzeilen: ["Burnout erkennen, die Notbremse ziehen",
                      "und den Weg zurück finden"]

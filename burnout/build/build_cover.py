@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Baut die KDP-Umschläge (Taschenbuch und Hardcover) für „Ich funktioniere
-nur noch".
+"""Baut die KDP-Umschläge (Taschenbuch und Hardcover) für „Kurz vor dem
+Ausbrennen".
 
     python3 burnout/build/build_cover.py
 
@@ -379,7 +379,7 @@ def motiv(bild, x0, y0, b, h):
     box = (round(x0), round(y0), round(x0 + b), round(y0 + h))
     grund = bild.crop(box).convert("RGBA")
     gb, gh = grund.width * SS, grund.height * SS
-    oben, hoehe = 0.045, 0.42
+    oben, hoehe = 0.045, 0.50
     punkte = [(x, oben + y * hoehe) for x, y in SCHNUR_UMSCHLAG]
     schnur = Zuendschnur(gb, gh, punkte, start=0.715, ende=0.73, dauer=1.0,
                          hof=0.55)

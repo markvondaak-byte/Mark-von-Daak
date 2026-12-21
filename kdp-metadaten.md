@@ -586,7 +586,7 @@ Upload einmal gegenprüfen — sie stehen auf dem Stand bei Drucklegung.
 
 ---
 
-## Ich funktioniere nur noch
+## Kurz vor dem Ausbrennen
 
 Eigenständiger Titel, **kein Band einer Reihe** — kein Serienfeld ausfüllen.
 Drei Ausgaben: Taschenbuch, Hardcover und Kindle. Bei KDP sind das drei
@@ -602,8 +602,8 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 
 | Feld | Wert |
 |---|---|
-| Titel | Ich funktioniere nur noch |
-| Untertitel | Burnout erkennen, verstehen und den Weg zurück finden |
+| Titel | Kurz vor dem Ausbrennen |
+| Untertitel | Burnout erkennen, die Notbremse ziehen und den Weg zurück finden |
 | Autor | Mark von Daak |
 | Sprache | Deutsch |
 | Altersfreigabe | keine jugendgefährdenden Inhalte |
@@ -618,7 +618,7 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 | Anschnitt | nein (Innenteil ohne randabfallende Elemente) |
 | Rückenbreite | 5,72 mm — **mit** Rückentext (ab 79 Seiten erlaubt) |
 | Umschlag gesamt | 12,475 × 9,250 Zoll (316,87 × 234,95 mm) |
-| Innenteil | `burnout/out/ich-funktioniere-nur-noch-druck.pdf` |
+| Innenteil | `burnout/out/kurz-vor-dem-ausbrennen-druck.pdf` |
 | Umschlag | `burnout/out/cover-druck.pdf` |
 
 **Hardcover** — derselbe Innenteil; 6 × 9 Zoll steht in KDPs Hardcover-Liste.
@@ -630,14 +630,14 @@ python3 burnout/build/build_video.py     # Werbevideo 9:16
 | Papier / Druckfarbe | weiß / Schwarzweiß |
 | Rücken der Buchdecke | 14,71 mm — mit Rückentext |
 | Umschlag gesamt | **13,996 × 10,417 Zoll** (355,50 × 264,59 mm) |
-| Innenteil | `burnout/out/ich-funktioniere-nur-noch-druck.pdf` |
+| Innenteil | `burnout/out/kurz-vor-dem-ausbrennen-druck.pdf` |
 | Umschlag | `burnout/out/cover-hardcover-druck.pdf` |
 
 **Kindle-E-Book**
 
 | Feld | Wert |
 |---|---|
-| Datei | `burnout/out/ich-funktioniere-nur-noch-kindle.epub` (fließender Text) |
+| Datei | `burnout/out/kurz-vor-dem-ausbrennen-kindle.epub` (fließender Text) |
 | Titelbild | `burnout/out/kindle-cover.jpg` (1600 × 2560 px) |
 | DRM | nach Wunsch; eine Rücknahme ist später nicht möglich |
 | Preis | für 70 % Tantieme bei Amazon.de zwischen 2,99 € und 9,99 € |
@@ -702,7 +702,7 @@ längster Eintrag 48 Zeichen.
 
 ```
 erschöpfung überforderung stress bewältigen job
-ausgebrannt müde antriebslos ratgeber psyche
+kraftlos müde antriebslos ratgeber psyche
 krankschreibung wiedereingliederung arbeit
 erschöpfungsdepression psychosomatik reha klinik
 nein sagen grenzen setzen perfektionismus
@@ -716,7 +716,7 @@ Zum Tauschen, falls ein Begriff nach ein paar Wochen nichts bringt:
 dem Tauschen prüfen, dass kein Wort doppelt vorkommt.
 
 **Beschreibung:** `burnout/cover/amazon-beschreibung.md` — die HTML-Fassung
-dort direkt ins KDP-Feld kopieren (2.773 von 4.000 Zeichen inklusive HTML).
+dort direkt ins KDP-Feld kopieren (2.949 von 4.000 Zeichen inklusive HTML).
 Dort stehen auch eine Zusammenfassung mit 742 Zeichen und ein Einzeiler.
 
 **Vor dem Upload prüfen** (nicht online verifiziert):
