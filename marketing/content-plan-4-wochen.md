@@ -286,7 +286,7 @@ Du kannst dir nicht mehr Mühe geben, eine Uhr zu spüren, die du nicht hast. Wa
 2. „1 · Zeitblindheit — es gibt nur jetzt und nicht jetzt.“
 3. „2 · Fehlende Reizschwelle — alles kommt gleichzeitig an.“
 4. „3 · Startsperre — du willst, aber du kommst nicht rein.“
-5. „4 · Emotionale Wucht — Gefühle kommen ungefiltert und mit voller Kraft.“
+5. „4 · Emotionale Wucht — Gefühle kommen schneller, stärker und mit weniger Vorwarnung — und füllen den ganzen Raum.“
 6. „Welches kostet dich am meisten? Dort fängst du an.“
 7. „Nicht die Person stärken — die Aufgabe schwächen.“
 8. Buch · Link in der Bio
@@ -503,7 +503,7 @@ Posts gestiegen sind.
 | Post | Material | Stand |
 |---|---|---|
 | **Woche 1** (2 Reels, 2 Karussells) | `python3 marketing/build/woche1.py` → `marketing/out/woche1/` | **fertig** |
-| Mo 05.01. Narzissmus-Reel | Video + Titelbild + Text | **fertig** |
-| Mo 19.01. Dopamin-Trailer | Video | **fertig** |
-| Woche 2–4: 4 weitere Reels | Textreels mit Buch-Mockup | offen |
-| Woche 2–4: 6 Karussells | je 8 Folien, 1080 × 1350 | offen |
+| **Woche 2–4** (6 Reels, 6 Karussells) | `python3 marketing/build/woche2bis4.py` → `marketing/out/woche2` … `woche4` | **fertig** |
+
+Die Dateinamen beginnen mit dem Postingdatum. Reels liegen mit Titelbild
+bereit, Karussells als Ordner mit den Folien `01.jpg` … in Postreihenfolge.
