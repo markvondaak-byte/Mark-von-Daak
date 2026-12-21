@@ -74,12 +74,12 @@ zentriert, passend, umbrechen, ebene = (K.zentriert, K.passend, K.umbrechen,
                                         K.ebene)
 
 FARBE = {
-    "grund_oben": (40, 48, 72),
-    "grund_unten": (74, 48, 54),
+    "grund_oben": (18, 22, 36),
+    "grund_unten": (40, 26, 30),
     "text": (247, 240, 230),
     "text_leise": (204, 198, 206),
     "akzent": (244, 152, 74),
-    "linie": (122, 102, 114),
+    "linie": (92, 74, 84),
     "licht": (120, 64, 30),
 }
 
@@ -382,7 +382,7 @@ def motiv(bild, x0, y0, b, h):
     oben, hoehe = 0.045, 0.50
     punkte = [(x, oben + y * hoehe) for x, y in SCHNUR_UMSCHLAG]
     schnur = Zuendschnur(gb, gh, punkte, start=0.715, ende=0.73, dauer=1.0,
-                         hof=0.75)
+                         hof=0.55)
     gross = schnur.bild(0.98, grund.resize((gb, gh), Image.BICUBIC))
     bild.paste(gross.resize(grund.size, Image.LANCZOS).convert("RGB"),
                box[:2])
