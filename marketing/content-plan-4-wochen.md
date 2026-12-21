@@ -502,7 +502,8 @@ Posts gestiegen sind.
 
 | Post | Material | Stand |
 |---|---|---|
+| **Woche 1** (2 Reels, 2 Karussells) | `python3 marketing/build/woche1.py` → `marketing/out/woche1/` | **fertig** |
 | Mo 05.01. Narzissmus-Reel | Video + Titelbild + Text | **fertig** |
 | Mo 19.01. Dopamin-Trailer | Video | **fertig** |
-| 6 weitere Reels | Textreels mit Buch-Mockup | erstelle ich |
-| 8 Karussells | je 8 Folien, 1080 × 1350 | erstelle ich |
+| Woche 2–4: 4 weitere Reels | Textreels mit Buch-Mockup | offen |
+| Woche 2–4: 6 Karussells | je 8 Folien, 1080 × 1350 | offen |
