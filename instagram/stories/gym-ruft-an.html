@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gym is calling – Instagram Story</title>
+<style>
+  @font-face { font-family: "Inter"; src: url("file:///usr/share/fonts/opentype/inter/Inter-Regular.otf"); font-weight: 400; }
+  @font-face { font-family: "Inter"; src: url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf"); font-weight: 500; }
+  @font-face { font-family: "Inter Display"; src: url("file:///usr/share/fonts/opentype/inter/InterDisplay-Medium.otf"); font-weight: 500; }
+  @font-face { font-family: "Inter Display"; src: url("file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf"); font-weight: 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: "Inter", sans-serif; color: #fff; position: relative; }
+
+  /* Anrufer – mittig wie im Original */
+  .anrufer { position: absolute; top: 700px; left: 0; right: 0; text-align: center; }
+  .anrufer h1 { font-family: "Inter Display", sans-serif; font-weight: 500; font-size: 176px; line-height: 1; letter-spacing: -.01em; }
+  .anrufer p { margin-top: 26px; font-size: 54px; color: rgba(235,235,245,.62); }
+  .anrufer p i { font-style: normal; animation: punkt 1.5s infinite; }
+  .anrufer p i:nth-child(2) { animation-delay: .25s; }
+  .anrufer p i:nth-child(3) { animation-delay: .5s; }
+  @keyframes punkt { 0%, 20% { opacity: .15; } 40%, 100% { opacity: 1; } }
+
+  /* Knöpfe */
+  .knoepfe { position: absolute; top: 1170px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 168px; }
+  .knopf { width: 240px; text-align: center; font-size: 46px; }
+  .knopf span { position: relative; display: grid; place-items: center; width: 196px; height: 196px; margin: 0 auto 30px; border-radius: 50%; }
+  .knopf svg { width: 96px; height: 96px; }
+  .ab span { background: #e5343a; }
+  .ab svg { transform: rotate(135deg); }
+  .an span { background: #5fd35a; animation: puls 1.2s ease-in-out infinite; }
+  .an span::before, .an span::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(95,211,90,.5); animation: ring 1.8s ease-out infinite; z-index: -1; }
+  .an span::after { animation-delay: .9s; }
+  .an svg { animation: wackeln 1.2s ease-in-out infinite; }
+  @keyframes puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  @keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
+  @keyframes wackeln { 0%, 45%, 100% { transform: rotate(0); } 5%, 15%, 25%, 35% { transform: rotate(-13deg); } 10%, 20%, 30%, 40% { transform: rotate(13deg); } }
+
+  /* Dezente Marke – über der Kommentarleiste von Instagram */
+  .marke { position: absolute; top: 1560px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px; opacity: .8; }
+  .marke img { height: 44px; }
+  .marke div { line-height: 1.05; }
+  .marke b { display: block; font-family: "Inter Display", sans-serif; font-weight: 900; font-size: 26px; letter-spacing: .04em; }
+  .marke small { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; letter-spacing: .26em; color: #38B6FF; }
+</style>
+</head>
+<body>
+  <div class="anrufer">
+    <h1>Gym</h1>
+    <p>calling<i>.</i><i>.</i><i>.</i></p>
+  </div>
+
+  <div class="knoepfe">
+    <div class="knopf ab"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>Decline</div>
+    <div class="knopf an"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>Accept</div>
+  </div>
+
+  <div class="marke">
+    <img src="../../personal-training/img/pin.png" alt="">
+    <div><b>MARK VON DAAK</b><small>PERSONAL TRAINING</small></div>
+  </div>
+</body>
+</html>
