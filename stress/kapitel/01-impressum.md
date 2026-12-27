@@ -7,8 +7,8 @@ kopfzeile: Impressum
 **Noch 3 Prozent**\
 Stress verstehen, abschalten lernen und neue Kraft finden
 
-1\. Auflage 2026\
-© 2026 Mark von Daak. Alle Rechte vorbehalten.
+1\. Auflage 2027\
+© 2027 Mark von Daak. Alle Rechte vorbehalten.
 
 {{ISBN}}
 
