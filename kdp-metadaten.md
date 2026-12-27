@@ -586,6 +586,110 @@ Upload einmal gegenprüfen — sie stehen auf dem Stand bei Drucklegung.
 
 ---
 
+## Noch 3 Prozent
+
+Eigenständiger Titel, **kein Band einer Reihe** — kein Serienfeld ausfüllen.
+Taschenbuch, Hardcover und Kindle sind drei Formate desselben Titels. Keine
+Übungen, kein Arbeitsteil. Bauen:
+
+```bash
+python3 stress/build/build_stress.py   # Innenteil und Word-Manuskript
+python3 stress/build/build_cover.py    # Umschläge für beide Bindearten
+python3 stress/build/build_epub.py     # Kindle-EPUB und Kindle-Titelbild
+python3 stress/build/build_video.py    # Werbevideo 9:16
+```
+
+| Feld | Wert |
+|---|---|
+| Titel | Noch 3 Prozent |
+| Untertitel | Stress verstehen, abschalten lernen und neue Kraft finden |
+| Autor | Mark von Daak |
+| Sprache | Deutsch |
+| Seiten | 80 |
+
+**Taschenbuch**
+
+| Feld | Wert |
+|---|---|
+| Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
+| Papier / Druckfarbe | weiß / Schwarzweiß |
+| Anschnitt | nein |
+| Rückenbreite | 4,58 mm — mit Rückentext (erlaubt ab 79 Seiten) |
+| Umschlag gesamt | 12,430 × 9,250 Zoll (315,73 × 234,95 mm) |
+| Innenteil | `stress/out/noch-3-prozent-druck.pdf` |
+| Umschlag | `stress/out/cover-druck.pdf` |
+
+**Hardcover** — derselbe Innenteil
+
+| Feld | Wert |
+|---|---|
+| Rücken der Buchdecke | 13,57 mm — mit Rückentext |
+| Umschlag gesamt | 13,951 × 10,417 Zoll (354,36 × 264,59 mm) |
+| Umschlag | `stress/out/cover-hardcover-druck.pdf` |
+
+**Kindle-E-Book:** `stress/out/noch-3-prozent-kindle.epub`, Titelbild
+`stress/out/kindle-cover.jpg` (1600 × 2560 px). Für 70 % Tantieme bei Amazon.de
+zwischen 2,99 € und 9,99 €.
+
+**ISBN:** nach dem Anlegen in `stress/stress.yaml` unter `isbn:` eintragen und
+den Innenteil neu bauen. Sobald eine ISBN vergeben ist, sind **Pflichtexemplare**
+an die Deutsche Nationalbibliothek und die GWLB Hannover fällig.
+
+**KI-Angabe:** Text mit Claude erzeugt — **„KI-erzeugter Text: ja“**. Das
+Umschlagmotiv ist kein Foto und stammt nicht aus einem Bildgenerator, wird aber
+von einem mit Claude geschriebenen Programm gezeichnet
+(`stress/build/build_cover.py`). Zur Sicherheit **„KI-erzeugte Bilder: ja“**
+angeben; so steht es auch im Impressum. Eine Bildlizenz ist nicht nötig.
+
+**Über den Autor (KDP-Feld, für diesen Titel):**
+
+> Mark von Daak lebt in Wolfsburg und schreibt Ratgeber über die Themen, an
+> denen Menschen im Alltag scheitern — nicht aus Unwissen, sondern weil
+> zwischen Wissen und Handeln etwas im Weg steht. Er ist kein Arzt, kein
+> Psychologe und kein Psychotherapeut. Dieses Buch übersetzt, was die
+> Forschung über Stress und Erholung weiß, in klare Worte — und sagt, wo ein
+> Buch an seine Grenzen kommt.
+
+**Kategorien** — drei, Marktplatz Amazon.de; Namen im Formular nachschlagen,
+Knoten-IDs sind bewusst nicht eingetragen.
+
+| Platz | Kategorie | Warum |
+|---|---|---|
+| 1 | Ratgeber › Gesundheit › Stressbewältigung (*Stress Management*) | Hauptkategorie: Hier suchen Betroffene direkt. |
+| 2 | Ratgeber › Lebenshilfe › Burnout und seelische Gesundheit (*Mental Health*) | Passt zu Teil I und zum Kapitel über die Grenze zur Krankheit. |
+| 3 | Ratgeber › Lebensführung › Work-Life-Balance (*Personal Success / Work Life Balance*) | Passt zu Arbeit, Erreichbarkeit und Mental Load. |
+
+**Keywords** — sieben Felder, geprüft: kein Wort aus Titel oder Untertitel, kein
+Wort doppelt, längster Eintrag 48 Zeichen.
+
+```
+burnout erschöpfung überwinden ratgeber frauen
+mental load mütter familie beruf entlastung
+gelassenheit innere ruhe achtsamkeit alltag
+grübeln stoppen gedankenkarussell schlafprobleme
+resilienz stärken selbstfürsorge bücher
+nein sagen grenzen setzen perfektionismus
+nervensystem beruhigen entspannung überforderung
+```
+
+Zum Tauschen: `work life balance job` · `überlastung angehörige helfen` ·
+`digital detox handy` · `pflegende krankenpfleger geschenk` — vorher prüfen,
+dass kein Wort doppelt vorkommt.
+
+**Beschreibung:** `stress/cover/amazon-beschreibung.md` (2856 von 4.000
+Zeichen inklusive HTML).
+
+**Vor dem Upload prüfen:**
+
+- Rufnummern: am 27.12.2026 über eine Websuche abgeglichen, nicht direkt bei
+  den Anbietern. Bitte einmal auf deren Seiten gegenprüfen.
+- Quellen: Die Fachartikel sind überwiegend mit Crossref abgeglichen; Bücher,
+  Kahler/Capers 1974 und Neff 2003 bitte noch prüfen.
+- Titel: Eine Websuche fand kein Buch mit diesem Namen. Vor dem Anlegen
+  trotzdem einmal direkt bei Amazon.de und im DPMA-Register suchen.
+
+---
+
 ## KI-erzeugte Inhalte melden
 
 KDP fragt beim Anlegen eines Titels ab, ob Text, Bilder oder Übersetzungen

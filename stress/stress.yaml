@@ -1,0 +1,44 @@
+# Metadaten — Noch 3 Prozent.
+# Eigenständiger Titel, kein Band der Stoffwechsel-Reset-Reihe.
+# Wird von stress/build/build_stress.py, build_cover.py und build_epub.py
+# gelesen.
+
+titel: "Noch 3 Prozent"
+untertitel: "Stress verstehen, abschalten lernen und neue Kraft finden"
+autor: "Mark von Daak"
+sprache: de
+version: "1.0"
+jahr: 2026
+
+slug: noch-3-prozent
+
+# Gleicher Satzspiegel wie „Kopf schlägt Kalorien" — 6 × 9 Zoll steht in KDPs
+# Auswahlliste für Taschenbuch und Hardcover.
+seitenformat:
+  breite_mm: 152.4      # 6 Zoll
+  hoehe_mm: 228.6       # 9 Zoll
+  rand_innen_mm: 20.0
+  rand_aussen_mm: 16.0
+  rand_oben_mm: 18.0
+  rand_unten_mm: 18.0
+
+# ISBN — vergibt KDP beim Anlegen (Taschenbuch und Hardcover bekommen je
+# eine eigene). Eintragen und Innenteil neu bauen; leer bleibt die Zeile im
+# Impressum weg. Das E-Book hat keine ISBN, sondern eine ASIN.
+isbn:
+  taschenbuch: ""
+  hardcover: ""
+
+impressum:
+  name: "Mark von Daak"
+  strasse: "Rabenbergstraße 16"
+  ort: "38444 Wolfsburg"
+  land: "Deutschland"
+  email: "markvondaak@icloud.com"
+  ustid: "DE319920422"
+
+# Satz der Vorderseite. Die letzte Zeile steht größer und in der Akzentfarbe.
+cover:
+  titelzeilen: ["Noch", "3 Prozent"]
+  untertitelzeilen: ["Stress verstehen, abschalten lernen",
+                     "und neue Kraft finden"]
