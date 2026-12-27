@@ -1,0 +1,38 @@
+# Metadaten — Nur noch dieses eine Mal.
+# Eigenständiger Titel, kein Band einer Reihe. Wird von sucht/build/*.py gelesen.
+
+titel: "Nur noch dieses eine Mal"
+untertitel: "Sucht erkennen, verstehen und den Weg hinaus finden"
+autor: "Mark von Daak"
+sprache: de
+version: "1.0"
+jahr: 2026
+
+slug: nur-noch-dieses-eine-mal
+
+seitenformat:
+  breite_mm: 152.4      # 6 Zoll
+  hoehe_mm: 228.6       # 9 Zoll
+  rand_innen_mm: 20.0
+  rand_aussen_mm: 16.0
+  rand_oben_mm: 18.0
+  rand_unten_mm: 18.0
+
+# ISBN — vergibt KDP beim Anlegen. Eintragen und Innenteil neu bauen; leer
+# bleibt die Zeile im Impressum weg. Das E-Book hat eine ASIN.
+isbn:
+  taschenbuch: ""
+  hardcover: ""
+
+impressum:
+  name: "Mark von Daak"
+  strasse: "Rabenbergstraße 16"
+  ort: "38444 Wolfsburg"
+  land: "Deutschland"
+  email: "markvondaak@icloud.com"
+  ustid: "DE319920422"
+
+cover:
+  titelzeilen: ["Nur noch", "dieses", "eine Mal"]
+  untertitelzeilen: ["Sucht erkennen, verstehen",
+                     "und den Weg hinaus finden"]

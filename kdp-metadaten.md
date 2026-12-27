@@ -586,6 +586,127 @@ Upload einmal gegenprüfen — sie stehen auf dem Stand bei Drucklegung.
 
 ---
 
+## Nur noch dieses eine Mal
+
+Eigenständiger Titel, **kein Band einer Reihe** — kein Serienfeld ausfüllen.
+Taschenbuch, Hardcover und Kindle sind drei Formate desselben Titels. Keine
+Übungen, kein Arbeitsteil. Bauen:
+
+```bash
+python3 sucht/build/build_sucht.py    # Innenteil (Taschenbuch und Hardcover)
+python3 sucht/build/build_cover.py    # Umschläge für beide Bindearten
+python3 sucht/build/build_epub.py     # Kindle-EPUB und Kindle-Titelbild
+python3 sucht/build/build_video.py    # Werbevideo 9:16
+```
+
+| Feld | Wert |
+|---|---|
+| Titel | Nur noch dieses eine Mal |
+| Untertitel | Sucht erkennen, verstehen und den Weg hinaus finden |
+| Autor | Mark von Daak |
+| Sprache | Deutsch |
+| Altersfreigabe | keine jugendgefährdenden Inhalte (Drogen und Sexualität werden sachlich behandelt) |
+| Seiten | 86 |
+
+**Taschenbuch**
+
+| Feld | Wert |
+|---|---|
+| Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
+| Papier / Druckfarbe | weiß / Schwarzweiß |
+| Anschnitt | nein |
+| Rückenbreite | 4,92 mm — mit Rückentext (ab 79 Seiten erlaubt) |
+| Umschlag gesamt | 12,444 × 9,250 Zoll (316,07 × 234,95 mm) |
+| Innenteil | `sucht/out/nur-noch-dieses-eine-mal-druck.pdf` |
+| Umschlag | `sucht/out/cover-druck.pdf` |
+
+**Hardcover** — derselbe Innenteil
+
+| Feld | Wert |
+|---|---|
+| Trimmgröße | 15,24 × 22,86 cm (6″ × 9″) |
+| Papier / Druckfarbe | weiß / Schwarzweiß |
+| Rücken der Buchdecke | 13,91 mm — mit Rückentext |
+| Umschlag gesamt | **13,965 × 10,417 Zoll** (354,70 × 264,59 mm) |
+| Innenteil | `sucht/out/nur-noch-dieses-eine-mal-druck.pdf` |
+| Umschlag | `sucht/out/cover-hardcover-druck.pdf` |
+
+**Kindle-E-Book**
+
+| Feld | Wert |
+|---|---|
+| Datei | `sucht/out/nur-noch-dieses-eine-mal-kindle.epub` (fließender Text) |
+| Titelbild | `sucht/out/kindle-cover.jpg` (1600 × 2560 px) |
+| Preis | für 70 % Tantieme bei Amazon.de zwischen 2,99 € und 9,99 € |
+
+**ISBN:** vergibt KDP beim Anlegen, je eine für Taschenbuch und Hardcover.
+In `sucht/sucht.yaml` eintragen und den Innenteil neu bauen. Danach sind
+**Pflichtexemplare** an die Deutsche Nationalbibliothek und die GWLB Hannover
+fällig, auch ohne DNB-Hinweis im Impressum.
+
+**Auflagenjahr:** Im Impressum steht 2026. Erscheint das Buch erst 2027, das
+Jahr in `sucht/kapitel/01-impressum.md` und `sucht/sucht.yaml` anpassen.
+
+**KI-Angabe:** Text mit Claude erzeugt → **„KI-erzeugter Text: ja“**. Der
+Umschlag ist kein Bild eines Bildgenerators; die Strichliste zeichnet
+`sucht/build/build_cover.py`, ein mit Claude geschriebenes Programm. KDP
+kennt dafür keine eigene Regel — im Zweifel auch **„KI-erzeugte Bilder: ja“**
+angeben, das hat keinen Nachteil auf der Produktseite. Wird später ein
+Higgsfield-Foto als `sucht/cover/titelbild.png` eingesetzt, ist „ja“ Pflicht;
+dann auch die Angabe zum Umschlagmotiv im Impressum ändern.
+
+**Über den Autor (KDP-Feld, für diesen Titel):**
+
+> Mark von Daak lebt in Wolfsburg und schreibt Ratgeber über die Themen, an
+> denen Menschen im Alltag scheitern — nicht aus Unwissen, sondern weil
+> zwischen Wissen und Handeln etwas im Weg steht. Er ist kein Arzt, kein
+> Psychologe und kein Psychotherapeut. Dieses Buch übersetzt, was Forschung
+> und Suchthilfe über Abhängigkeit wissen, in klare Worte — und sagt, wo ein
+> Buch an seine Grenzen kommt.
+
+**Kategorien** — Marktplatz Amazon.de, Namen im Formular nachschlagen:
+
+| Platz | Kategorie | Warum |
+|---|---|---|
+| 1 | Ratgeber › Sucht & Abhängigkeit (*Addiction & Recovery*) | Hauptkategorie: Hier suchen Betroffene. |
+| 2 | Ratgeber › Psychologie › Persönliche Entwicklung (*Self-Help / Personal Growth*) | Leser, die sich noch nicht als süchtig sehen. |
+| 3 | Partnerschaft & Familie › Familienprobleme (*Dysfunctional Families*) | Für die Kapitel über Angehörige und Kinder. |
+
+**Keywords** — geprüft: kein Wort aus Titel oder Untertitel, kein Wort
+doppelt, längster Eintrag 50 Zeichen.
+
+```
+alkoholsucht alkoholabhängigkeit ratgeber aufhören
+spielsucht glücksspiel sportwetten schulden
+handysucht social media medien jugendliche eltern
+tablettenabhängigkeit schlafmittel medikamente
+angehörige suchtkranker co abhängigkeit partner
+rückfall vermeiden abstinenz nüchtern leben
+rauchen kiffen cannabis entzug selbsthilfe buch
+```
+
+Zum Tauschen: `alkoholiker in der familie` · `drogenabhängigkeit hilfe` ·
+`verlangen willenskraft gewohnheiten ändern` · `kaufsucht esssucht arbeitssucht`
+— vor dem Tauschen auf doppelte Wörter prüfen.
+
+**Beschreibung:** `sucht/cover/amazon-beschreibung.md` (2.503 von 4.000 Zeichen inklusive HTML).
+
+**Bitte vor Upload prüfen:**
+
+- Online geprüft im Dezember 2026: Sucht & Drogen Hotline, die drei
+  BIÖG-Nummern, Rauchfrei Telefon Österreich, Telefonseelsorge, Rat auf Draht,
+  Toxinfo 145, die Zahlen von DHS (2025/2026), Glücksspiel-Survey 2025 und DAK
+  2026, OASIS-Regeln, BAG-Urteil 2015, die Studien von Kelly 2019 und 2020.
+- **Nicht** einzeln online geprüft: die übrigen Quellenangaben (Jahrgang,
+  Seiten), das Urteil des Bundessozialgerichts von 1968, die Hilfetelefone bei
+  Gewalt sowie 142, 143 und 144.
+- Naloxon-Nasenspray: Freigabe ohne Rezept beschlossen, Verfügbarkeit
+  unklar. Das Buch verweist deshalb nur auf Apotheke und Drogenberatung.
+- Empfehlenswert: Kapitel 13 (Entzug) und 7 (Medikamente) von einer Ärztin,
+  einem Arzt oder einer Suchtberatungsstelle gegenlesen lassen.
+
+---
+
 ## KI-erzeugte Inhalte melden
 
 KDP fragt beim Anlegen eines Titels ab, ob Text, Bilder oder Übersetzungen

@@ -16,6 +16,7 @@ dist/
 # Versehentlich heruntergeladene Pakete
 *.tar.gz
 narzisst/out/
+sucht/out/
 dopamin/out/
 
 # Instagram-Vorlage: Arbeitskopien von Fotos, Schriften und Logo
